@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-11-24.25');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-06.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -1961,6 +1961,77 @@ html[data-thema] body.nj-persoon header .menu{display:none}
 .prv-kleur-voorbeeld span{min-height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
 .prv-kleur-voorbeeld .w{background:var(--werk)}
 .prv-kleur-voorbeeld .p{background:var(--prv)}
+
+/* schulden */
+.sch-knop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--prv-rand);font-family:inherit;color:var(--nj-ink);cursor:pointer;margin-bottom:12px}
+.sch-knop:active{background:var(--prv-bg)}
+.sch-knop .prv-balk{margin-top:7px}
+.sch-badge{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:99px;background:#B45309;color:#fff;font-size:11px;font-weight:800;vertical-align:2px}
+.sch-kop{display:flex;flex-direction:column;gap:6px}
+.sch-groot{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--nj-ink);line-height:1.1}
+.sch-sub{font-size:13.5px;font-weight:600;color:var(--nj-muted)}
+.sch-vrij{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--prv-bg)}
+.sch-vrij-ic{width:36px;height:36px;border-radius:10px;background:var(--prv);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sch-vrij.klaar .sch-vrij-ic{background:#15803D}
+.sch-vrij small{display:block;font-size:12px;font-weight:700;color:var(--nj-muted)}
+.sch-vrij b{font-size:17px;font-weight:800;color:var(--nj-ink)}
+.sch-vrij-r{margin-left:auto;text-align:right}
+.sch-graf{width:100%;height:auto;margin-top:8px;overflow:visible}
+.sch-graf .as{stroke:#E2E7EE;stroke-width:1}
+.sch-graf .vlak{fill:var(--prv-zacht);opacity:.7}
+.sch-graf .lijn{fill:none;stroke:var(--prv);stroke-width:2;stroke-linejoin:round}
+.sch-graf .stip{fill:var(--prv);stroke:#fff;stroke-width:2}
+.sch-graf .stip.nu{fill:#fff;stroke:var(--prv);stroke-width:2.5}
+.sch-graf .lbl{font-size:11px;font-weight:700;fill:#5A6A7E}
+.sch-maand{display:flex;flex-direction:column;padding:4px 16px}
+.sch-maand > div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--nj-lijn2);font-size:15px;font-weight:600;color:var(--nj-ink)}
+.sch-maand small{color:var(--nj-muted);font-weight:600}
+.sch-maand b{font-weight:800;white-space:nowrap}
+.sch-maand b.plus{color:#15803D}
+.sch-maand .tot{border-top:2px solid var(--nj-ink);border-bottom:none;font-weight:800}
+.sch-maand .tot b{font-size:18px;color:#15803D}
+.sch-maand .tot b.min{color:#B42318}
+.sch-maand .tot b.neutraal{color:var(--nj-ink)}
+.sch-maand .sch-nieuw{border-top:1px solid var(--nj-lijn2);min-height:44px;font-size:13.5px}
+.sch-tijdlijn{list-style:none;margin:0;padding:14px 16px 6px}
+.sch-tijdlijn li{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.sch-tijdlijn li:not(:last-child)::before{content:'';position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--prv-rand)}
+.sch-tijdlijn li > i{width:18px;height:18px;border-radius:50%;flex:0 0 auto;margin-top:2px;background:#fff;border:3px solid var(--prv);box-sizing:border-box}
+.sch-tijdlijn li.nu > i{background:var(--prv)}
+.sch-tijdlijn li.vrij > i{background:#15803D;border-color:#15803D}
+.sch-tijdlijn li > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sch-tijdlijn small{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--prv)}
+.sch-tijdlijn li.vrij small{color:#15803D}
+.sch-tijdlijn b{font-size:15px;font-weight:800;color:var(--nj-ink)}
+.sch-tijdlijn em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--nj-muted)}
+.sch-lijst{padding:0;overflow:hidden}
+.sch-lijst > .prv-leeg{border:none;border-radius:0}
+.sch-rij{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:none;border-bottom:1px solid var(--nj-lijn2);background:none;padding:12px 16px;font-family:inherit;cursor:pointer}
+.sch-rij:active{background:var(--prv-bg)}
+.sch-rij-kop{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--nj-ink)}
+.sch-rij-kop b{font-weight:800}
+.sch-rij.klaar .sch-rij-kop b:last-child{color:#15803D}
+.sch-rij-sub{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--nj-muted)}
+.sch-vast-rij{width:100%;text-align:left;border:none;border-bottom:1px solid var(--nj-lijn2);background:none;font-family:inherit;cursor:pointer}
+.sch-nieuw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:none;background:none;color:var(--prv);font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.sch-twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sch-twee .prv-euro input{width:100%;min-width:0}
+.sch-af{margin-top:10px}
+.sch-af summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--nj-muted);padding:8px 2px}
+.sch-herk-lijst{padding:0}
+.sch-herk-rij{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--nj-lijn2);background:#fff}
+.sch-herk-rij:last-child{border-bottom:none}
+.sch-herk-rij > .nj-rij-tekst{flex:1 1 180px;min-width:0}
+.sch-herk-knoppen{display:flex;gap:8px;margin-left:auto}
+.sch-herk-knoppen .nj-chip{min-height:40px;display:inline-flex;align-items:center;gap:4px}
+.sch-hand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--nj-lijn2)}
+.sch-hand input[type="date"]{width:100%;min-width:0;box-sizing:border-box;min-height:44px;border:1px solid #D5DDE8;border-radius:12px;padding:0 10px;font-family:inherit;font-size:14px;background:#fff;color:#0E1A2B}
+.sch-hand .prv-euro{flex:1 1 90px}
+.sch-hand .prv-euro input{width:100%;min-width:0}
+.sch-hand .nj-knop-primair{grid-column:1/-1;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.sch-schakel{display:flex;align-items:center;gap:12px;padding:4px 0}
+.sch-schakel > .nj-rij-tekst{flex:1;min-width:0}
+.sch-twee .prv-euro, .sch-hand .prv-euro{width:auto;flex:1 1 auto;min-width:0}
 </style>
 <script>
 // Offline service worker
@@ -2241,7 +2312,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-11-24.25';
+const APP_VERSION = '2026-12-06.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -2867,7 +2938,7 @@ try{ prvNotities = JSON.parse(localStorage.getItem(STORAGE_NOTITIES)) || []; }ca
 function prvBewaarNotities(){ try{ localStorage.setItem(STORAGE_NOTITIES, JSON.stringify(prvNotities)); }catch(e){} }
 function prvAan(){ return !!(prvInstel && prvInstel.aan); }
 var PRV_HUBS = ['p_overzicht','p_agenda','p_taken','p_huishoud','p_notities','p_instel'];
-var PRV_OUDER = {p_afspraak:'p_agenda', p_bedrag:'p_huishoud', p_potjes:'p_huishoud', p_vastelasten:'p_huishoud', p_spaar:'p_huishoud', p_notitie:'p_notities', p_agendacontrole:'p_instel', p_personen:'p_instel', p_rekeningen:'p_huishoud', p_bank:'p_huishoud', p_taak:'p_taken'};
+var PRV_OUDER = {p_afspraak:'p_agenda', p_bedrag:'p_huishoud', p_potjes:'p_huishoud', p_vastelasten:'p_huishoud', p_spaar:'p_huishoud', p_notitie:'p_notities', p_agendacontrole:'p_instel', p_personen:'p_instel', p_rekeningen:'p_huishoud', p_bank:'p_huishoud', p_taak:'p_taken', p_schulden:'p_huishoud', p_schuld:'p_schulden', p_schuldvast:'p_schulden'};
 function prvTerug(){
   if(view.mode === 'p_spaar' && view.bewerk && view.id !== 'nieuw'){ prvGa({mode:'p_spaar', id:view.id}); return; }
   prvGa({mode: PRV_OUDER[view.mode] || 'p_overzicht'});
@@ -3112,7 +3183,7 @@ function prvZetChrome(m){
     b.classList.toggle('aan', aan);
     b.setAttribute('aria-pressed', aan ? 'true' : 'false');
   });
-  const hub = njIsPriveHub(m) ? m : (PRV_OUDER[m] || '');
+  let hub = m; for(let i = 0; i < 4 && hub && !njIsPriveHub(hub); i++) hub = PRV_OUDER[hub] || '';
   let n = 0;
   document.querySelectorAll('#tabbarPrive [data-ptab]').forEach(b=>{
     const t = b.getAttribute('data-ptab');
@@ -3191,6 +3262,9 @@ function njRenderPrive(){
   if(m === 'p_taak'){ return prvTaakBewerk(wrap, kop); }
   if(m === 'p_notities'){ kop('Privé', 'Notities'); return prvNotitieLijst(wrap); }
   if(m === 'p_notitie'){ return prvNotitie(wrap, kop); }
+  if(m === 'p_schulden'){ return schScherm(wrap, kop); }
+  if(m === 'p_schuld'){ return schBewerk(wrap, kop); }
+  if(m === 'p_schuldvast'){ return schVastBewerk(wrap, kop); }
   if(m === 'p_instel'){ kop('Privé', 'Meer'); return prvInstellingen(wrap); }
   view = {mode:'p_overzicht'}; render();
 }
@@ -3329,6 +3403,7 @@ function prvHuishoud(wrap, kop){
   const ms = prvMaand || huidigeMaandSleutel();
   const [y, mm] = ms.split('-').map(Number);
   kop('Privé · Huishoudboekje', prvHoofd(PRV_MAANDEN[mm-1])+' '+y);
+  schKnop(wrap);
   const nav = document.createElement('div');
   nav.className = 'prv-maandnav';
   const naar = (delta)=>{ let yy = y, m2 = mm + delta; if(m2 < 1){ m2 = 12; yy--; } if(m2 > 12){ m2 = 1; yy++; } prvMaand = yy+'-'+String(m2).padStart(2, '0'); render(); };
@@ -3824,7 +3899,7 @@ function prvImportScherm(res){
   const trans = res.transacties.map(t=>{
     const tekst = t.notitie || '';
     const cat = (t.categorie && t.categorie !== 'Overig') ? t.categorie : prvRaadPotje(tekst, t.type);
-    const dubbel = budgetTrans.some(b=>b.datum === t.datum && b.bedrag === t.bedrag && b.type === t.type && ((b.notitie || '') === tekst || (b.tegen && b.tegen === prvTegenpartij(tekst))));
+    const dubbel = (schRekExtern(res.iban) ? schData.trans : budgetTrans).some(b=>b.datum === t.datum && b.bedrag === t.bedrag && b.type === t.type && ((b.notitie || '') === tekst || (b.tegen && b.tegen === prvTegenpartij(tekst))));
     const tg = (t.tegen && !/^[A-Z]{2}\d{2}[A-Z0-9]{4}/i.test(t.tegen.replace(/\s/g, ''))) ? t.tegen : prvTegenpartij(tekst);
     return {datum:t.datum, bedrag:t.bedrag, type:t.type, notitie:tekst, tegen:tg, categorie:cat, aan:!dubbel, dubbel:dubbel};
   }).sort((a,b)=>b.datum.localeCompare(a.datum));
@@ -3846,7 +3921,8 @@ function prvImportScherm(res){
     blad.innerHTML = '<div class="prv-blad-kop"><div><b>'+njEsc(rk ? rk.naam : 'Bankafschrift')+'</b><span>'+njEsc(res.bank)+(rk && prsAan() ? ' · van '+njEsc(prvWieNaam(rk.persoon || 'samen')) : '')+' · '+trans.length+' betaling'+(trans.length===1?'':'en')+(data.length ? ' · '+prvDatum(data[0]).getDate()+' '+PRV_MAANDEN[prvDatum(data[0]).getMonth()].slice(0,3)+' – '+prvDatum(data[data.length-1]).getDate()+' '+PRV_MAANDEN[prvDatum(data[data.length-1]).getMonth()].slice(0,3) : '')+'</span></div>'+
       '<button type="button" class="nj-ib prv-blad-x" aria-label="Sluiten">'+njIco('kruis', 18, 2.4)+'</button></div>'+
       (res.waarschuwing ? '<div class="prv-info prv-let">'+njIco('info', 18, 2.2)+'<span>'+njEsc(res.waarschuwing)+'</span></div>' : '')+
-      '<p class="prv-uitleg">Het potje is al ingevuld; tik erop om het te veranderen. Wat er al in staat is uitgevinkt.</p>'+
+      (schRekExtern(res.iban) ? '<div class="prv-info">'+njIco('info', 18, 2.2)+'<span>Dit is de rekening van '+njEsc(schWieNaam(rk.persoon))+'. Deze betalingen gaan niet in jullie huishoudboekje; ze worden alleen gebruikt om aflossingen bij Schulden te herkennen.</span></div>' :
+      '<p class="prv-uitleg">Het potje is al ingevuld; tik erop om het te veranderen. Wat er al in staat is uitgevinkt.</p>')+
       '<div class="prv-import-lijst"></div>'+
       '<div class="prv-blad-knoppen"><button type="button" class="nj-knop-rand" data-a="nee">Annuleren</button><button type="button" class="nj-knop-primair prv-knop" data-a="ja"'+(n ? '' : ' disabled')+'>'+n+' toevoegen</button></div>';
     const l = blad.querySelector('.prv-import-lijst');
@@ -3865,6 +3941,8 @@ function prvImportScherm(res){
     blad.querySelector('.prv-blad-x').onclick = ()=>bg.remove();
     blad.querySelector('[data-a="nee"]').onclick = ()=>bg.remove();
     blad.querySelector('[data-a="ja"]').onclick = ()=>{
+      if(schRekExtern(res.iban)){ bg.remove(); schImportExtern(res, trans.filter(t=>t.aan)); return; }
+      const schVoor = schHerkendSet();
       let k = 0;
       trans.forEach(t=>{ if(!t.aan) return; prvZorgPotje(t.categorie); budgetTrans.push(Object.assign({id:'bank'+Date.now()+'-'+(k++), type:t.type, bedrag:t.bedrag, categorie:t.categorie, datum:t.datum, notitie:t.notitie, tegen:t.tegen}, res.iban ? {rek:res.iban} : {})); });
       saveBudgetTrans();
@@ -3875,6 +3953,7 @@ function prvImportScherm(res){
       const ms = trans.filter(t=>t.aan).map(t=>t.datum.slice(0,7)).sort().pop();
       if(ms) prvMaand = ms === huidigeMaandSleutel() ? null : ms;
       prvGa(nieuw ? {mode:'p_vastelasten'} : {mode:'p_huishoud'});
+      schNaImport(schVoor);
     };
   };
   teken();
@@ -5180,7 +5259,7 @@ var prvWie = null;   // filter in het huishoudboekje: null = iedereen, 'samen' o
 var prvRek = null;   // of alleen één rekening (IBAN)
 function prvTransGefilterd(ms){ return transactiesVoorMaand(ms).filter(t=>prvRek ? t.rek === prvRek : (!prvWie || prvTransWie(t) === prvWie)); }
 function prvTotalen(lijst){ let i = 0, u = 0; lijst.forEach(t=>{ if(t.type === 'inkomst') i += t.bedrag; else u += t.bedrag; }); return {inkomsten:i, uitgaven:u, saldo:i - u}; }
-function prvWieNaam(w){ if(w === 'samen') return 'Samen'; const p = (typeof prsData !== 'undefined' && prsData) ? prsData.lijst.find(x=>x.id === w) : null; return p ? p.naam : 'Samen'; }
+function prvWieNaam(w){ if(w === 'samen') return 'Samen'; if(String(w || '').indexOf('x_') === 0 && typeof schPersoonNaam === 'function') return schPersoonNaam(w) || 'Iemand'; const p = (typeof prsData !== 'undefined' && prsData) ? prsData.lijst.find(x=>x.id === w) : null; return p ? p.naam : 'Samen'; }
 function prvWieKeuzes(){ const l = (prsAan() ? prsData.lijst.map(p=>({id:p.id, naam:p.naam, kleur:p.kleur})) : []); l.push({id:'samen', naam:'Samen', kleur:'var(--prv)'}); return l; }
 
 // 1. bank kiezen, 2. bestand kiezen
@@ -5267,7 +5346,7 @@ function prvNieuweRekening(res, verder){
   blad.setAttribute('role', 'dialog');
   blad.setAttribute('aria-modal', 'true');
   blad.setAttribute('aria-label', 'Nieuwe rekening');
-  const keuzes = prvWieKeuzes();
+  const keuzes = prvRekKeuzes();
   const ik = prsAan() ? prsIk() : null;
   let wie = ik ? ik.id : 'samen';
   blad.innerHTML = '<div class="prv-blad-kop"><div><b>Nieuwe rekening</b><span>'+njEsc(res.bank)+' · '+njEsc(prvIbanMooi(res.iban))+'</span></div></div>'+
@@ -5384,7 +5463,7 @@ function prvRekeningenScherm(wrap, kop){
   kop('Privé · Huishoudboekje', 'Rekeningen');
   const ibans = Object.keys(prvRekeningen);
   if(!ibans.length){ wrap.appendChild(prvLeeg('Nog geen rekeningen. Lees een bankafschrift in; een nieuwe rekening wordt dan vanzelf herkend.')); }
-  const keuzes = prvWieKeuzes();
+  const keuzes = prvRekKeuzes();
   ibans.sort((a,b)=>(prvRekeningen[a].persoon || '').localeCompare(prvRekeningen[b].persoon || '')).forEach(iban=>{
     const r = prvRekeningen[iban];
     const k = document.createElement('section');
@@ -5394,7 +5473,10 @@ function prvRekeningenScherm(wrap, kop){
       (keuzes.length > 1 ? '<div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+keuzes.map(w=>'<button type="button" class="nj-chip'+((r.persoon || 'samen') === w.id ? ' aan' : '')+'" data-w="'+njEsc(w.id)+'">'+njEsc(w.naam)+'</button>').join('')+'</div>' : '')+
       '<button type="button" class="nj-knop-rand prv-knop-weg" data-a="weg">Rekening vergeten</button>';
     k.querySelector('.prv-rek-naam').onchange = e=>{ r.naam = e.target.value.trim() || r.naam; prvBewaarRekeningen(); toast('Naam opgeslagen'); };
-    k.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{ r.persoon = b.getAttribute('data-w'); prvBewaarRekeningen(); toast(r.naam+' is nu van '+prvWieNaam(r.persoon)); render(); }; });
+    k.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{
+      const was = schIsExtern(r.persoon); r.persoon = b.getAttribute('data-w'); prvBewaarRekeningen();
+      if(was !== schIsExtern(r.persoon)) schVerhuisRek(iban, schIsExtern(r.persoon));
+      toast(r.naam+' is nu van '+prvWieNaam(r.persoon)+(schIsExtern(r.persoon) ? ' · telt niet mee in het huishoudboekje' : '')); render(); }; });
     k.querySelector('[data-a="weg"]').onclick = ()=>{ if(!confirm('"'+r.naam+'" vergeten? De betalingen blijven in het huishoudboekje staan.')) return; delete prvRekeningen[iban]; prvBewaarRekeningen(); render(); };
     wrap.appendChild(k);
   });
@@ -5582,6 +5664,7 @@ function ebVoegToe(x, rk){
   const naam = (type === 'inkomst' ? (x.debtor && x.debtor.name) : (x.creditor && x.creditor.name)) || '';
   const notitie = [naam].concat(x.remittance_information || []).filter(Boolean).join(' · ').replace(/\s+/g, ' ').slice(0, 300);
   const sleutel = 'eb:'+rk.uid+':'+(x.entry_reference || x.transaction_id || (datum+':'+bedrag+':'+notitie.slice(0, 40)));
+  if(typeof schRekExtern === 'function' && schRekExtern(rk.iban)) return schExternTrans({type:type, bedrag:bedrag, datum:datum, notitie:notitie, tegen:naam || prvTegenpartij(notitie), rek:rk.iban, bron:sleutel});
   if(budgetTrans.some(t=>t.bron === sleutel)) return false;
   // stond hij er al door een ingelezen afschrift? dan niet dubbel
   const al = budgetTrans.find(t=>!t.bron && (!rk.iban || t.rek === rk.iban) && t.datum === datum && t.bedrag === bedrag && t.type === type);
@@ -5603,6 +5686,7 @@ function ebSaldo(b, rk){
 async function ebOphalen(stil){
   if(!ebKlaar() || ebBezig || !(ebData.sessies || []).length) return {nieuw:0, fouten:[]};
   ebBezig = true;
+  const schVoor = typeof schHerkendSet === 'function' ? schHerkendSet() : null;
   let nieuw = 0;
   const fouten = [];
   try{
@@ -5632,7 +5716,9 @@ async function ebOphalen(stil){
     if(nieuw) saveBudgetTrans();
   } finally { ebBezig = false; }
   if(!stil || nieuw) toast(nieuw ? nieuw+' nieuwe betaling'+(nieuw === 1 ? '' : 'en')+' van de bank' : (fouten.length ? fouten[0] : 'Geen nieuwe betalingen'), !!fouten.length && !nieuw);
-  if(nieuw && (view.mode === 'p_huishoud' || view.mode === 'p_bank' || view.mode === 'p_rekeningen')) render();
+  if(nieuw && (view.mode === 'p_huishoud' || view.mode === 'p_bank' || view.mode === 'p_rekeningen' || view.mode === 'p_schulden')) render();
+  // aflossing voor een schuld herkend? Meteen vragen of het klopt (alleen als Privé open staat)
+  if(nieuw && schVoor && njIsPrive(view.mode)) schNaImport(schVoor);
   return {nieuw:nieuw, fouten:fouten};
 }
 // automatisch: bij openen van de app (hooguit eens per 6 uur, ook als je andere telefoon al heeft opgehaald)
@@ -6187,6 +6273,7 @@ const SYNC_LIVE = {
   prive_bankkoppel: ()=>{ ebData = Object.assign({sessies:[]}, syncJson('prive_bankkoppel', {})); },
   prive_instel: ()=>{ Object.assign(prvInstel, syncJson('prive_instel', {})); prvKleurToepassen(); },
   personen: ()=>{ prsLaad(); prvKleurToepassen(); },
+  schulden: ()=>{ schLaad(); },
 };
 // gegevens die de app elke keer zelf opnieuw leest: niets te doen
 const SYNC_VANZELF = new Set(['tijd', 'km', 'mutaties_log', 'klachten_log', 'kerst_doel', 'kerst_rondeperiodes', 'bonus_archief', 'jaararchief',
@@ -6323,6 +6410,611 @@ function prvKleurBlad(){
   if(b) b.onclick = ()=>{ closeSheet(); prvKleurBlad(); };
 })();
 prvKleurToepassen();
+
+// ===================== SCHULDEN: schulden en vaste kosten (van vader en van jezelf), met tijdlijn =====================
+// Knop bovenin het huishoudboekje. Per schuld: bij wie, hoeveel nog open, hoeveel per maand, op welke dag,
+// van welke rekening. Betalingen worden herkend in ingelezen afschriften (eerst vragen of het klopt) of
+// met de hand toegevoegd. Herinnering op de betaaldag in de agenda. Gaat mee met synchroniseren.
+// Rekeningen van iemand buiten het huishouden (bijv. vader) tellen niet mee in het huishoudboekje:
+// hun betalingen worden alleen hier bewaard (schData.trans) om aflossingen te herkennen.
+const STORAGE_SCHULDEN = 'looplijst_v23_schulden';
+var schData = null;
+var schWie = undefined;   // filter op het schuldenscherm (undefined = nog niet gekozen, null = iedereen)
+function schLaad(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(STORAGE_SCHULDEN)); }catch(e){ d = null; }
+  schData = Object.assign({personen:[{id:'x_vader', naam:'Vader'}], schulden:[], vast:[], inkomen:{}, herkend:[], nee:[], trans:[], herinnerd:{}}, d || {});
+}
+schLaad();
+function schBewaar(){ try{ localStorage.setItem(STORAGE_SCHULDEN, JSON.stringify(schData)); }catch(e){} }
+const SCH_SOORTEN = ['Betalingsregeling', 'Achterstand', 'Lening', 'Anders'];
+
+// ----- wie -----
+function schIsExtern(w){ return String(w || '').indexOf('x_') === 0; }
+function schPersoonNaam(id){ const p = schData.personen.find(x=>x.id === id); return p ? p.naam : ''; }
+function schWieNaam(w){ return schIsExtern(w) ? (schPersoonNaam(w) || 'Iemand') : prvWieNaam(w || 'samen'); }
+function schWieKeuzes(){ return schData.personen.map(p=>({id:p.id, naam:p.naam})).concat(prvWieKeuzes()); }
+function schRekExtern(iban){ const r = iban && prvRekeningen[iban]; return !!(r && schIsExtern(r.persoon)); }
+// van wie kan een rekening zijn: jullie zelf, of iemand buiten het huishouden (telt niet mee)
+function prvRekKeuzes(){ return prvWieKeuzes().concat(schData.personen.map(p=>({id:p.id, naam:p.naam, extern:true}))); }
+
+// ----- rekenen (bedragen in centen, maanden als 'jjjj-mm') -----
+function schBetaald(s){ return (s.betalingen || []).reduce((a, b)=>a + (b.bedrag || 0), 0); }
+function schOpen(s){ return Math.max(0, (s.totaal || 0) - (s.vooraf || 0) - schBetaald(s)); }
+function schPlus(sl, n){ const j = +sl.slice(0, 4), m = +sl.slice(5, 7) - 1 + n; return (j + Math.floor(m / 12))+'-'+String(((m % 12) + 12) % 12 + 1).padStart(2, '0'); }
+function schMaandTekst(sl, kort){ const j = sl.slice(0, 4), m = +sl.slice(5, 7) - 1; return kort ? PRV_MAANDEN[m].slice(0, 3)+" '"+j.slice(2) : PRV_MAANDEN[m]+' '+j; }
+function schNuMaand(){ return vandaagIso().slice(0, 7); }
+function schBetaaldIn(s, sl){ return (s.betalingen || []).some(b=>b.datum && b.datum.slice(0, 7) === sl); }
+function schEersteMaand(s){ const nu = schNuMaand(); return schBetaaldIn(s, nu) ? schPlus(nu, 1) : nu; }
+function schBetaalDatum(s, sl){ const laatste = new Date(+sl.slice(0, 4), +sl.slice(5, 7), 0).getDate(); return sl+'-'+String(Math.min(s.dag || 1, laatste)).padStart(2, '0'); }
+// plan: hoe vaak nog, en wanneer klaar
+function schPlan(s){
+  const open = schOpen(s);
+  if(open <= 0) return {klaar:true, n:0, open:0, eind:null, start:null, wacht:0};
+  if(!(s.perMaand > 0)) return {klaar:false, n:Infinity, open:open, eind:null, start:null, wacht:0};
+  const n = Math.ceil(open / s.perMaand), start = schEersteMaand(s);
+  return {klaar:false, n:n, open:open, start:start, eind:schPlus(start, n - 1), wacht: start === schNuMaand() ? 0 : 1};
+}
+function schLijst(wie){ return schData.schulden.filter(s=>!wie || s.wie === wie); }
+function schVastLijst(wie){ return schData.vast.filter(v=>!wie || v.wie === wie); }
+function schSom(lijst, f){ return lijst.reduce((a, x)=>a + (f(x) || 0), 0); }
+function schOverzicht(wie){
+  const alle = schLijst(wie), actief = alle.filter(s=>schOpen(s) > 0);
+  const plannen = actief.map(s=>({s:s, p:schPlan(s)}));
+  const open = schSom(actief, schOpen), totaal = schSom(alle, s=>s.totaal), afl = schSom(actief, s=>s.perMaand);
+  const zonderPlan = plannen.filter(x=>x.p.n === Infinity).map(x=>x.s);
+  const eindes = plannen.filter(x=>x.p.eind).map(x=>x.p.eind).sort();
+  const vrij = actief.length && !zonderPlan.length ? eindes[eindes.length - 1] : null;
+  const vast = schSom(schVastLijst(wie), v=>v.bedrag);
+  const inkomen = wie && schData.inkomen[wie] ? schData.inkomen[wie] : 0;
+  return {alle:alle, actief:actief, plannen:plannen, open:open, totaal:totaal, afl:afl, vrij:vrij, zonderPlan:zonderPlan, vast:vast, inkomen:inkomen};
+}
+function schEur(c){ return prvEuroKort(c); }
+
+// ----- herkennen in afschriften -----
+function schNorm(t){ return ' '+String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()+' '; }
+function schTransKey(t){ return t.bron || ((t.rek || '')+'|'+t.datum+'|'+t.bedrag+'|'+schNorm(t.tegen || t.notitie).trim().slice(0, 30)); }
+function schPast(s, t){
+  if(t.type !== 'uitgave' || !t.datum) return false;
+  if(s.rek && t.rek !== s.rek) return false;
+  if(!(t.datum > (s.peil || ''))) return false;   // wat vóór het invullen betaald is, zit al in 'nog open'
+  const tekst = schNorm((t.tegen || '')+' '+(t.notitie || ''));
+  const kenmerk = String(s.kenmerk || '').replace(/\D/g, '');
+  if(kenmerk.length >= 6 && tekst.replace(/(\d)\s+(?=\d)/g, '$1').indexOf(kenmerk) >= 0) return true;
+  const woorden = schNorm(s.zoek || s.naam).trim().split(' ').filter(w=>w.length >= 2);
+  if(!woorden.length) return false;
+  return woorden.every(w=>tekst.indexOf(' '+w+(w.length < 4 ? ' ' : '')) >= 0);
+}
+function schHerkenAlles(){
+  const actief = schData.schulden.filter(s=>schOpen(s) > 0);
+  // opruimen: herkend bij een schuld die weg of al afbetaald is
+  const voor = schData.herkend.length;
+  schData.herkend = schData.herkend.filter(h=>actief.some(s=>s.id === h.schuld));
+  let anders = voor !== schData.herkend.length, nieuw = 0;
+  if(actief.length){
+    const al = new Set(schData.herkend.map(h=>h.key+'#'+h.schuld));
+    const gekoppeld = new Set();
+    schData.schulden.forEach(s=>(s.betalingen || []).forEach(b=>{ if(b.key) gekoppeld.add(b.key); }));
+    const nee = new Set(schData.nee || []);
+    ((typeof budgetTrans !== 'undefined' ? budgetTrans : []) || []).concat(schData.trans || []).forEach(t=>{
+      if(t.type !== 'uitgave') return;
+      const key = schTransKey(t);
+      if(gekoppeld.has(key)) return;
+      actief.forEach(s=>{
+        const k2 = key+'#'+s.id;
+        if(al.has(k2) || nee.has(k2) || !schPast(s, t)) return;
+        schData.herkend.push({key:key, schuld:s.id, datum:t.datum, bedrag:t.bedrag, tekst:String(t.tegen || t.notitie || '').slice(0, 80), rek:t.rek || ''});
+        al.add(k2); nieuw++; anders = true;
+      });
+    });
+  }
+  if(anders) schBewaar();
+  return nieuw;
+}
+function schHerkendOpen(wie){ return schData.herkend.filter(h=>{ const s = schData.schulden.find(x=>x.id === h.schuld); return s && (!wie || s.wie === wie); }).sort((a, b)=>b.datum.localeCompare(a.datum)); }
+function schHerkendJa(h){
+  const s = schData.schulden.find(x=>x.id === h.schuld); if(!s) return;
+  s.betalingen = s.betalingen || [];
+  s.betalingen.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2, 5), datum:h.datum, bedrag:h.bedrag, bron:'afschrift', key:h.key});
+  schData.herkend = schData.herkend.filter(x=>x.key !== h.key);
+  schBewaar(); schAgendaBijwerken();
+  toast(schOpen(s) <= 0 ? s.naam+' is helemaal afbetaald!' : 'Afgeboekt bij '+s.naam+' · nog '+schEur(schOpen(s))+' open');
+}
+function schHerkendNee(h){
+  schData.nee = (schData.nee || []).concat([h.key+'#'+h.schuld]).slice(-500);
+  schData.herkend = schData.herkend.filter(x=>!(x.key === h.key && x.schuld === h.schuld));
+  schBewaar();
+}
+// een herkende betaling als rij met 'Klopt' / 'Nee'
+function schHerkendRij(h, klaar){
+  const s = schData.schulden.find(x=>x.id === h.schuld);
+  const r = document.createElement('div');
+  r.className = 'sch-herk-rij';
+  const rk = h.rek && prvRekeningen[h.rek];
+  r.innerHTML = '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(s ? s.naam : '?')+' · '+schEur(h.bedrag)+'</span>'+
+    '<span class="nj-rij-sub prv-wrap">'+njEsc(prvDatum(h.datum).getDate()+' '+PRV_MAANDEN[prvDatum(h.datum).getMonth()].slice(0, 3)+' · "'+h.tekst+'"'+(rk ? ' · '+rk.naam : '')+(s && s.wie ? ' · schuld van '+schWieNaam(s.wie) : ''))+'</span></span>'+
+    '<span class="sch-herk-knoppen"><button type="button" class="nj-chip" data-a="nee">Nee</button><button type="button" class="nj-chip aan" data-a="ja">'+njIco('check', 14, 3)+' Klopt</button></span>';
+  r.querySelector('[data-a="ja"]').onclick = ()=>{ schHerkendJa(h); klaar(); };
+  r.querySelector('[data-a="nee"]').onclick = ()=>{ schHerkendNee(h); klaar(); };
+  return r;
+}
+// na het inlezen: vragen of de herkende betalingen kloppen
+function schHerkendBlad(){
+  const oud = document.getElementById('schHerkend'); if(oud) oud.remove();
+  const bg = document.createElement('div');
+  bg.id = 'schHerkend';
+  bg.className = 'prv-blad-bg';
+  const blad = document.createElement('div');
+  blad.className = 'prv-blad';
+  blad.setAttribute('role', 'dialog');
+  blad.setAttribute('aria-modal', 'true');
+  blad.setAttribute('aria-label', 'Betalingen voor schulden herkend');
+  const sluit = ()=>{ bg.remove(); if(njIsPrive(view.mode)) syncHerteken(); };
+  const teken = ()=>{
+    const lijst = schHerkendOpen(null);
+    if(!lijst.length){ sluit(); return; }
+    blad.innerHTML = '<div class="prv-blad-kop"><div><b>Aflossing herkend</b><span>Klopt dit? Dan wordt het afgeboekt bij de schuld.</span></div><button type="button" class="nj-ib prv-blad-x" aria-label="Sluiten">'+njIco('kruis', 18, 2.4)+'</button></div><div class="nj-lijst sch-herk-lijst"></div>'+
+      '<button type="button" class="nj-knop-rand prv-knop-rand" data-a="later">Later bekijken</button>';
+    const l = blad.querySelector('.sch-herk-lijst');
+    lijst.forEach(h=>l.appendChild(schHerkendRij(h, teken)));
+    blad.querySelector('.prv-blad-x').onclick = sluit;
+    blad.querySelector('[data-a="later"]').onclick = sluit;
+  };
+  bg.appendChild(blad);
+  bg.onclick = e=>{ if(e.target === bg) sluit(); };
+  document.body.appendChild(bg);
+  teken();
+}
+// aangeroepen na het inlezen van een afschrift (huishoudboekje)
+// voor: de herkende betalingen van vóór het inlezen (schHerkendSet), zodat alleen bij iets nieuws gevraagd wordt
+function schHerkendSet(){ return new Set(schData.herkend.map(h=>h.key+'#'+h.schuld)); }
+function schNaImport(voor){
+  schHerkenAlles();
+  if(schData.herkend.some(h=>!voor || !voor.has(h.key+'#'+h.schuld))) setTimeout(schHerkendBlad, 300);
+}
+// afschrift van een rekening van iemand buiten het huishouden: alleen bewaren voor de schulden
+function schImportExtern(res, trans){
+  const r = prvRekeningen[res.iban], voor = schHerkendSet();
+  let k = 0;
+  trans.forEach(t=>{ schData.trans.push({type:t.type, bedrag:t.bedrag, datum:t.datum, notitie:t.notitie, tegen:t.tegen, rek:res.iban}); k++; });
+  // niet eindeloos bewaren: alleen het laatste jaar of zo
+  const grens = prvIso(new Date(Date.now() - 430 * 86400000));
+  schData.trans = schData.trans.filter(t=>t.datum >= grens);
+  schBewaar();
+  prvNaImport(res);
+  toast(k+' betaling'+(k === 1 ? '' : 'en')+' van '+schWieNaam(r && r.persoon)+' gelezen · niet in jullie huishoudboekje');
+  schWie = r ? r.persoon : schWie;
+  prvGa({mode:'p_schulden'});
+  schNaImport(voor);
+}
+function schExternTrans(t){
+  if(schData.trans.some(x=>x.bron === t.bron)) return false;
+  const al = schData.trans.find(x=>!x.bron && x.rek === t.rek && x.datum === t.datum && x.bedrag === t.bedrag && x.type === t.type);
+  if(al){ al.bron = t.bron; schBewaar(); return false; }
+  schData.trans.push(t); schBewaar();
+  return true;
+}
+// rekening verandert van eigenaar: betalingen naar de goede plek verhuizen
+function schVerhuisRek(iban, naarExtern){
+  if(naarExtern){
+    const weg = budgetTrans.filter(t=>t.rek === iban);
+    if(!weg.length) return;
+    if(!confirm('Er staan '+weg.length+' betalingen van deze rekening in jullie huishoudboekje. Die weghalen en alleen bij Schulden bewaren?')) return;
+    weg.forEach(t=>schData.trans.push({type:t.type, bedrag:t.bedrag, datum:t.datum, notitie:t.notitie, tegen:t.tegen, rek:iban, bron:t.bron}));
+    budgetTrans = budgetTrans.filter(t=>t.rek !== iban); saveBudgetTrans(); schBewaar();
+  } else {
+    const terug = schData.trans.filter(t=>t.rek === iban);
+    if(!terug.length) return;
+    if(!confirm(terug.length+' betalingen van deze rekening in het huishoudboekje zetten?')) return;
+    let k = 0;
+    terug.forEach(t=>{ const cat = prvRaadPotje(t.notitie || '', t.type); prvZorgPotje(cat); budgetTrans.push(Object.assign({id:'sch'+Date.now()+'-'+(k++), type:t.type, bedrag:t.bedrag, categorie:cat, datum:t.datum, notitie:t.notitie, tegen:t.tegen, rek:iban}, t.bron ? {bron:t.bron} : {})); });
+    schData.trans = schData.trans.filter(t=>t.rek !== iban); saveBudgetTrans(); schBewaar();
+  }
+}
+
+// ----- herinnering in de agenda: op de betaaldag van de eerstvolgende maand die nog niet betaald is -----
+// De afspraak gaat (net als andere Privé-afspraken) ook naar de telefoon-agenda als die gekoppeld is.
+// Haal je hem daar weg, dan wordt hij niet opnieuw gezet (schData.herinnerd).
+function schAgendaBijwerken(){
+  if(typeof agenda === 'undefined' || !Array.isArray(agenda)) return;
+  if(typeof prvInstel !== 'undefined' && prvInstel.agenda === false) return;
+  const nu = schNuMaand(), vorige = schPlus(nu, -1);
+  const gewenst = {};
+  schData.schulden.forEach(s=>{
+    if(s.herinner === false || schOpen(s) <= 0 || !(s.perMaand > 0)) return;
+    const sl = schEersteMaand(s);
+    gewenst['sch_'+s.id+'_'+sl] = {s:s, sl:sl};
+  });
+  let anders = false, bewaar = false;
+  agenda = agenda.filter(a=>{
+    if(!a.schuld || gewenst[a.id]) return true;
+    const s = schData.schulden.find(x=>x.id === a.schuld);
+    const sl = String(a.datum || '').slice(0, 7);
+    // vorige maand nog niet betaald: laten staan als geheugensteun
+    const blijf = !!(s && s.herinner !== false && schOpen(s) > 0 && sl === vorige && !schBetaaldIn(s, sl));
+    if(!blijf) anders = true;
+    return blijf;
+  });
+  Object.keys(gewenst).forEach(id=>{
+    const s = gewenst[id].s, sl = gewenst[id].sl;
+    const titel = 'Betalen: '+s.naam+' '+schEur(s.perMaand), datum = schBetaalDatum(s, sl);
+    const a = agenda.find(x=>x.id === id);
+    if(a){ if(a.titel !== titel || a.datum !== datum){ a.titel = titel; a.datum = datum; a.gewijzigd = Date.now(); anders = true; } return; }
+    if(schData.herinnerd[id]) return;
+    agenda.push({id:id, titel:titel, datum:datum, tijd:'', eindTijd:'', notitie:'Schuld'+(s.wie ? ' van '+schWieNaam(s.wie) : '')+(s.kenmerk ? ' · kenmerk '+s.kenmerk : ''), schuld:s.id, gewijzigd:Date.now()});
+    schData.herinnerd[id] = 1; anders = bewaar = true;
+  });
+  if(anders){ saveAgenda(); try{ prvTelVergeet(); }catch(e){} }
+  if(bewaar) schBewaar();
+}
+setTimeout(()=>{ try{ schAgendaBijwerken(); }catch(e){} }, 3000);
+
+// ----- knop bovenin het huishoudboekje -----
+function schKnop(wrap){
+  schHerkenAlles();
+  const o = schOverzicht(null), herk = schHerkendOpen(null).length;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'nj-kaart sch-knop';
+  const sub = !o.alle.length ? 'Schulden en vaste kosten bijhouden, met tijdlijn' :
+    (o.actief.length ? 'Nog '+schEur(o.open)+(o.vrij ? ' · schuldenvrij '+schMaandTekst(o.vrij) : '') : 'Alles afbetaald!');
+  const pct = o.totaal ? Math.round((o.totaal - o.open) / o.totaal * 100) : 0;
+  b.innerHTML = '<span class="prv-tegel-ic">'+njIco('munten', 20)+'</span><span class="nj-rij-tekst"><span class="nj-rij-titel">Schulden'+(herk ? ' <span class="sch-badge">'+herk+' herkend</span>' : '')+'</span><span class="nj-rij-sub">'+njEsc(sub)+'</span>'+
+    (o.totaal ? '<span class="prv-balk"><i style="width:'+pct+'%"></i></span>' : '')+'</span><span class="nj-chev">'+njIco('pijl', 18, 2.2)+'</span>';
+  b.onclick = ()=>prvGa({mode:'p_schulden'});
+  wrap.appendChild(b);
+}
+
+// ----- grafiek: restschuld per maand tot schuldenvrij -----
+function schGrafiek(o){
+  const pl = o.plannen.filter(x=>x.p.eind);
+  if(!pl.length || !o.vrij) return '';
+  const K = Math.max(...pl.map(x=>x.p.wacht + x.p.n));
+  if(K < 2) return '';
+  const rest = k=>pl.reduce((a, x)=>a + Math.max(0, x.p.open - x.s.perMaand * Math.min(x.p.n, Math.max(0, k - x.p.wacht))), 0);
+  const reeks = []; for(let k = 0; k <= K; k++) reeks.push(rest(k));
+  const max = reeks[0] || 1, W = 330, H = 118, L = 4, R = 6, T = 10, B = 22;
+  const x = k=>L + (W - L - R) * k / K, y = v=>T + (H - T - B) * (1 - v / max);
+  const pts = reeks.map((v, k)=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+  const nu = schNuMaand(), midden = Math.round(K / 2);
+  let s = '<svg class="sch-graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Nog af te lossen: '+schEur(max)+' nu, € 0 in '+schMaandTekst(o.vrij)+'">'+
+    '<line class="as" x1="'+L+'" x2="'+(W - R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>'+
+    '<polygon class="vlak" points="'+x(0)+','+y(0)+' '+pts+' '+x(K)+','+y(0)+'"/><polyline class="lijn" points="'+pts+'"/>';
+  pl.forEach(p=>{ const k = p.p.wacht + p.p.n; s += '<circle class="stip" cx="'+x(k).toFixed(1)+'" cy="'+y(reeks[k]).toFixed(1)+'" r="4.5"><title>'+njEsc(p.s.naam+' afbetaald: '+schMaandTekst(p.p.eind))+'</title></circle>'; });
+  s += '<circle class="stip nu" cx="'+x(0)+'" cy="'+y(reeks[0])+'" r="5"/>';
+  s += '<text class="lbl" x="'+L+'" y="'+(H - 5)+'">nu</text>';
+  if(K >= 6) s += '<text class="lbl" x="'+x(midden)+'" y="'+(H - 5)+'" text-anchor="middle">'+schMaandTekst(schPlus(nu, midden), true)+'</text>';
+  s += '<text class="lbl" x="'+(W - R)+'" y="'+(H - 5)+'" text-anchor="end">'+schMaandTekst(o.vrij, true)+'</text>';
+  return s+'</svg>';
+}
+
+// ----- het schuldenscherm -----
+function schScherm(wrap, kop){
+  schHerkenAlles();
+  schAgendaBijwerken();
+  const keuzes = schWieKeuzes();
+  const metData = keuzes.filter(k=>schLijst(k.id).length || schVastLijst(k.id).length);
+  if(schWie === undefined) schWie = metData.length === 1 ? metData[0].id : (metData.length ? null : 'x_vader');
+  if(schWie && !keuzes.some(k=>k.id === schWie)) schWie = null;
+  const wie = schWie;
+  kop('Privé · Huishoudboekje', wie ? 'Schulden '+schWieNaam(wie) : 'Schulden');
+  // kiezen van wie
+  const ch = document.createElement('div');
+  ch.className = 'nj-chips prv-wie';
+  ch.setAttribute('role', 'group');
+  ch.setAttribute('aria-label', 'Van wie');
+  [{id:null, naam:'Iedereen'}].concat(keuzes.filter(k=>schIsExtern(k.id) || schLijst(k.id).length || schVastLijst(k.id).length || k.id === wie)).forEach(k=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nj-chip'+(wie === k.id ? ' aan' : '');
+    b.setAttribute('aria-pressed', wie === k.id ? 'true' : 'false');
+    b.textContent = k.naam;
+    b.onclick = ()=>{ schWie = k.id; render(); };
+    ch.appendChild(b);
+  });
+  wrap.appendChild(ch);
+  const o = schOverzicht(wie);
+  // herkende betalingen: kloppen ze?
+  const herk = schHerkendOpen(wie);
+  if(herk.length){
+    const hs = prvSectie(wrap, 'Herkend in afschrift · klopt dit?');
+    const l = document.createElement('div'); l.className = 'nj-kaart nj-lijst sch-herk-lijst';
+    herk.forEach(h=>l.appendChild(schHerkendRij(h, ()=>render())));
+    hs.appendChild(l);
+  }
+  // samenvatting
+  if(o.alle.length){
+    const pct = o.totaal ? Math.round((o.totaal - o.open) / o.totaal * 100) : 0;
+    const maanden = o.vrij ? Math.max(1, o.plannen.reduce((a, x)=>Math.max(a, x.p.wacht + x.p.n), 0)) : 0;
+    const k = document.createElement('section');
+    k.className = 'nj-kaart sch-kop';
+    k.innerHTML = '<span class="prv-saldo-lbl">Nog af te lossen</span><b class="sch-groot">'+schEur(o.open)+'</b>'+
+      '<span class="sch-sub">van '+schEur(o.totaal)+' · '+pct+'% al betaald</span><span class="prv-balk groot"><i style="width:'+pct+'%"></i></span>'+
+      (o.actief.length ? '<div class="sch-vrij"><span class="sch-vrij-ic">'+njIco(o.vrij ? 'check' : 'info', 18, 2.6)+'</span><span><small>Schuldenvrij</small><b>'+(o.vrij ? schMaandTekst(o.vrij) : 'nog onbekend')+'</b></span>'+
+        (o.vrij ? '<span class="sch-vrij-r"><small>nog</small><b>'+maanden+' maand'+(maanden === 1 ? '' : 'en')+'</b></span>' : '')+'</div>'+
+        (o.zonderPlan.length ? '<span class="sch-sub">Vul bij '+njEsc(o.zonderPlan.map(s=>s.naam).join(', '))+' in hoeveel er per maand betaald wordt.</span>' : '') :
+        '<div class="sch-vrij klaar"><span class="sch-vrij-ic">'+njIco('check', 18, 2.6)+'</span><span><small>Gefeliciteerd</small><b>Alles afbetaald</b></span></div>')+
+      schGrafiek(o);
+    wrap.appendChild(k);
+  } else {
+    wrap.appendChild(prvLeeg('Nog geen schulden'+(wie ? ' van '+schWieNaam(wie) : '')+'. Tik op "Schuld" om er een toe te voegen: bij wie, hoeveel er nog open staat en hoeveel er per maand betaald wordt.'));
+  }
+  // elke maand
+  if(o.actief.length || o.vast || o.inkomen){
+    const s1 = prvSectie(wrap, 'Elke maand');
+    const m = document.createElement('div');
+    m.className = 'nj-kaart sch-maand';
+    const uit = o.vast + o.afl;
+    m.innerHTML = (wie ? (o.inkomen ? '<div><span>Inkomen</span><b class="plus">+ '+schEur(o.inkomen)+'</b></div>' : '') : '')+
+      '<div><span>Vaste kosten <small>('+schVastLijst(wie).length+')</small></span><b>− '+schEur(o.vast)+'</b></div>'+
+      '<div><span>Aflossen schulden <small>('+o.actief.length+')</small></span><b>− '+schEur(o.afl)+'</b></div>'+
+      (o.inkomen ? '<div class="tot"><span>Over om van te leven</span><b class="'+(o.inkomen - uit < 0 ? 'min' : '')+'">'+schEur(o.inkomen - uit)+'</b></div>' : '<div class="tot"><span>Samen per maand</span><b class="neutraal">'+schEur(uit)+'</b></div>');
+    if(wie){
+      const ib = document.createElement('button');
+      ib.type = 'button';
+      ib.className = 'sch-nieuw';
+      ib.innerHTML = njIco(o.inkomen ? 'schakel' : 'plus', 16, 2.4)+'<span>'+(o.inkomen ? 'Inkomen wijzigen' : 'Inkomen invullen (mag ook niet)')+'</span>';
+      ib.onclick = ()=>{
+        const w = prompt('Inkomen van '+schWieNaam(wie)+' per maand (bijv. uitkering of pensioen). Leeg = niet meetellen.', o.inkomen ? prvCentenInvoer(o.inkomen) : '');
+        if(w === null) return;
+        const c = prvCenten(w);
+        if(String(w).trim() && !(c >= 0)){ toast('Dat bedrag snap ik niet', true); return; }
+        if(c > 0) schData.inkomen[wie] = c; else delete schData.inkomen[wie];
+        schBewaar(); render();
+      };
+      m.appendChild(ib);
+    }
+    s1.appendChild(m);
+  }
+  // tijdlijn
+  const pl = o.plannen.filter(x=>x.p.eind).sort((a, b)=>a.p.eind.localeCompare(b.p.eind) || a.s.naam.localeCompare(b.s.naam));
+  if(pl.length){
+    const s2 = prvSectie(wrap, 'Tijdlijn');
+    let afl = o.afl;
+    const regels = [{w:'Nu · '+schMaandTekst(schNuMaand()), t:o.actief.length+' schuld'+(o.actief.length === 1 ? '' : 'en')+', '+schEur(o.afl)+' aflossen per maand', s:o.inkomen ? schEur(o.inkomen - o.vast - o.afl)+' per maand over' : '', nu:true}];
+    pl.forEach((x, i)=>{
+      afl -= x.s.perMaand;
+      const laatste = i === pl.length - 1 && !o.zonderPlan.length;
+      const volg = schPlus(x.p.eind, 1);
+      regels.push({w:schMaandTekst(x.p.eind), t:(laatste ? 'Schuldenvrij! ' : '')+x.s.naam+' afbetaald'+(!wie && x.s.wie ? ' ('+schWieNaam(x.s.wie)+')' : ''),
+        s:'Vanaf '+schMaandTekst(volg)+': '+(o.inkomen ? schEur(o.inkomen - o.vast - afl)+' per maand over' : (afl > 0 ? 'nog '+schEur(afl)+' per maand aflossen' : 'niets meer aflossen'))+' ('+('+ '+schEur(x.s.perMaand)).replace(/ /g, '\u00A0')+')', vrij:laatste});
+    });
+    s2.insertAdjacentHTML('beforeend', '<ol class="nj-kaart sch-tijdlijn">'+regels.map(r=>'<li class="'+(r.nu ? 'nu' : '')+(r.vrij ? ' vrij' : '')+'"><i></i><span><small>'+njEsc(r.w)+'</small><b>'+njEsc(r.t)+'</b>'+(r.s ? '<em>'+njEsc(r.s)+'</em>' : '')+'</span></li>').join('')+'</ol>');
+  }
+  // schulden
+  const s3 = prvSectie(wrap, 'Schulden ('+o.actief.length+')');
+  const l3 = document.createElement('div'); l3.className = 'nj-kaart sch-lijst';
+  const rij = s=>{
+    const p = schPlan(s), pct = s.totaal ? Math.round((s.totaal - schOpen(s)) / s.totaal * 100) : 0;
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'sch-rij'+(p.klaar ? ' klaar' : '');
+    r.innerHTML = '<span class="sch-rij-kop"><b>'+njEsc(s.naam)+'</b><b>'+(p.klaar ? 'afbetaald' : schEur(schOpen(s)))+'</b></span>'+
+      '<span class="sch-rij-sub"><span>'+njEsc([!wie && s.wie ? schWieNaam(s.wie) : '', s.soort, s.perMaand ? schEur(s.perMaand)+' per maand' : 'geen bedrag per maand'].filter(Boolean).join(' · '))+'</span><span>'+(p.klaar ? '' : (p.eind ? 'klaar '+schMaandTekst(p.eind) : ''))+'</span></span>'+
+      '<span class="prv-balk"><i style="width:'+pct+'%"></i></span>';
+    r.onclick = ()=>prvGa({mode:'p_schuld', id:s.id});
+    return r;
+  };
+  o.actief.slice().sort((a, b)=>schOpen(b) - schOpen(a)).forEach(s=>l3.appendChild(rij(s)));
+  const nieuw = document.createElement('button');
+  nieuw.type = 'button';
+  nieuw.className = 'sch-nieuw';
+  nieuw.innerHTML = njIco('plus', 18, 2.4)+'<span>Schuld toevoegen</span>';
+  nieuw.onclick = ()=>prvGa({mode:'p_schuld', id:'nieuw'});
+  l3.appendChild(nieuw);
+  s3.appendChild(l3);
+  const af = o.alle.filter(s=>schOpen(s) <= 0);
+  if(af.length){
+    const d = document.createElement('details'); d.className = 'sch-af';
+    d.innerHTML = '<summary>Afbetaald ('+af.length+')</summary>';
+    const l = document.createElement('div'); l.className = 'nj-kaart sch-lijst';
+    af.forEach(s=>l.appendChild(rij(s)));
+    d.appendChild(l);
+    s3.appendChild(d);
+  }
+  // vaste kosten
+  const vl = schVastLijst(wie).slice().sort((a, b)=>(a.dag || 0) - (b.dag || 0));
+  const s4 = prvSectie(wrap, 'Vaste kosten'+(vl.length ? ' · '+schEur(o.vast)+' per maand' : ''));
+  const l4 = document.createElement('div'); l4.className = 'nj-kaart sch-lijst';
+  vl.forEach(v=>{
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'prv-vast-rij sch-vast-rij';
+    r.innerHTML = '<span class="prv-vast-dag">'+(v.dag || '?')+'<small>e</small></span><span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(v.naam)+'</span><span class="nj-rij-sub">elke maand'+(!wie && v.wie ? ' · '+njEsc(schWieNaam(v.wie)) : '')+'</span></span><b>'+schEur(v.bedrag)+'</b>';
+    r.onclick = ()=>prvGa({mode:'p_schuldvast', id:v.id});
+    l4.appendChild(r);
+  });
+  const nv = document.createElement('button');
+  nv.type = 'button';
+  nv.className = 'sch-nieuw';
+  nv.innerHTML = njIco('plus', 18, 2.4)+'<span>Vaste kosten toevoegen</span>';
+  nv.onclick = ()=>prvGa({mode:'p_schuldvast', id:'nieuw'});
+  l4.appendChild(nv);
+  s4.appendChild(l4);
+  // voor wie (iemand buiten het huishouden)
+  const s5 = prvSectie(wrap, 'Ook bijhouden voor');
+  const l5 = document.createElement('div'); l5.className = 'nj-lijst';
+  schData.personen.forEach(p=>{
+    l5.appendChild(prvActieRij('schakel', p.naam, 'Niet in jullie huishoudboekje · tik om de naam te wijzigen', ()=>{
+      const n = prompt('Naam', p.naam); if(n === null) return;
+      const t = n.trim();
+      if(!t){
+        if(schLijst(p.id).length || schVastLijst(p.id).length || Object.keys(prvRekeningen).some(i=>prvRekeningen[i].persoon === p.id)){ toast('Eerst de schulden, vaste kosten en rekeningen van '+p.naam+' weghalen', true); return; }
+        if(!confirm(p.naam+' weghalen?')) return;
+        schData.personen = schData.personen.filter(x=>x.id !== p.id); if(schWie === p.id) schWie = null;
+      } else p.naam = t;
+      schBewaar(); render();
+    }));
+  });
+  l5.appendChild(prvActieRij('plus', 'Iemand toevoegen', 'Bijv. moeder of een broer', ()=>{
+    const n = prompt('Voor wie wil je schulden of vaste kosten bijhouden?'); if(!n || !n.trim()) return;
+    const id = 'x_'+n.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12)+Date.now().toString(36).slice(-3);
+    schData.personen.push({id:id, naam:n.trim()}); schBewaar(); schWie = id; render();
+  }));
+  s5.appendChild(l5);
+  s5.insertAdjacentHTML('beforeend', '<p class="prv-uitleg">Lees je een afschrift in van '+njEsc(schData.personen.map(p=>p.naam).join(' of ') || 'iemand anders')+'? Kies bij "Van wie" zijn naam: die betalingen tellen dan niet mee in jullie huishoudboekje, maar aflossingen worden wel herkend.</p>');
+  prvFab('Schuld', ()=>prvGa({mode:'p_schuld', id:'nieuw'}));
+}
+
+// ----- één schuld: maken of wijzigen -----
+function schBewerk(wrap, kop){
+  const s = view.id === 'nieuw' ? null : schData.schulden.find(x=>x.id === view.id);
+  if(view.id !== 'nieuw' && !s){ prvGa({mode:'p_schulden'}); return; }
+  kop('Privé · Schulden', s ? s.naam : 'Nieuwe schuld');
+  if(view.f === undefined){
+    view.f = s ? {wie:s.wie || 'x_vader', soort:s.soort || 'Betalingsregeling', herinner:s.herinner !== false, rek:s.rek || ''} :
+      {wie:(schWie || (schData.personen[0] ? schData.personen[0].id : 'samen')), soort:'Betalingsregeling', herinner:true, rek:''};
+  }
+  const f = view.f;
+  if(s){
+    const p = schPlan(s), betaald = s.totaal - schOpen(s), pct = s.totaal ? Math.round(betaald / s.totaal * 100) : 0;
+    const k = document.createElement('section');
+    k.className = 'nj-kaart sch-kop';
+    k.innerHTML = '<span class="prv-saldo-lbl">Nog open</span><b class="sch-groot">'+(p.klaar ? 'Afbetaald' : schEur(p.open))+'</b>'+
+      '<span class="sch-sub">'+schEur(betaald)+' van '+schEur(s.totaal)+' betaald'+(p.eind ? ' · nog '+p.n+' keer '+schEur(s.perMaand) : '')+'</span><span class="prv-balk groot"><i style="width:'+pct+'%"></i></span>'+
+      (p.eind ? '<div class="sch-vrij"><span class="sch-vrij-ic">'+njIco('kalender', 18, 2.2)+'</span><span><small>Laatste betaling</small><b>'+prvDatum(schBetaalDatum(s, p.eind)).getDate()+' '+schMaandTekst(p.eind)+'</b></span></div>' : '');
+    wrap.appendChild(k);
+  }
+  const ibans = Object.keys(prvRekeningen);
+  const fk = document.createElement('section');
+  fk.className = 'nj-kaart prv-form';
+  const dagen = []; for(let d = 1; d <= 31; d++) dagen.push(d);
+  fk.innerHTML =
+    '<div class="prv-veld"><span>Van wie is de schuld</span><div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+schWieKeuzes().map(k=>'<button type="button" class="nj-chip'+(f.wie === k.id ? ' aan' : '')+'" data-w="'+njEsc(k.id)+'">'+njEsc(k.naam)+'</button>').join('')+'</div></div>'+
+    prvVeld('Bij wie (schuldeiser)', '<input id="schNaam" type="text" placeholder="Bijv. Belastingdienst, CZ, Eneco" value="'+njEsc(s ? s.naam : '')+'">')+
+    '<div class="prv-veld"><span>Soort</span><div class="nj-chips prv-soort" role="group" aria-label="Soort">'+SCH_SOORTEN.map(x=>'<button type="button" class="nj-chip'+(f.soort === x ? ' aan' : '')+'" data-s="'+x+'">'+x+'</button>').join('')+'</div></div>'+
+    '<div class="sch-twee">'+prvVeld('Totale schuld', '<span class="prv-euro"><span>€</span><input id="schTot" type="text" inputmode="decimal" placeholder="0,00" value="'+(s ? prvCentenInvoer(s.totaal) : '')+'"></span>')+
+      prvVeld('Nog open', '<span class="prv-euro"><span>€</span><input id="schOpen" type="text" inputmode="decimal" placeholder="zelfde" value="'+(s ? prvCentenInvoer(schOpen(s)) : '')+'"></span>')+'</div>'+
+    '<div class="sch-twee">'+prvVeld('Per maand', '<span class="prv-euro"><span>€</span><input id="schPm" type="text" inputmode="decimal" placeholder="0,00" value="'+(s ? prvCentenInvoer(s.perMaand) : '')+'"></span>')+
+      prvVeld('Betaaldag', '<select id="schDag">'+dagen.map(d=>'<option value="'+d+'"'+((s ? s.dag : 1) === d ? ' selected' : '')+'>de '+d+'e</option>').join('')+'</select>')+'</div>'+
+    prvVeld('Betaald van rekening', '<select id="schRek"><option value="">Weet ik niet · alle rekeningen</option>'+ibans.map(i=>'<option value="'+njEsc(i)+'"'+(f.rek === i ? ' selected' : '')+'>'+njEsc(prvRekeningen[i].naam+' · '+schWieNaam(prvRekeningen[i].persoon || 'samen')+' · '+prvIbanKort(i))+'</option>').join('')+'</select>')+
+    prvVeld('Herkennen in het afschrift aan', '<input id="schZoek" type="text" placeholder="Zelfde als de naam" value="'+njEsc(s && s.zoek ? s.zoek : '')+'">')+
+    prvVeld('Kenmerk / dossiernummer (mag leeg)', '<input id="schKenmerk" type="text" value="'+njEsc(s && s.kenmerk ? s.kenmerk : '')+'">')+
+    '<div class="prv-instel-rij sch-schakel"><span class="nj-rij-tekst"><span class="nj-rij-titel">Herinnering in de agenda</span><span class="nj-rij-sub">Op de betaaldag, ook in je telefoon-agenda als die gekoppeld is</span></span>'+
+      '<button type="button" class="prv-switch'+(f.herinner ? ' aan' : '')+'" role="switch" aria-checked="'+(f.herinner ? 'true' : 'false')+'" aria-label="Herinnering in de agenda"><i></i></button></div>'+
+    (ibans.length ? '' : '<span class="prv-agenda-bron">Nog geen rekeningen: lees eerst een afschrift in (Huishoudboekje → Bankafschrift), dan kun je hier de rekening kiezen.</span>');
+  fk.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{ f.wie = b.getAttribute('data-w'); fk.querySelectorAll('[data-w]').forEach(c=>c.classList.toggle('aan', c === b)); }; });
+  fk.querySelectorAll('[data-s]').forEach(b=>{ b.onclick = ()=>{ f.soort = b.getAttribute('data-s'); fk.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('aan', c === b)); }; });
+  fk.querySelector('#schRek').onchange = e=>{ f.rek = e.target.value; };
+  const sw = fk.querySelector('.prv-switch');
+  sw.onclick = ()=>{ f.herinner = !f.herinner; sw.classList.toggle('aan', f.herinner); sw.setAttribute('aria-checked', f.herinner ? 'true' : 'false'); };
+  wrap.appendChild(fk);
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.className = 'nj-knop-primair prv-knop';
+  ok.textContent = s ? 'Opslaan' : 'Toevoegen';
+  ok.onclick = ()=>{
+    const naam = document.getElementById('schNaam').value.trim();
+    const tot = prvCenten(document.getElementById('schTot').value);
+    const openTxt = document.getElementById('schOpen').value.trim();
+    const open = openTxt ? prvCenten(openTxt) : tot;
+    const pmTxt = document.getElementById('schPm').value.trim();
+    const pm = pmTxt ? prvCenten(pmTxt) : 0;
+    if(!naam){ toast('Vul in bij wie de schuld is', true); return; }
+    if(!(tot > 0)){ toast('Vul de totale schuld in', true); return; }
+    if(!(open >= 0) || open > tot){ toast('"Nog open" moet tussen € 0 en de totale schuld liggen', true); return; }
+    if(!(pm >= 0)){ toast('Dat bedrag per maand snap ik niet', true); return; }
+    const doel = s || {id:'s'+Date.now().toString(36), betalingen:[], gemaakt:Date.now()};
+    const oudOpen = s ? schOpen(s) : null;
+    Object.assign(doel, {wie:f.wie, naam:naam, soort:f.soort, totaal:tot, perMaand:pm, dag:parseInt(document.getElementById('schDag').value, 10) || 1,
+      rek:f.rek, zoek:document.getElementById('schZoek').value.trim(), kenmerk:document.getElementById('schKenmerk').value.trim(), herinner:f.herinner});
+    doel.vooraf = Math.max(0, tot - open - schBetaald(doel));
+    // nieuw, of 'nog open' met de hand veranderd: alleen betalingen van ná vandaag herkennen
+    if(!s || oudOpen !== open) doel.peil = vandaagIso();
+    if(!s) schData.schulden.push(doel);
+    schBewaar(); schAgendaBijwerken();
+    const p = schPlan(doel);
+    toast((s ? 'Opgeslagen' : 'Schuld toegevoegd')+(p.eind ? ' · klaar in '+schMaandTekst(p.eind) : ''));
+    schWie = schWie === null ? null : doel.wie;
+    prvGa({mode:'p_schulden'});
+  };
+  wrap.appendChild(ok);
+  if(!s) return;
+  // betalingen
+  const sec = prvSectie(wrap, 'Betalingen');
+  const l = document.createElement('div'); l.className = 'nj-kaart sch-lijst';
+  const bet = (s.betalingen || []).slice().sort((a, b)=>b.datum.localeCompare(a.datum));
+  if(!bet.length) l.appendChild(prvLeeg('Nog geen betalingen bijgehouden. Ze worden herkend in een ingelezen afschrift, of voeg ze hieronder met de hand toe.'));
+  bet.forEach(b=>{
+    const r = document.createElement('div');
+    r.className = 'prv-vast-rij';
+    r.innerHTML = '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(prvDatum(b.datum).getDate()+' '+PRV_MAANDEN[prvDatum(b.datum).getMonth()]+' '+b.datum.slice(0, 4))+'</span><span class="nj-rij-sub">'+(b.bron === 'afschrift' ? 'uit afschrift' : 'met de hand')+'</span></span><b>'+schEur(b.bedrag)+'</b>'+
+      '<button type="button" class="nj-ib prv-item-weg" aria-label="Betaling weghalen">'+njIco('kruis', 16, 2.4)+'</button>';
+    r.querySelector('button').onclick = ()=>{
+      if(!confirm('Betaling van '+schEur(b.bedrag)+' weghalen?')) return;
+      s.betalingen = s.betalingen.filter(x=>x !== b);
+      schBewaar(); schAgendaBijwerken(); render();
+    };
+    l.appendChild(r);
+  });
+  // met de hand toevoegen
+  const n = document.createElement('div');
+  n.className = 'sch-hand';
+  n.innerHTML = '<input id="schBD" type="date" aria-label="Datum" value="'+vandaagIso()+'"><span class="prv-euro"><span>€</span><input id="schBB" type="text" inputmode="decimal" aria-label="Bedrag" value="'+prvCentenInvoer(s.perMaand)+'"></span>'+
+    '<button type="button" class="nj-knop-primair">'+njIco('plus', 16, 2.4)+'<span>Betaald</span></button>';
+  n.querySelector('button').onclick = ()=>{
+    const d = document.getElementById('schBD').value, c = prvCenten(document.getElementById('schBB').value);
+    if(!d || !(c > 0)){ toast('Vul datum en bedrag in', true); return; }
+    s.betalingen = s.betalingen || [];
+    s.betalingen.push({id:'b'+Date.now().toString(36), datum:d, bedrag:c, bron:'hand'});
+    schBewaar(); schAgendaBijwerken();
+    toast(schOpen(s) <= 0 ? s.naam+' is helemaal afbetaald!' : 'Betaling toegevoegd · nog '+schEur(schOpen(s))+' open');
+    render();
+  };
+  l.appendChild(n);
+  sec.appendChild(l);
+  const weg = document.createElement('button');
+  weg.type = 'button';
+  weg.className = 'nj-knop-rand prv-knop-weg';
+  weg.textContent = 'Schuld verwijderen';
+  weg.onclick = ()=>{
+    if(!confirm('Schuld "'+s.naam+'" verwijderen?')) return;
+    schData.schulden = schData.schulden.filter(x=>x !== s);
+    schBewaar(); schAgendaBijwerken(); toast('Schuld verwijderd'); prvGa({mode:'p_schulden'});
+  };
+  wrap.appendChild(weg);
+}
+
+// ----- vaste kosten: maken of wijzigen -----
+function schVastBewerk(wrap, kop){
+  const v = view.id === 'nieuw' ? null : schData.vast.find(x=>x.id === view.id);
+  if(view.id !== 'nieuw' && !v){ prvGa({mode:'p_schulden'}); return; }
+  kop('Privé · Schulden', v ? v.naam : 'Vaste kosten');
+  if(view.f === undefined) view.f = {wie: v ? v.wie : (schWie || (schData.personen[0] ? schData.personen[0].id : 'samen'))};
+  const f = view.f;
+  const dagen = []; for(let d = 1; d <= 31; d++) dagen.push(d);
+  const k = document.createElement('section');
+  k.className = 'nj-kaart prv-form';
+  k.innerHTML = '<div class="prv-veld"><span>Van wie</span><div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+schWieKeuzes().map(x=>'<button type="button" class="nj-chip'+(f.wie === x.id ? ' aan' : '')+'" data-w="'+njEsc(x.id)+'">'+njEsc(x.naam)+'</button>').join('')+'</div></div>'+
+    prvVeld('Wat', '<input id="schVN" type="text" placeholder="Bijv. huur, energie, zorgverzekering" value="'+njEsc(v ? v.naam : '')+'">')+
+    '<div class="sch-twee">'+prvVeld('Per maand', '<span class="prv-euro"><span>€</span><input id="schVB" type="text" inputmode="decimal" placeholder="0,00" value="'+(v ? prvCentenInvoer(v.bedrag) : '')+'"></span>')+
+      prvVeld('Betaaldag', '<select id="schVD">'+dagen.map(d=>'<option value="'+d+'"'+((v ? v.dag : 1) === d ? ' selected' : '')+'>de '+d+'e</option>').join('')+'</select>')+'</div>';
+  k.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{ f.wie = b.getAttribute('data-w'); k.querySelectorAll('[data-w]').forEach(c=>c.classList.toggle('aan', c === b)); }; });
+  wrap.appendChild(k);
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.className = 'nj-knop-primair prv-knop';
+  ok.textContent = v ? 'Opslaan' : 'Toevoegen';
+  ok.onclick = ()=>{
+    const naam = document.getElementById('schVN').value.trim(), c = prvCenten(document.getElementById('schVB').value);
+    if(!naam){ toast('Vul in wat het is', true); return; }
+    if(!(c > 0)){ toast('Vul het bedrag per maand in', true); return; }
+    const doel = v || {id:'v'+Date.now().toString(36)};
+    Object.assign(doel, {wie:f.wie, naam:naam, bedrag:c, dag:parseInt(document.getElementById('schVD').value, 10) || 1});
+    if(!v) schData.vast.push(doel);
+    schBewaar(); toast(v ? 'Opgeslagen' : 'Vaste kosten toegevoegd');
+    prvGa({mode:'p_schulden'});
+  };
+  wrap.appendChild(ok);
+  if(v){
+    const weg = document.createElement('button');
+    weg.type = 'button';
+    weg.className = 'nj-knop-rand prv-knop-weg';
+    weg.textContent = 'Verwijderen';
+    weg.onclick = ()=>{ if(!confirm('"'+v.naam+'" verwijderen?')) return; schData.vast = schData.vast.filter(x=>x !== v); schBewaar(); prvGa({mode:'p_schulden'}); };
+    wrap.appendChild(weg);
+  }
+}
 
 // ===================== SEGMENTEN: lijst, kaart met vlakken, bijwerken vanuit de looplijst =====================
 var NJ_SEG_KLEUREN = {
