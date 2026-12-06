@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-06.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-06.2');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -2032,6 +2032,114 @@ html[data-thema] body.nj-persoon header .menu{display:none}
 .sch-schakel{display:flex;align-items:center;gap:12px;padding:4px 0}
 .sch-schakel > .nj-rij-tekst{flex:1;min-width:0}
 .sch-twee .prv-euro, .sch-hand .prv-euro{width:auto;flex:1 1 auto;min-width:0}
+
+/* ===== vier knoppen bovenin het huishoudboekje ===== */
+.vk-tegels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.vk-tegel{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:12px 13px;border-radius:16px;border:1px solid var(--nj-lijn);background:var(--nj-kaart);color:var(--nj-ink);font-family:inherit;text-align:left;cursor:pointer}
+.vk-tegel:active{background:var(--prv-bg);border-color:var(--prv-rand)}
+.vk-tegel-kop{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;width:100%;margin-bottom:4px}
+.vk-tegel-kop .sch-badge{margin-left:0;vertical-align:0}
+.vk-tegel > b{font-size:15.5px;font-weight:800}
+.vk-tegel-sub{font-size:12.5px;font-weight:600;color:var(--nj-muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ===== vanuit welke ===== */
+.vk-van{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 12px 10px 12px;margin-bottom:10px;border-radius:16px;border:1.5px solid var(--prv-rand);background:var(--nj-kaart);color:var(--nj-ink);font-family:inherit;text-align:left;cursor:pointer}
+.vk-van:active{background:var(--prv-bg)}
+.vk-van-lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--prv)}
+.vk-van-wissel{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:99px;background:var(--prv-zacht);color:var(--prv-donker);font-size:13px;font-weight:800;flex:0 0 auto}
+.vk-kies-lijst{display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0;padding-bottom:6px}
+.vk-kies-groep{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E7EE;border-radius:16px;overflow:hidden}
+.vk-kies-lijst > .vk-kies-rij{background:#fff;border:1px solid #E2E7EE;border-radius:16px}
+.vk-kies-rij{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 12px;border:none;background:transparent;color:#0E1A2B;font-family:inherit;text-align:left;cursor:pointer}
+.vk-kies-rij + .vk-kies-rij{border-top:1px solid #EDF1F5}
+.vk-kies-rij.aan{background:var(--prv-bg);box-shadow:inset 3px 0 0 var(--prv)}
+.vk-kies-rij .nj-rij-tekst{flex:1 1 auto;min-width:0}
+.vk-kies-rek{min-height:50px;padding-left:16px}
+.vk-kies-rek .nj-ico{width:30px;height:30px;border-radius:9px}
+.vk-kies-rek .nj-rij-titel{font-size:14px}
+.vk-kies-lijn{width:12px;height:22px;border-left:2px solid #D5DDE8;border-bottom:2px solid #D5DDE8;border-bottom-left-radius:6px;margin:-18px 0 0 6px;flex:0 0 auto}
+.vk-kies-w{font-size:13.5px;font-weight:800;color:#0E1A2B;white-space:nowrap;flex:0 0 auto}
+.vk-kies-v{width:18px;display:flex;justify-content:center;color:var(--prv);flex:0 0 auto}
+
+/* ===== maand kiezen ===== */
+.vk-maandnav{display:flex;align-items:center;gap:8px;padding:8px;border-radius:16px;background:var(--nj-kaart);border:1px solid var(--nj-lijn);color:var(--nj-ink)}
+.vk-maandnav .nj-ib{display:flex;align-items:center;justify-content:center;padding:0;background:var(--prv-zacht);color:var(--prv-donker)}
+.vk-maandnav .nj-ib:disabled{opacity:.35;cursor:default}
+.vk-maand{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.vk-maand b{font-size:17px;font-weight:800}
+.vk-maand small{font-size:12px;font-weight:700;color:var(--nj-muted)}
+.vk-naar-nu{align-self:center;margin-top:-4px}
+
+/* ===== saldo onbekend / let op ===== */
+.vk-let{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;border-color:#F5D9A8;background:#FFFBF2}
+.vk-let > span:nth-child(2){flex:1 1 200px;display:flex;flex-direction:column;gap:3px}
+.vk-let b{font-size:15px;font-weight:800}
+.vk-let small{font-size:13px;line-height:1.4;color:#5A6A7E;font-weight:600}
+.vk-let-ic{width:34px;height:34px;border-radius:10px;background:#FDF1DC;color:#8A5A00;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vk-let .prv-knop-rand{width:100%}
+.vk-saldo-knop{display:inline-flex;align-items:center;gap:6px}
+
+/* ===== kop met saldo ===== */
+.vk-kop{display:flex;flex-direction:column;gap:10px}
+.vk-kop-rij{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.vk-kop-rij > span{display:flex;flex-direction:column;min-width:0}
+.vk-kop-rij .r{text-align:right;align-items:flex-end}
+.vk-kop-rij small, .vk-na small{font-size:12px;font-weight:700;color:var(--nj-muted)}
+.vk-kop-rij b{font-size:18px;font-weight:800;color:var(--nj-ink);white-space:nowrap}
+.vk-kop-nu{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--prv-bg)}
+.vk-kop-nu small{font-size:13px;font-weight:800;color:var(--prv)}
+.vk-kop-nu b{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--prv-donker);white-space:nowrap}
+.vk-kop b.min, .vk-na b.min, .vk-bedrag small.min, .vk-nu-saldo b.min{color:#B42318}
+.vk-kop .plus{color:#15803D}
+.vk-na{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--prv-bg);color:var(--prv)}
+.vk-na > span{display:flex;flex-direction:column}
+.vk-na > .r{margin-left:auto;text-align:right}
+.vk-na b{font-size:19px;font-weight:800;color:var(--nj-ink)}
+.vk-noot{margin:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--nj-muted)}
+.vk-noot b{color:var(--nj-ink)}
+.vk-graf{width:100%;height:auto;overflow:visible}
+.vk-graf .as{stroke:#E2E7EE;stroke-width:1}
+.vk-graf .nul{stroke:#E8A0A0;stroke-width:1;stroke-dasharray:3 3}
+.vk-graf .lijn{fill:none;stroke:var(--prv);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vk-graf .lijn.verwacht{stroke-dasharray:4 4;opacity:.8}
+.vk-graf .vandaag{stroke:var(--prv-rand);stroke-width:1.5}
+.vk-graf .stip{fill:var(--prv);stroke:#fff;stroke-width:2}
+.vk-graf .lbl{font-size:11px;font-weight:700;fill:#5A6A7E}
+
+/* ===== tijdlijn-regels ===== */
+.vk-lijn{list-style:none;margin:0;padding:6px 0}
+.vk-lijn li{position:relative}
+.vk-lijn li.vk-r::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--nj-lijn2)}
+.vk-lijn li.vk-r:first-child::before{top:50%}
+.vk-lijn li.vk-r:last-child::before{bottom:50%}
+.vk-lijn li.vk-r > button{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:7px 14px 7px 14px;border:none;background:transparent;color:var(--nj-ink);font-family:inherit;text-align:left;cursor:pointer}
+.vk-lijn li.vk-r > button:disabled{cursor:default;opacity:1}
+.vk-lijn li.vk-r > button:not(:disabled):active{background:var(--prv-bg)}
+.vk-stip{width:16px;height:16px;border-radius:50%;flex:0 0 auto;background:#fff;border:2.5px solid #B8C3D1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#fff}
+.vk-r.vast .vk-stip{border-color:var(--prv)}
+.vk-r.echt.vast .vk-stip{background:var(--prv)}
+.vk-r.verwacht .vk-stip{border-style:dashed}
+.vk-r.niet .vk-stip{border-color:#D97706}
+.vk-dag{width:30px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.vk-dag b{font-size:16px;font-weight:800}
+.vk-dag small{font-size:11px;font-weight:700;color:var(--nj-muted)}
+.vk-r .nj-rij-tekst{flex:1 1 auto;min-width:0}
+.vk-r.verwacht .nj-rij-titel, .vk-r.niet .nj-rij-titel{color:#3D4B5E}
+.vk-r.niet .nj-rij-sub{color:#B45309}
+.vk-bedrag{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;line-height:1.2}
+.vk-bedrag b{font-size:15px;font-weight:800;white-space:nowrap}
+.vk-bedrag b.plus{color:#15803D}
+.vk-bedrag b.uit{color:#94A3B8;text-decoration:line-through}
+.vk-r.verwacht .vk-bedrag b{opacity:.85}
+.vk-bedrag small{font-size:12px;font-weight:700;color:var(--nj-muted);white-space:nowrap}
+.vk-nu{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:4px 0;background:var(--prv-bg)}
+.vk-nu-lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--prv)}
+.vk-nu-lijn{flex:1 1 auto;height:2px;background:var(--prv);opacity:.35;border-radius:2px}
+.vk-nu-saldo{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.vk-nu-saldo small{font-size:11px;font-weight:700;color:var(--nj-muted)}
+.vk-nu-saldo b{font-size:17px;font-weight:800;color:var(--nj-ink)}
+.vk-rek-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.vk-rek-knoppen .nj-chip{display:inline-flex;align-items:center;gap:6px}
 </style>
 <script>
 // Offline service worker
@@ -2312,7 +2420,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-06.1';
+const APP_VERSION = '2026-12-06.2';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -2938,9 +3046,10 @@ try{ prvNotities = JSON.parse(localStorage.getItem(STORAGE_NOTITIES)) || []; }ca
 function prvBewaarNotities(){ try{ localStorage.setItem(STORAGE_NOTITIES, JSON.stringify(prvNotities)); }catch(e){} }
 function prvAan(){ return !!(prvInstel && prvInstel.aan); }
 var PRV_HUBS = ['p_overzicht','p_agenda','p_taken','p_huishoud','p_notities','p_instel'];
-var PRV_OUDER = {p_afspraak:'p_agenda', p_bedrag:'p_huishoud', p_potjes:'p_huishoud', p_vastelasten:'p_huishoud', p_spaar:'p_huishoud', p_notitie:'p_notities', p_agendacontrole:'p_instel', p_personen:'p_instel', p_rekeningen:'p_huishoud', p_bank:'p_huishoud', p_taak:'p_taken', p_schulden:'p_huishoud', p_schuld:'p_schulden', p_schuldvast:'p_schulden'};
+var PRV_OUDER = {p_afspraak:'p_agenda', p_bedrag:'p_huishoud', p_potjes:'p_huishoud', p_vastelasten:'p_huishoud', p_spaar:'p_huishoud', p_notitie:'p_notities', p_agendacontrole:'p_instel', p_personen:'p_instel', p_rekeningen:'p_huishoud', p_bank:'p_huishoud', p_taak:'p_taken', p_schulden:'p_huishoud', p_schuld:'p_schulden', p_schuldvast:'p_schulden', p_tijdlijn:'p_huishoud', p_vastkost:'p_vastelasten'};
 function prvTerug(){
   if(view.mode === 'p_spaar' && view.bewerk && view.id !== 'nieuw'){ prvGa({mode:'p_spaar', id:view.id}); return; }
+  if(view.terug){ prvGa({mode:view.terug}); return; }
   prvGa({mode: PRV_OUDER[view.mode] || 'p_overzicht'});
 }
 function njIsPrive(m){ return /^p_/.test(m || ''); }
@@ -3264,7 +3373,8 @@ function njRenderPrive(){
   if(m === 'p_notitie'){ return prvNotitie(wrap, kop); }
   if(m === 'p_schulden'){ return schScherm(wrap, kop); }
   if(m === 'p_schuld'){ return schBewerk(wrap, kop); }
-  if(m === 'p_schuldvast'){ return schVastBewerk(wrap, kop); }
+  if(m === 'p_schuldvast' || m === 'p_vastkost'){ return vkBewerk(wrap, kop); }
+  if(m === 'p_tijdlijn'){ return vkTijdlijnScherm(wrap, kop); }
   if(m === 'p_instel'){ kop('Privé', 'Meer'); return prvInstellingen(wrap); }
   view = {mode:'p_overzicht'}; render();
 }
@@ -3403,7 +3513,7 @@ function prvHuishoud(wrap, kop){
   const ms = prvMaand || huidigeMaandSleutel();
   const [y, mm] = ms.split('-').map(Number);
   kop('Privé · Huishoudboekje', prvHoofd(PRV_MAANDEN[mm-1])+' '+y);
-  schKnop(wrap);
+  vkTegels(wrap);
   const nav = document.createElement('div');
   nav.className = 'prv-maandnav';
   const naar = (delta)=>{ let yy = y, m2 = mm + delta; if(m2 < 1){ m2 = 12; yy--; } if(m2 > 12){ m2 = 1; yy++; } prvMaand = yy+'-'+String(m2).padStart(2, '0'); render(); };
@@ -3417,7 +3527,6 @@ function prvHuishoud(wrap, kop){
   k.innerHTML = '<span class="prv-saldo-lbl">Over deze maand'+(prvRek && prvRekeningen[prvRek] ? ' · '+njEsc(prvRekeningen[prvRek].naam) : prvWie ? ' · '+njEsc(prvWieNaam(prvWie)) : '')+'</span><b class="'+(t.saldo < 0 ? 'min' : '')+'">'+prvEuro(t.saldo)+'</b>'+
     '<div class="prv-duo"><div class="prv-mini"><small>Inkomsten</small><b>'+prvEuro(t.inkomsten)+'</b></div><div class="prv-mini"><small>Uitgaven</small><b>'+prvEuro(t.uitgaven)+'</b></div></div>';
   wrap.appendChild(k);
-  prvVastKaart(wrap, ms);
   prvPerPersoon(wrap, ms);
   // per potje
   const trans = prvTransGefilterd(ms);
@@ -3952,6 +4061,7 @@ function prvImportScherm(res){
       toast(k+' betaling'+(k===1?'':'en')+' toegevoegd'+(nieuw ? ' · '+nieuw+' vaste last'+(nieuw===1?'':'en')+' gevonden' : ''));
       const ms = trans.filter(t=>t.aan).map(t=>t.datum.slice(0,7)).sort().pop();
       if(ms) prvMaand = ms === huidigeMaandSleutel() ? null : ms;
+      if(nieuw && res.iban && prvRekeningen[res.iban]){ vkZetVan(vkEigenaar(res.iban), res.iban); vkMaand = null; }
       prvGa(nieuw ? {mode:'p_vastelasten'} : {mode:'p_huishoud'});
       schNaImport(schVoor);
     };
@@ -3967,124 +4077,47 @@ const PRV_STOP = new Set(['de','het','een','van','sepa','incasso','algemeen','do
 function prvKern(sleutel){ const w = String(sleutel || '').split(' ').filter(x=>x.length >= 3 && !PRV_STOP.has(x) && !/^\d+$/.test(x)); return w[0] || ''; }
 function prvTransSleutel(t){ return prvKern(t.tegen ? prvSleutel(t.tegen) : prvSleutel(t.notitie || t.categorie || '')); }
 function prvVasteLastenVoorstel(){
+  // uit de afschriften: wat elke maand terugkomt (vaste kosten en vast inkomen), ook van rekeningen van iemand buiten het huishouden
   const groepen = {};
-  budgetTrans.forEach(t=>{
-    if(t.type !== 'uitgave') return;
+  budgetTrans.concat(typeof schData !== 'undefined' && schData ? (schData.trans || []) : []).forEach(t=>{
+    if(t.type !== 'uitgave' && t.type !== 'inkomst') return;
     const k = prvTransSleutel(t);
     if(!k || k.length < 3) return;
-    (groepen[k] = groepen[k] || []).push(t);
+    const g = (t.type === 'inkomst' ? 'in:' : '')+k;
+    (groepen[g] = groepen[g] || []).push(t);
   });
-  const bestaand = new Set(prvVast.lijst.map(v=>v.sleutel)), weg = new Set(prvVast.genegeerd || []);
+  const bestaand = new Set(prvVast.lijst.filter(v=>v.sleutel).map(v=>(v.soort === 'inkomst' ? 'in:' : '')+v.sleutel)), weg = new Set(prvVast.genegeerd || []);
   const voorstel = [];
-  Object.keys(groepen).forEach(k=>{
-    if(bestaand.has(k) || weg.has(k)) return;
-    const lijst = groepen[k].sort((a,b)=>b.datum.localeCompare(a.datum));
-    const laatste = lijst[0];
-    const tekst = lijst.map(t=>t.notitie || '').join(' ');
+  Object.keys(groepen).forEach(g=>{
+    if(bestaand.has(g) || weg.has(g)) return;
+    const lijst = groepen[g].sort((a,b)=>b.datum.localeCompare(a.datum));
+    const laatste = lijst[0], ink = laatste.type === 'inkomst', k = ink ? g.slice(3) : g;
+    // al met de hand ingevuld, of een aflossing van een schuld? Dan niet nog eens voorstellen
+    if(typeof vkPast === 'function' && prvVast.lijst.some(v=>vkPast(v, laatste))) return;
+    if(!ink && typeof schLijktOp === 'function' && schData.schulden.some(s=>schLijktOp(s, laatste))) return;
+    const tekst = lijst.map(t=>(t.notitie || '')+' '+(t.tegen || '')).join(' ');
     const maanden = new Set(lijst.map(t=>t.datum.slice(0,7)));
     const gelijk = lijst.length > 1 && Math.abs(lijst[0].bedrag - lijst[1].bedrag) <= Math.max(500, lijst[0].bedrag * 0.15);
-    const doorlopend = /doorlopend|periodieke? overboeking|periodiek/i.test(tekst);
-    const metPas = /\b(bea|gea|betaalpas|apple pay|google pay|pinbetaling|pin)\b/i.test(tekst);
-    const vasteSoort = /incasso/i.test(tekst) && ['Huur','Energie','Verzekeringen','Telefoon & internet','Abonnementen','Belastingen'].indexOf(laatste.categorie) >= 0;
-    if(!(doorlopend || vasteSoort || (maanden.size >= 2 && gelijk && !metPas))) return;
-    const namen = lijst.map(t=>t.tegen || prvTegenpartij(t.notitie)).filter(Boolean).sort((a,b)=>a.length - b.length);
-    voorstel.push({sleutel:k, naam:prvHoofd(namen[0] || laatste.categorie), bedrag:laatste.bedrag, dag:prvDatum(laatste.datum).getDate(), categorie:laatste.categorie,
-      waarom: doorlopend ? 'Doorlopende incasso' : (maanden.size >= 2 ? 'Elke maand betaald' : 'Incasso '+laatste.categorie.toLowerCase())});
-  });
-  return voorstel.sort((a,b)=>a.dag - b.dag);
-}
-function prvVastStatus(ms){
-  const trans = transactiesVoorMaand(ms).filter(t=>t.type === 'uitgave');
-  return prvVast.lijst.slice().sort((a,b)=>a.dag - b.dag).map(v=>{
-    const t = trans.find(x=>prvTransSleutel(x) === v.sleutel);
-    return {v:v, betaald:t || null};
-  });
-}
-function prvVastKaart(wrap, ms){
-  if(!prvVast.lijst.length){
-    const voorstel = prvVasteLastenVoorstel().length;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'prv-vast-kaart leeg';
-    b.innerHTML = '<span class="prv-tegel-ic">'+njIco('ververs', 20)+'</span><span class="nj-rij-tekst"><span class="nj-rij-titel">Vaste lasten</span><span class="nj-rij-sub prv-wrap">'+(voorstel ? voorstel+' gevonden in je afschrift, tik om na te kijken' : 'Lees je bankafschrift in, dan haalt de app ze eruit')+'</span></span><span class="nj-chev">'+njIco('pijl', 18, 2.2)+'</span>';
-    b.onclick = ()=>voorstel ? prvGa({mode:'p_vastelasten'}) : prvKiesAfschrift();
-    wrap.appendChild(b);
-    return;
-  }
-  const st = prvVastStatus(ms);
-  const betaald = st.filter(s=>s.betaald).reduce((a,s)=>a + s.betaald.bedrag, 0);
-  const open = st.filter(s=>!s.betaald).reduce((a,s)=>a + s.v.bedrag, 0);
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'prv-vast-kaart';
-  b.innerHTML = '<span class="prv-tegel-ic">'+njIco('ververs', 20)+'</span><span class="nj-rij-tekst"><span class="nj-rij-titel">Vaste lasten</span><span class="nj-rij-sub prv-wrap">'+
-    st.filter(s=>s.betaald).length+' van '+st.length+' betaald · '+prvEuro(betaald)+'</span></span>'+
-    '<span class="prv-vast-open"><small>nog te gaan</small><b>'+prvEuro(open)+'</b></span>';
-  b.onclick = ()=>prvGa({mode:'p_vastelasten'});
-  wrap.appendChild(b);
-}
-function prvVasteLasten(wrap, kop){
-  const ms = prvMaand || huidigeMaandSleutel();
-  const [y, mm] = ms.split('-').map(Number);
-  kop('Privé · Huishoudboekje', 'Vaste lasten');
-  const voorstel = prvVasteLastenVoorstel();
-  if(voorstel.length){
-    const sec = prvSectie(wrap, 'Gevonden in je afschrift');
-    const l = document.createElement('div'); l.className = 'nj-lijst';
-    voorstel.forEach(v=>{
-      const r = document.createElement('div');
-      r.className = 'prv-vast-rij';
-      r.innerHTML = '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(v.naam)+'</span><span class="nj-rij-sub prv-wrap">'+njEsc(v.waarom)+' · rond de '+v.dag+'e · '+njEsc(v.categorie)+'</span></span><b>'+prvEuro(v.bedrag)+'</b>'+
-        '<span class="prv-vast-knoppen"><button type="button" class="nj-chip prv-chip" data-a="ja">Vaste last</button><button type="button" class="nj-chip" data-a="nee">Nee</button></span>';
-      r.querySelector('[data-a="ja"]').onclick = ()=>{ prvVast.lijst.push({id:'v'+Date.now(), sleutel:v.sleutel, naam:v.naam, bedrag:v.bedrag, dag:v.dag, categorie:v.categorie}); prvBewaarVast(); render(); };
-      r.querySelector('[data-a="nee"]').onclick = ()=>{ prvVast.genegeerd = (prvVast.genegeerd || []).concat([v.sleutel]); prvBewaarVast(); render(); };
-      l.appendChild(r);
-    });
-    sec.appendChild(l);
-    if(voorstel.length > 1){
-      const alle = document.createElement('button');
-      alle.type = 'button';
-      alle.className = 'nj-knop-rand prv-knop-rand';
-      alle.textContent = 'Alle '+voorstel.length+' als vaste last';
-      alle.onclick = ()=>{ voorstel.forEach((v, i)=>prvVast.lijst.push({id:'v'+Date.now()+i, sleutel:v.sleutel, naam:v.naam, bedrag:v.bedrag, dag:v.dag, categorie:v.categorie})); prvBewaarVast(); render(); };
-      sec.appendChild(alle);
+    let waarom = '';
+    if(ink){
+      const soortInk = /salaris|\bloon\b|uitkering|pensioen|\baow\b|kinderbijslag|toeslag|\bsvb\b|\buwv\b|studiefinanciering/i.test(tekst);
+      if(maanden.size < 2 || !(gelijk || soortInk)) return;
+      if(!soortInk && /spaarrekening|spaar|eigen rekening|terugbetaling|tikkie/i.test(tekst)) return;
+      waarom = soortInk ? 'Komt elke maand binnen' : 'Elke maand ongeveer hetzelfde';
+    } else {
+      const doorlopend = /doorlopend|periodieke? overboeking|periodiek/i.test(tekst);
+      const metPas = /\b(bea|gea|betaalpas|apple pay|google pay|pinbetaling|pin)\b/i.test(tekst);
+      const vasteSoort = /incasso/i.test(tekst) && ['Huur','Energie','Verzekeringen','Telefoon & internet','Abonnementen','Belastingen'].indexOf(laatste.categorie) >= 0;
+      if(!(doorlopend || vasteSoort || (maanden.size >= 2 && gelijk && !metPas))) return;
+      waarom = doorlopend ? 'Doorlopende incasso' : (maanden.size >= 2 ? 'Elke maand betaald' : 'Incasso '+String(laatste.categorie || '').toLowerCase());
     }
-  }
-  const st = prvVastStatus(ms);
-  const sec = prvSectie(wrap, PRV_MAANDEN[mm-1]+' '+y);
-  if(!st.length){
-    sec.appendChild(prvLeeg(voorstel.length ? 'Kies hierboven welke betalingen vaste lasten zijn.' : 'Nog geen vaste lasten. Lees je bankafschrift in (PDF van ABN AMRO), dan haalt de app de vaste lasten eruit.'));
-  } else {
-    const totaal = st.reduce((a,s)=>a + s.v.bedrag, 0), open = st.filter(s=>!s.betaald).reduce((a,s)=>a + s.v.bedrag, 0);
-    const k = document.createElement('div');
-    k.className = 'nj-kaart prv-saldo';
-    k.innerHTML = '<span class="prv-saldo-lbl">Nog te betalen deze maand</span><b>'+prvEuro(open)+'</b><div class="prv-duo"><div class="prv-mini"><small>Per maand</small><b>'+prvEuro(totaal)+'</b></div><div class="prv-mini"><small>Betaald</small><b>'+prvEuro(totaal - open)+'</b></div></div>';
-    sec.appendChild(k);
-    const l = document.createElement('div'); l.className = 'nj-lijst';
-    st.forEach(s=>{
-      const r = document.createElement('div');
-      r.className = 'prv-vast-rij';
-      r.innerHTML = '<span class="prv-vast-dag">'+s.v.dag+'<small>e</small></span><span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(s.v.naam)+'</span><span class="nj-rij-sub">'+
-        (s.betaald ? '<span class="prv-betaald">'+njIco('check', 13, 3)+' Betaald '+prvDatum(s.betaald.datum).getDate()+' '+PRV_MAANDEN[prvDatum(s.betaald.datum).getMonth()].slice(0,3)+'</span>' : 'Nog te gaan')+' · '+njEsc(s.v.categorie)+'</span></span>'+
-        '<b>'+prvEuro(s.betaald ? s.betaald.bedrag : s.v.bedrag)+'</b><button type="button" class="nj-ib prv-weg" aria-label="'+njEsc(s.v.naam)+' geen vaste last meer">'+njIco('wis', 16)+'</button>';
-      r.querySelector('.prv-weg').onclick = ()=>{
-        if(!confirm('"'+s.v.naam+'" niet meer als vaste last tonen?')) return;
-        prvVast.lijst = prvVast.lijst.filter(x=>x.id !== s.v.id);
-        prvVast.genegeerd = (prvVast.genegeerd || []).concat([s.v.sleutel]);
-        prvBewaarVast(); render();
-      };
-      l.appendChild(r);
-    });
-    sec.appendChild(l);
-  }
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'nj-knop-rand prv-knop-rand';
-  b.innerHTML = njIco('inladen', 18)+'<span>Bankafschrift inlezen</span>';
-  b.onclick = prvKiesAfschrift;
-  wrap.appendChild(b);
+    const namen = lijst.map(t=>t.tegen || prvTegenpartij(t.notitie)).filter(Boolean).sort((a,b)=>a.length - b.length);
+    const metRek = lijst.find(t=>t.rek && prvRekeningen[t.rek]);
+    voorstel.push({sleutel:k, soort:ink ? 'inkomst' : 'uitgave', naam:vkMooi(prvHoofd(namen[0] || laatste.categorie || 'Onbekend')), bedrag:laatste.bedrag, dag:prvDatum(laatste.datum).getDate(), categorie:laatste.categorie || '',
+      waarom:waarom, rek:metRek ? metRek.rek : '', wie:metRek ? (prvRekeningen[metRek.rek].persoon || 'samen') : (laatste.wie || 'samen')});
+  });
+  return voorstel.sort((a,b)=>(a.soort === b.soort ? 0 : (a.soort === 'inkomst' ? 1 : -1)) || a.dag - b.dag);
 }
-
 // --- spaarpotjes (zelf bepalen: naam, eventueel doelbedrag, erbij of eraf wanneer je wilt) ---
 function prvEuroKort(c){ c = Math.round(c || 0); const neg = c < 0; c = Math.abs(c); return (neg ? '− ' : '')+'€ '+(c/100).toLocaleString('nl-NL', {minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2}); }
 function prvGespaard(s){ return (s.bedragen || []).reduce((a,b)=>a + b.c, 0); }
@@ -5454,15 +5487,30 @@ function prvPerPersoon(wrap, ms){
     b.type = 'button';
     b.className = 'nj-knop-rand prv-knop-rand';
     b.innerHTML = njIco('schakel', 18)+'<span>Rekeningen beheren</span>';
-    b.onclick = ()=>prvGa({mode:'p_rekeningen'});
+    b.onclick = ()=>{ vkZetVan(prvRek ? null : prvWie, prvRek); prvGa({mode:'p_rekeningen'}); };
     sec.appendChild(b);
   }
 }
 // scherm: alle rekeningen
 function prvRekeningenScherm(wrap, kop){
   kop('Privé · Huishoudboekje', 'Rekeningen');
-  const ibans = Object.keys(prvRekeningen);
-  if(!ibans.length){ wrap.appendChild(prvLeeg('Nog geen rekeningen. Lees een bankafschrift in; een nieuwe rekening wordt dan vanzelf herkend.')); }
+  vkVanGeldig();
+  const alleIbans = Object.keys(prvRekeningen);
+  if(alleIbans.length) vkVanBalk(wrap, 'rekeningen');
+  // vanuit welke: één rekening, de rekeningen van één persoon, of alles
+  const ibans = alleIbans.filter(i=>vkVan.rek ? i === vkVan.rek : (!vkVan.wie || vkEigenaar(i) === vkVan.wie));
+  if(!alleIbans.length){ wrap.appendChild(prvLeeg('Nog geen rekeningen. Lees een bankafschrift in; een nieuwe rekening wordt dan vanzelf herkend.')); }
+  else if(!ibans.length){ wrap.appendChild(prvLeeg('Nog geen rekening van '+schWieNaam(vkVan.wie)+'. Lees een afschrift in en kies bij "Van wie" '+schWieNaam(vkVan.wie)+'.')); }
+  else if(ibans.length > 1){
+    const bek = ibans.filter(i=>typeof prvRekeningen[i].saldo === 'number');
+    if(bek.length){
+      const t = document.createElement('section');
+      t.className = 'nj-kaart prv-saldo';
+      const som = bek.reduce((a, i)=>a + prvRekeningen[i].saldo, 0);
+      t.innerHTML = '<span class="prv-saldo-lbl">Samen op '+bek.length+' rekening'+(bek.length === 1 ? '' : 'en')+(bek.length < ibans.length ? ' (van '+ibans.length+' bekend)' : '')+'</span><b class="'+(som < 0 ? 'min' : '')+'">'+prvEuro(som)+'</b>';
+      wrap.appendChild(t);
+    }
+  }
   const keuzes = prvRekKeuzes();
   ibans.sort((a,b)=>(prvRekeningen[a].persoon || '').localeCompare(prvRekeningen[b].persoon || '')).forEach(iban=>{
     const r = prvRekeningen[iban];
@@ -5471,12 +5519,18 @@ function prvRekeningenScherm(wrap, kop){
     k.innerHTML = '<div class="prv-rek-kop"><span class="nj-rij-tekst"><input type="text" class="prv-rek-naam" aria-label="Naam van de rekening" value="'+njEsc(r.naam)+'"><span class="nj-rij-sub">'+njEsc((r.bank || 'Bank onbekend')+' · '+prvIbanMooi(iban))+'</span></span>'+
       (typeof r.saldo === 'number' ? '<span class="prv-wie-stand"><small>saldo '+njEsc(r.saldoDatum ? prvDatum(r.saldoDatum).getDate()+' '+PRV_MAANDEN[prvDatum(r.saldoDatum).getMonth()].slice(0,3) : '')+'</small><b class="'+(r.saldo < 0 ? 'min' : '')+'">'+prvEuro(r.saldo)+'</b></span>' : '')+'</div>'+
       (keuzes.length > 1 ? '<div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+keuzes.map(w=>'<button type="button" class="nj-chip'+((r.persoon || 'samen') === w.id ? ' aan' : '')+'" data-w="'+njEsc(w.id)+'">'+njEsc(w.naam)+'</button>').join('')+'</div>' : '')+
+      '<div class="vk-rek-knoppen"><button type="button" class="nj-chip" data-a="saldo">'+njIco('geld', 14)+'<span>'+(typeof r.saldo === 'number' ? 'Saldo wijzigen' : 'Saldo invullen')+'</span></button>'+
+        '<button type="button" class="nj-chip" data-a="tijd">'+njIco('grafiek', 14)+'<span>Tijdlijn</span></button>'+
+        '<button type="button" class="nj-chip" data-a="vast">'+njIco('ververs', 14)+'<span>Vaste kosten</span></button></div>'+
       '<button type="button" class="nj-knop-rand prv-knop-weg" data-a="weg">Rekening vergeten</button>';
     k.querySelector('.prv-rek-naam').onchange = e=>{ r.naam = e.target.value.trim() || r.naam; prvBewaarRekeningen(); toast('Naam opgeslagen'); };
     k.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{
       const was = schIsExtern(r.persoon); r.persoon = b.getAttribute('data-w'); prvBewaarRekeningen();
       if(was !== schIsExtern(r.persoon)) schVerhuisRek(iban, schIsExtern(r.persoon));
       toast(r.naam+' is nu van '+prvWieNaam(r.persoon)+(schIsExtern(r.persoon) ? ' · telt niet mee in het huishoudboekje' : '')); render(); }; });
+    k.querySelector('[data-a="saldo"]').onclick = ()=>vkSaldoInvullen(iban);
+    k.querySelector('[data-a="tijd"]').onclick = ()=>{ vkZetVan(vkEigenaar(iban), iban); vkMaand = null; prvGa({mode:'p_tijdlijn'}); };
+    k.querySelector('[data-a="vast"]').onclick = ()=>{ vkZetVan(vkEigenaar(iban), iban); vkMaand = null; prvGa({mode:'p_vastelasten'}); };
     k.querySelector('[data-a="weg"]').onclick = ()=>{ if(!confirm('"'+r.naam+'" vergeten? De betalingen blijven in het huishoudboekje staan.')) return; delete prvRekeningen[iban]; prvBewaarRekeningen(); render(); };
     wrap.appendChild(k);
   });
@@ -6273,7 +6327,7 @@ const SYNC_LIVE = {
   prive_bankkoppel: ()=>{ ebData = Object.assign({sessies:[]}, syncJson('prive_bankkoppel', {})); },
   prive_instel: ()=>{ Object.assign(prvInstel, syncJson('prive_instel', {})); prvKleurToepassen(); },
   personen: ()=>{ prsLaad(); prvKleurToepassen(); },
-  schulden: ()=>{ schLaad(); },
+  schulden: ()=>{ schLaad(); vkMigreer(); },
 };
 // gegevens die de app elke keer zelf opnieuw leest: niets te doen
 const SYNC_VANZELF = new Set(['tijd', 'km', 'mutaties_log', 'klachten_log', 'kerst_doel', 'kerst_rondeperiodes', 'bonus_archief', 'jaararchief',
@@ -6419,7 +6473,6 @@ prvKleurToepassen();
 // hun betalingen worden alleen hier bewaard (schData.trans) om aflossingen te herkennen.
 const STORAGE_SCHULDEN = 'looplijst_v23_schulden';
 var schData = null;
-var schWie = undefined;   // filter op het schuldenscherm (undefined = nog niet gekozen, null = iedereen)
 function schLaad(){
   let d = null;
   try{ d = JSON.parse(localStorage.getItem(STORAGE_SCHULDEN)); }catch(e){ d = null; }
@@ -6442,7 +6495,7 @@ function prvRekKeuzes(){ return prvWieKeuzes().concat(schData.personen.map(p=>({
 function schBetaald(s){ return (s.betalingen || []).reduce((a, b)=>a + (b.bedrag || 0), 0); }
 function schOpen(s){ return Math.max(0, (s.totaal || 0) - (s.vooraf || 0) - schBetaald(s)); }
 function schPlus(sl, n){ const j = +sl.slice(0, 4), m = +sl.slice(5, 7) - 1 + n; return (j + Math.floor(m / 12))+'-'+String(((m % 12) + 12) % 12 + 1).padStart(2, '0'); }
-function schMaandTekst(sl, kort){ const j = sl.slice(0, 4), m = +sl.slice(5, 7) - 1; return kort ? PRV_MAANDEN[m].slice(0, 3)+" '"+j.slice(2) : PRV_MAANDEN[m]+' '+j; }
+function schMaandTekst(sl, kort){ const j = sl.slice(0, 4), m = +sl.slice(5, 7) - 1; return kort ? ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][m]+" '"+j.slice(2) : PRV_MAANDEN[m]+' '+j; }
 function schNuMaand(){ return vandaagIso().slice(0, 7); }
 function schBetaaldIn(s, sl){ return (s.betalingen || []).some(b=>b.datum && b.datum.slice(0, 7) === sl); }
 function schEersteMaand(s){ const nu = schNuMaand(); return schBetaaldIn(s, nu) ? schPlus(nu, 1) : nu; }
@@ -6456,17 +6509,25 @@ function schPlan(s){
   return {klaar:false, n:n, open:open, start:start, eind:schPlus(start, n - 1), wacht: start === schNuMaand() ? 0 : 1};
 }
 function schLijst(wie){ return schData.schulden.filter(s=>!wie || s.wie === wie); }
-function schVastLijst(wie){ return schData.vast.filter(v=>!wie || v.wie === wie); }
+// vanuit welke (zie vkScope): bij schulden telt 'Iedereen' ook iemand buiten het huishouden mee
+function schInScope(s, sc){
+  if(!sc || (!sc.wie && !sc.rek)) return true;
+  if(sc.rek) return s.rek ? s.rek === sc.rek : (s.wie || 'samen') === sc.wie;
+  return (s.wie || 'samen') === sc.wie;
+}
+// vaste kosten (uitgaven) uit de ene lijst van het huishoudboekje
+function schVastLijst(wie, sc){ return vkVastVoorSchulden(sc || (wie ? {wie:wie, rek:null} : null)).filter(v=>vkSoort(v) === 'uitgave'); }
+function schVastInkomen(wie, sc){ return wie ? schSom(vkVastVoorSchulden(sc || {wie:wie, rek:null}).filter(v=>vkSoort(v) === 'inkomst'), v=>v.bedrag) : 0; }
 function schSom(lijst, f){ return lijst.reduce((a, x)=>a + (f(x) || 0), 0); }
-function schOverzicht(wie){
-  const alle = schLijst(wie), actief = alle.filter(s=>schOpen(s) > 0);
+function schOverzicht(wie, sc){
+  const alle = sc && (sc.wie || sc.rek) ? schData.schulden.filter(s=>schInScope(s, sc)) : schLijst(wie), actief = alle.filter(s=>schOpen(s) > 0);
   const plannen = actief.map(s=>({s:s, p:schPlan(s)}));
   const open = schSom(actief, schOpen), totaal = schSom(alle, s=>s.totaal), afl = schSom(actief, s=>s.perMaand);
   const zonderPlan = plannen.filter(x=>x.p.n === Infinity).map(x=>x.s);
   const eindes = plannen.filter(x=>x.p.eind).map(x=>x.p.eind).sort();
   const vrij = actief.length && !zonderPlan.length ? eindes[eindes.length - 1] : null;
-  const vast = schSom(schVastLijst(wie), v=>v.bedrag);
-  const inkomen = wie && schData.inkomen[wie] ? schData.inkomen[wie] : 0;
+  const vast = schSom(schVastLijst(wie, sc), v=>v.bedrag);
+  const inkomen = wie ? (schData.inkomen[wie] || schVastInkomen(wie, sc)) : 0;
   return {alle:alle, actief:actief, plannen:plannen, open:open, totaal:totaal, afl:afl, vrij:vrij, zonderPlan:zonderPlan, vast:vast, inkomen:inkomen};
 }
 function schEur(c){ return prvEuroKort(c); }
@@ -6484,6 +6545,14 @@ function schPast(s, t){
   const woorden = schNorm(s.zoek || s.naam).trim().split(' ').filter(w=>w.length >= 2);
   if(!woorden.length) return false;
   return woorden.every(w=>tekst.indexOf(' '+w+(w.length < 4 ? ' ' : '')) >= 0);
+}
+function schLijktOp(s, t){
+  if(t.type !== 'uitgave') return false;
+  const tekst = schNorm((t.tegen || '')+' '+(t.notitie || ''));
+  const kenmerk = String(s.kenmerk || '').replace(/\D/g, '');
+  if(kenmerk.length >= 6 && tekst.replace(/(\d)\s+(?=\d)/g, '$1').indexOf(kenmerk) >= 0) return true;
+  const woorden = schNorm(s.zoek || s.naam).trim().split(' ').filter(w=>w.length >= 2);
+  return !!woorden.length && woorden.every(w=>tekst.indexOf(' '+w+(w.length < 4 ? ' ' : '')) >= 0);
 }
 function schHerkenAlles(){
   const actief = schData.schulden.filter(s=>schOpen(s) > 0);
@@ -6583,7 +6652,7 @@ function schImportExtern(res, trans){
   schBewaar();
   prvNaImport(res);
   toast(k+' betaling'+(k === 1 ? '' : 'en')+' van '+schWieNaam(r && r.persoon)+' gelezen · niet in jullie huishoudboekje');
-  schWie = r ? r.persoon : schWie;
+  if(r) vkZetVan(r.persoon, null);
   prvGa({mode:'p_schulden'});
   schNaImport(voor);
 }
@@ -6649,22 +6718,6 @@ function schAgendaBijwerken(){
 }
 setTimeout(()=>{ try{ schAgendaBijwerken(); }catch(e){} }, 3000);
 
-// ----- knop bovenin het huishoudboekje -----
-function schKnop(wrap){
-  schHerkenAlles();
-  const o = schOverzicht(null), herk = schHerkendOpen(null).length;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'nj-kaart sch-knop';
-  const sub = !o.alle.length ? 'Schulden en vaste kosten bijhouden, met tijdlijn' :
-    (o.actief.length ? 'Nog '+schEur(o.open)+(o.vrij ? ' · schuldenvrij '+schMaandTekst(o.vrij) : '') : 'Alles afbetaald!');
-  const pct = o.totaal ? Math.round((o.totaal - o.open) / o.totaal * 100) : 0;
-  b.innerHTML = '<span class="prv-tegel-ic">'+njIco('munten', 20)+'</span><span class="nj-rij-tekst"><span class="nj-rij-titel">Schulden'+(herk ? ' <span class="sch-badge">'+herk+' herkend</span>' : '')+'</span><span class="nj-rij-sub">'+njEsc(sub)+'</span>'+
-    (o.totaal ? '<span class="prv-balk"><i style="width:'+pct+'%"></i></span>' : '')+'</span><span class="nj-chev">'+njIco('pijl', 18, 2.2)+'</span>';
-  b.onclick = ()=>prvGa({mode:'p_schulden'});
-  wrap.appendChild(b);
-}
-
 // ----- grafiek: restschuld per maand tot schuldenvrij -----
 function schGrafiek(o){
   const pl = o.plannen.filter(x=>x.p.eind);
@@ -6692,28 +6745,11 @@ function schGrafiek(o){
 function schScherm(wrap, kop){
   schHerkenAlles();
   schAgendaBijwerken();
-  const keuzes = schWieKeuzes();
-  const metData = keuzes.filter(k=>schLijst(k.id).length || schVastLijst(k.id).length);
-  if(schWie === undefined) schWie = metData.length === 1 ? metData[0].id : (metData.length ? null : 'x_vader');
-  if(schWie && !keuzes.some(k=>k.id === schWie)) schWie = null;
-  const wie = schWie;
+  vkVanGeldig(); vkReset();
+  const sc = vkScope(), wie = sc.wie, alleen = sc.wie || sc.rek ? sc : null;
   kop('Privé · Huishoudboekje', wie ? 'Schulden '+schWieNaam(wie) : 'Schulden');
-  // kiezen van wie
-  const ch = document.createElement('div');
-  ch.className = 'nj-chips prv-wie';
-  ch.setAttribute('role', 'group');
-  ch.setAttribute('aria-label', 'Van wie');
-  [{id:null, naam:'Iedereen'}].concat(keuzes.filter(k=>schIsExtern(k.id) || schLijst(k.id).length || schVastLijst(k.id).length || k.id === wie)).forEach(k=>{
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'nj-chip'+(wie === k.id ? ' aan' : '');
-    b.setAttribute('aria-pressed', wie === k.id ? 'true' : 'false');
-    b.textContent = k.naam;
-    b.onclick = ()=>{ schWie = k.id; render(); };
-    ch.appendChild(b);
-  });
-  wrap.appendChild(ch);
-  const o = schOverzicht(wie);
+  vkVanBalk(wrap, 'schulden');
+  const o = schOverzicht(wie, alleen);
   // herkende betalingen: kloppen ze?
   const herk = schHerkendOpen(wie);
   if(herk.length){
@@ -6746,7 +6782,7 @@ function schScherm(wrap, kop){
     m.className = 'nj-kaart sch-maand';
     const uit = o.vast + o.afl;
     m.innerHTML = (wie ? (o.inkomen ? '<div><span>Inkomen</span><b class="plus">+ '+schEur(o.inkomen)+'</b></div>' : '') : '')+
-      '<div><span>Vaste kosten <small>('+schVastLijst(wie).length+')</small></span><b>− '+schEur(o.vast)+'</b></div>'+
+      '<div><span>Vaste kosten <small>('+schVastLijst(wie, alleen).length+')</small></span><b>− '+schEur(o.vast)+'</b></div>'+
       '<div><span>Aflossen schulden <small>('+o.actief.length+')</small></span><b>− '+schEur(o.afl)+'</b></div>'+
       (o.inkomen ? '<div class="tot"><span>Over om van te leven</span><b class="'+(o.inkomen - uit < 0 ? 'min' : '')+'">'+schEur(o.inkomen - uit)+'</b></div>' : '<div class="tot"><span>Samen per maand</span><b class="neutraal">'+schEur(uit)+'</b></div>');
     if(wie){
@@ -6755,7 +6791,7 @@ function schScherm(wrap, kop){
       ib.className = 'sch-nieuw';
       ib.innerHTML = njIco(o.inkomen ? 'schakel' : 'plus', 16, 2.4)+'<span>'+(o.inkomen ? 'Inkomen wijzigen' : 'Inkomen invullen (mag ook niet)')+'</span>';
       ib.onclick = ()=>{
-        const w = prompt('Inkomen van '+schWieNaam(wie)+' per maand (bijv. uitkering of pensioen). Leeg = niet meetellen.', o.inkomen ? prvCentenInvoer(o.inkomen) : '');
+        const w = prompt('Inkomen van '+schWieNaam(wie)+' per maand (bijv. uitkering of pensioen). Leeg = '+(schVastInkomen(wie, alleen) ? 'het vaste inkomen ('+schEur(schVastInkomen(wie, alleen))+')' : 'niet meetellen')+'.', schData.inkomen[wie] ? prvCentenInvoer(schData.inkomen[wie]) : '');
         if(w === null) return;
         const c = prvCenten(w);
         if(String(w).trim() && !(c >= 0)){ toast('Dat bedrag snap ik niet', true); return; }
@@ -6813,22 +6849,22 @@ function schScherm(wrap, kop){
     s3.appendChild(d);
   }
   // vaste kosten
-  const vl = schVastLijst(wie).slice().sort((a, b)=>(a.dag || 0) - (b.dag || 0));
+  const vl = schVastLijst(wie, alleen).slice().sort((a, b)=>(a.dag || 0) - (b.dag || 0));
   const s4 = prvSectie(wrap, 'Vaste kosten'+(vl.length ? ' · '+schEur(o.vast)+' per maand' : ''));
   const l4 = document.createElement('div'); l4.className = 'nj-kaart sch-lijst';
   vl.forEach(v=>{
     const r = document.createElement('button');
     r.type = 'button';
     r.className = 'prv-vast-rij sch-vast-rij';
-    r.innerHTML = '<span class="prv-vast-dag">'+(v.dag || '?')+'<small>e</small></span><span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(v.naam)+'</span><span class="nj-rij-sub">elke maand'+(!wie && v.wie ? ' · '+njEsc(schWieNaam(v.wie)) : '')+'</span></span><b>'+schEur(v.bedrag)+'</b>';
-    r.onclick = ()=>prvGa({mode:'p_schuldvast', id:v.id});
+    r.innerHTML = '<span class="prv-vast-dag">'+(v.dag || '?')+'<small>e</small></span><span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(vkMooi(v.naam))+'</span><span class="nj-rij-sub">elke maand'+(!wie ? ' · '+njEsc(schWieNaam(vkWie(v))) : '')+'</span></span><b>'+schEur(v.bedrag)+'</b>';
+    r.onclick = ()=>prvGa({mode:'p_vastkost', id:v.id, terug:'p_schulden'});
     l4.appendChild(r);
   });
   const nv = document.createElement('button');
   nv.type = 'button';
   nv.className = 'sch-nieuw';
   nv.innerHTML = njIco('plus', 18, 2.4)+'<span>Vaste kosten toevoegen</span>';
-  nv.onclick = ()=>prvGa({mode:'p_schuldvast', id:'nieuw'});
+  nv.onclick = ()=>prvGa({mode:'p_vastkost', id:'nieuw', terug:'p_schulden'});
   l4.appendChild(nv);
   s4.appendChild(l4);
   // voor wie (iemand buiten het huishouden)
@@ -6841,7 +6877,7 @@ function schScherm(wrap, kop){
       if(!t){
         if(schLijst(p.id).length || schVastLijst(p.id).length || Object.keys(prvRekeningen).some(i=>prvRekeningen[i].persoon === p.id)){ toast('Eerst de schulden, vaste kosten en rekeningen van '+p.naam+' weghalen', true); return; }
         if(!confirm(p.naam+' weghalen?')) return;
-        schData.personen = schData.personen.filter(x=>x.id !== p.id); if(schWie === p.id) schWie = null;
+        schData.personen = schData.personen.filter(x=>x.id !== p.id); if(vkVan.wie === p.id) vkZetVan(null, null);
       } else p.naam = t;
       schBewaar(); render();
     }));
@@ -6849,7 +6885,7 @@ function schScherm(wrap, kop){
   l5.appendChild(prvActieRij('plus', 'Iemand toevoegen', 'Bijv. moeder of een broer', ()=>{
     const n = prompt('Voor wie wil je schulden of vaste kosten bijhouden?'); if(!n || !n.trim()) return;
     const id = 'x_'+n.trim().toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12)+Date.now().toString(36).slice(-3);
-    schData.personen.push({id:id, naam:n.trim()}); schBewaar(); schWie = id; render();
+    schData.personen.push({id:id, naam:n.trim()}); schBewaar(); vkZetVan(id, null); render();
   }));
   s5.appendChild(l5);
   s5.insertAdjacentHTML('beforeend', '<p class="prv-uitleg">Lees je een afschrift in van '+njEsc(schData.personen.map(p=>p.naam).join(' of ') || 'iemand anders')+'? Kies bij "Van wie" zijn naam: die betalingen tellen dan niet mee in jullie huishoudboekje, maar aflossingen worden wel herkend.</p>');
@@ -6863,7 +6899,7 @@ function schBewerk(wrap, kop){
   kop('Privé · Schulden', s ? s.naam : 'Nieuwe schuld');
   if(view.f === undefined){
     view.f = s ? {wie:s.wie || 'x_vader', soort:s.soort || 'Betalingsregeling', herinner:s.herinner !== false, rek:s.rek || ''} :
-      {wie:(schWie || (schData.personen[0] ? schData.personen[0].id : 'samen')), soort:'Betalingsregeling', herinner:true, rek:''};
+      {wie:(vkVan.wie || (schData.personen[0] ? schData.personen[0].id : 'samen')), soort:'Betalingsregeling', herinner:true, rek:vkVan.rek || ''};
   }
   const f = view.f;
   if(s){
@@ -6925,7 +6961,7 @@ function schBewerk(wrap, kop){
     schBewaar(); schAgendaBijwerken();
     const p = schPlan(doel);
     toast((s ? 'Opgeslagen' : 'Schuld toegevoegd')+(p.eind ? ' · klaar in '+schMaandTekst(p.eind) : ''));
-    schWie = schWie === null ? null : doel.wie;
+    if(vkVan.wie && vkVan.wie !== doel.wie) vkZetVan(doel.wie, null);
     prvGa({mode:'p_schulden'});
   };
   wrap.appendChild(ok);
@@ -6975,45 +7011,689 @@ function schBewerk(wrap, kop){
   wrap.appendChild(weg);
 }
 
-// ----- vaste kosten: maken of wijzigen -----
-function schVastBewerk(wrap, kop){
-  const v = view.id === 'nieuw' ? null : schData.vast.find(x=>x.id === view.id);
-  if(view.id !== 'nieuw' && !v){ prvGa({mode:'p_schulden'}); return; }
-  kop('Privé · Schulden', v ? v.naam : 'Vaste kosten');
-  if(view.f === undefined) view.f = {wie: v ? v.wie : (schWie || (schData.personen[0] ? schData.personen[0].id : 'samen'))};
+
+// ===================== TIJDLIJN, VASTE KOSTEN en 'VANUIT WELKE' =====================
+// Vier knoppen bovenin het huishoudboekje: Rekeningen, Schulden, Vaste kosten, Tijdlijn.
+// Bij elke knop kies je eerst vanuit wie (of welke rekening) je kijkt; dat wordt op dit apparaat onthouden.
+// Vaste kosten is één lijst (prvVast.lijst) voor het huishoudboekje, de schulden en de tijdlijn:
+//   {id, naam, bedrag, dag, soort:'uitgave'|'inkomst', wie?, rek?, zoek?, sleutel? (uit het afschrift), categorie?}
+// De tijdlijn rekent vanaf het bekende saldo van de rekening(en): terug met wat er is af- en bijgeschreven,
+// vooruit met vaste kosten, vast inkomen en aflossingen die nog komen.
+const VK_VAN_KEY = 'looplijst_prv_vanuit';
+var vkVan = {wie:null, rek:null};
+try{ Object.assign(vkVan, JSON.parse(localStorage.getItem(VK_VAN_KEY)) || {}); }catch(e){}
+function vkVanBewaar(){ try{ localStorage.setItem(VK_VAN_KEY, JSON.stringify({wie:vkVan.wie, rek:vkVan.rek})); }catch(e){} }
+function vkZetVan(wie, rek){ vkVan = {wie:wie || null, rek:rek || null}; vkVanBewaar(); }
+var vkMaand = null;   // bekeken maand bij vaste kosten en tijdlijn (null = deze maand)
+
+// ----- wie en welke rekening -----
+function vkEigenaar(iban){ const r = prvRekeningen[iban]; return r ? (r.persoon || 'samen') : null; }
+function vkPersonen(){ return prvWieKeuzes().concat(schData.personen.map(p=>({id:p.id, naam:p.naam, kleur:'#64748B', extern:true}))); }
+function vkVanGeldig(){
+  if(vkVan.rek && !prvRekeningen[vkVan.rek]) vkVan.rek = null;
+  if(vkVan.rek) vkVan.wie = vkEigenaar(vkVan.rek);
+  if(vkVan.wie && !vkPersonen().some(p=>p.id === vkVan.wie)) vkVan.wie = null;
+}
+// het bereik: welke rekeningen (R) en welke personen (P, voor dingen zonder rekening)
+function vkScope(van){
+  van = van || vkVan;
+  const ibans = Object.keys(prvRekeningen);
+  if(van.rek && prvRekeningen[van.rek]){ const w = vkEigenaar(van.rek); return {rek:van.rek, wie:w, R:[van.rek], P:[w]}; }
+  if(van.wie) return {rek:null, wie:van.wie, R:ibans.filter(i=>vkEigenaar(i) === van.wie), P:[van.wie]};
+  return {rek:null, wie:null, R:ibans.filter(i=>!schIsExtern(vkEigenaar(i))), P:prvWieKeuzes().map(k=>k.id)};
+}
+function vkVanNaam(van){ van = van || vkVan; if(van.rek && prvRekeningen[van.rek]) return prvRekeningen[van.rek].naam; return van.wie ? schWieNaam(van.wie) : 'Iedereen'; }
+function vkRekKort(iban){ const r = prvRekeningen[iban]; return (r && r.bank ? r.bank+' ' : '')+'••'+iban.slice(-4); }
+
+// ----- betalingen -----
+function vkAlleTrans(){ return budgetTrans.concat(schData.trans || []); }
+function vkTransWie(t){ return t.rek && prvRekeningen[t.rek] ? vkEigenaar(t.rek) : (t.wie || 'samen'); }
+function vkTransIn(t, sc){ if(t.rek && prvRekeningen[t.rek]) return sc.R.indexOf(t.rek) >= 0; return !sc.rek && sc.P.indexOf(t.wie || 'samen') >= 0; }
+function vkEff(t){ return t.type === 'inkomst' ? t.bedrag : -t.bedrag; }
+const vkMemo = new WeakMap();
+function vkInfo(t){
+  const bron = (t.tegen || '')+'|'+(t.notitie || '')+'|'+(t.categorie || '');
+  let m = vkMemo.get(t);
+  if(!m || m.bron !== bron){ m = {bron:bron, k:prvTransSleutel(t), tekst:schNorm((t.tegen || '')+' '+(t.notitie || ''))}; vkMemo.set(t, m); }
+  return m;
+}
+
+// namen uit het afschrift staan vaak in hoofdletters: 'ENECO SERVICES B.V.' -> 'Eneco Services'
+const VK_KLEIN = new Set(['de', 'het', 'van', 'en', 'der', 'den', 'te', 'ten', 'ter', 'op', 'in', 'aan', 'voor', 'met']);
+function vkMooi(s){
+  s = String(s || '').trim();
+  if(!/[A-Z]{4}/.test(s) || s !== s.toUpperCase()) return s;
+  s = s.replace(/[\s,]+(B\.?\s?V\.?|N\.?\s?V\.?|V\.?O\.?F\.?)$/i, '');
+  return s.split(/(\s+)/).map((w, i)=>{
+    if(/^\s+$/.test(w)) return w;
+    const k = w.toLowerCase();
+    if(i > 0 && VK_KLEIN.has(k)) return k;
+    if(w.length <= 3 && !VK_KLEIN.has(k)) return w;
+    return k.replace(/(^|[\-\/(&.])([a-zà-ÿ])/g, (m, a, b)=>a+b.toUpperCase());
+  }).join('');
+}
+
+// ----- vaste kosten -----
+function vkSoort(v){ return v.soort === 'inkomst' ? 'inkomst' : 'uitgave'; }
+function vkWoorden(s){ return schNorm(s).trim().split(' ').filter(w=>w.length >= 2); }
+function vkPast(v, t){
+  if(t.type !== vkSoort(v) || !t.datum) return false;
+  if(v.rek && t.rek && prvRekeningen[t.rek] && t.rek !== v.rek) return false;
+  if(!v.rek && v.wie && vkTransWie(t) !== v.wie) return false;
+  const i = vkInfo(t);
+  if(v.sleutel && i.k === v.sleutel) return true;
+  const w = vkWoorden(v.zoek || (v.sleutel ? '' : v.naam));
+  if(!w.length) return false;
+  return w.every(x=>i.tekst.indexOf(' '+x+(x.length < 4 ? ' ' : '')) >= 0);
+}
+let vkRekCache = new Map();
+function vkReset(){ vkRekCache = new Map(); }
+// van welke rekening gaat hij af: ingevuld, of de rekening van de laatste keer
+function vkRekVan(v){
+  if(v.rek && prvRekeningen[v.rek]) return v.rek;
+  if(vkRekCache.has(v.id)) return vkRekCache.get(v.id);
+  let r = '', d = '';
+  vkAlleTrans().forEach(t=>{ if(t.rek && prvRekeningen[t.rek] && t.datum > d && vkPast(v, t)){ d = t.datum; r = t.rek; } });
+  vkRekCache.set(v.id, r);
+  return r;
+}
+function vkWie(v){ const r = vkRekVan(v); return r ? vkEigenaar(r) : (v.wie || 'samen'); }
+function vkInScope(v, sc){ const r = vkRekVan(v); if(r) return sc.R.indexOf(r) >= 0; return sc.P.indexOf(v.wie || 'samen') >= 0; }
+// bij schulden telt 'Iedereen' ook iemand buiten het huishouden mee
+function vkVastVoorSchulden(sc){
+  return prvVast.lijst.filter(v=>{
+    if(!sc || (!sc.wie && !sc.rek)) return true;
+    const r = vkRekVan(v);
+    if(sc.rek) return r ? r === sc.rek : (v.wie || 'samen') === sc.wie;
+    return vkWie(v) === sc.wie;
+  });
+}
+function vkLijst(sc){ return prvVast.lijst.filter(v=>vkInScope(v, sc)); }
+// een aflossing raakt het saldo van de rekening waar hij vanaf gaat
+function vkSchuldIn(s, sc){ if(s.rek && prvRekeningen[s.rek]) return sc.R.indexOf(s.rek) >= 0; return sc.P.indexOf(s.wie || 'samen') >= 0; }
+
+// vroeger stonden vaste kosten ook los bij Schulden: één keer overzetten naar de ene lijst
+function vkMigreer(){
+  if(!schData || !(schData.vast || []).length) return;
+  let k = 0;
+  schData.vast.forEach(x=>{
+    const id = 'sv_'+x.id;
+    if(prvVast.lijst.some(v=>v.id === id)) return;
+    prvVast.lijst.push({id:id, naam:x.naam, bedrag:x.bedrag, dag:x.dag || 1, wie:x.wie || 'samen', soort:'uitgave', categorie:prvRaadPotje(x.naam || '', 'uitgave')});
+    k++;
+  });
+  schData.vast = [];
+  if(k) prvBewaarVast();
+  schBewaar();
+}
+vkMigreer();
+
+// ----- rekenen per maand -----
+const VK_MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+function vkDim(ms){ return new Date(+ms.slice(0, 4), +ms.slice(5, 7), 0).getDate(); }
+function vkDatum(ms, dag){ return ms+'-'+String(Math.min(dag || 1, vkDim(ms))).padStart(2, '0'); }
+function vkTussen(a, b){ return (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7)); }
+function vkDagTekst(iso, lang){ const d = prvDatum(iso); return d.getDate()+' '+(lang ? PRV_MAANDEN[d.getMonth()] : VK_MND[d.getMonth()]); }
+function vkMaandModel(sc, ms){
+  const vandaag = vandaagIso(), nu = schNuMaand();
+  const echt = vkAlleTrans().filter(t=>t.datum && t.bedrag && vkTransIn(t, sc)).sort((a, b)=>a.datum.localeCompare(b.datum));
+  // saldo: per rekening met een bekend saldo, omgerekend naar het eind van vandaag
+  const bekend = sc.R.filter(i=>typeof prvRekeningen[i].saldo === 'number');
+  let A = 0, peil = '';
+  bekend.forEach(i=>{
+    const r = prvRekeningen[i], sd = r.saldoDatum || vandaag;
+    let b = r.saldo;
+    echt.forEach(t=>{ if(t.rek !== i) return; if(t.datum > sd && t.datum <= vandaag) b += vkEff(t); else if(t.datum > vandaag && t.datum <= sd) b -= vkEff(t); });
+    A += b;
+    if(!peil || sd < peil) peil = sd;
+  });
+  const vast = vkLijst(sc).filter(v=>v.bedrag > 0);
+  const schulden = schData.schulden.filter(s=>schOpen(s) > 0 && s.perMaand > 0 && vkSchuldIn(s, sc));
+  // koppelen: welke echte betaling is een vaste last of een aflossing
+  const schKey = {};
+  schData.schulden.forEach(s=>(s.betalingen || []).forEach(b=>{ if(b.key) schKey[b.key] = s; }));
+  (schData.herkend || []).forEach(h=>{ const s = schData.schulden.find(x=>x.id === h.schuld); if(s && !schKey[h.key]) schKey[h.key] = s; });
+  const tag = new Map(), betaald = {}, getagd = {};
+  const zorgTag = m=>{
+    if(getagd[m]) return; getagd[m] = true;
+    echt.forEach(t=>{
+      if(t.datum.slice(0, 7) !== m) return;
+      const s = schKey[schTransKey(t)];
+      if(s){ tag.set(t, {s:s}); betaald['s'+s.id+'|'+m] = t; return; }
+      const v = vast.find(x=>vkPast(x, t));
+      if(v){ tag.set(t, {v:v}); betaald[v.id+'|'+m] = t; }
+    });
+  };
+  const ev = echt.map(t=>({d:t.datum, e:vkEff(t), telt:bekend.indexOf(t.rek) >= 0, soort:'echt', t:t}));
+  // wat er nog komt: deze maand en de maanden tot de bekeken maand
+  if(ms >= nu){
+    for(let m = nu; m <= ms; m = schPlus(m, 1)){
+      zorgTag(m);
+      vast.forEach(v=>{
+        if(betaald[v.id+'|'+m]) return;
+        const d = vkDatum(m, v.dag), mist = d < vandaag;
+        ev.push({d:mist ? vandaag : d, was:mist ? d : '', e:vkSoort(v) === 'inkomst' ? v.bedrag : -v.bedrag, soort:'verwacht', v:v});
+      });
+      schulden.forEach(s=>{
+        const p = schPlan(s);
+        if(!p.start || m < p.start || m > p.eind || betaald['s'+s.id+'|'+m] || schBetaaldIn(s, m)) return;
+        const k = vkTussen(p.start, m), bedrag = k === p.n - 1 ? p.open - s.perMaand * (p.n - 1) : s.perMaand;
+        const d = vkDatum(m, s.dag), mist = d < vandaag;
+        ev.push({d:mist ? vandaag : d, was:mist ? d : '', e:-bedrag, soort:'verwacht', s:s});
+      });
+    }
+  } else zorgTag(ms);
+  ev.sort((a, b)=>a.d.localeCompare(b.d) || (a.soort === 'echt' ? 0 : 1) - (b.soort === 'echt' ? 0 : 1));
+  let cVandaag = 0;
+  ev.forEach(x=>{ if(x.soort === 'echt' && x.telt && x.d <= vandaag) cVandaag += x.e; });
+  let cum = 0, begin = null, eind = null;
+  const start = ms+'-01', einde = ms+'-31', rijen = [];
+  ev.forEach(x=>{
+    if(x.d >= start && begin === null) begin = A - cVandaag + cum;
+    cum += x.soort === 'echt' ? (x.telt ? x.e : 0) : x.e;
+    x.saldo = A - cVandaag + cum;
+    if(x.d <= einde) eind = x.saldo;
+    if(x.d.slice(0, 7) === ms){
+      if(x.soort === 'echt'){ const g = tag.get(x.t); if(g){ x.v = g.v; x.s = g.s; } }
+      if(x.soort === 'echt' && !x.telt) x.saldo = null;
+      rijen.push(x);
+    }
+  });
+  if(begin === null) begin = A - cVandaag + cum;
+  if(eind === null) eind = begin;
+  // vroeger: vaste kosten die niet in het afschrift te vinden zijn
+  if(ms < nu && rijen.some(x=>x.soort === 'echt')){
+    vast.forEach(v=>{ if(!betaald[v.id+'|'+ms]) rijen.push({d:vkDatum(ms, v.dag), e:vkSoort(v) === 'inkomst' ? v.bedrag : -v.bedrag, soort:'niet', v:v, saldo:null}); });
+    rijen.sort((a, b)=>a.d.localeCompare(b.d));
+  }
+  // de streep 'vandaag'
+  if(ms === nu){
+    let i = rijen.findIndex(x=>!(x.soort === 'echt' && x.d <= vandaag));
+    if(i < 0) i = rijen.length;
+    rijen.splice(i, 0, {soort:'nu', d:vandaag, saldo:A});
+  }
+  let inkomsten = 0, uitgaven = 0;
+  rijen.forEach(x=>{ if(x.soort === 'echt' || x.soort === 'verwacht'){ if(x.e > 0) inkomsten += x.e; else uitgaven -= x.e; } });
+  // losse uitgaven (boodschappen e.d.): gemiddeld over de laatste 3 hele maanden
+  let losse = 0, n = 0;
+  for(let k = 1; k <= 3; k++){
+    const m = schPlus(nu, -k);
+    zorgTag(m);
+    const lijst = echt.filter(t=>t.datum.slice(0, 7) === m);
+    if(!lijst.length) continue;
+    n++;
+    lijst.forEach(t=>{ if(t.type === 'uitgave' && !tag.has(t)) losse += t.bedrag; });
+  }
+  losse = n ? Math.round(losse / n / 100) * 100 : 0;
+  const eerste = echt.length ? echt[0].datum.slice(0, 7) : nu;
+  return {ms:ms, A:A, heeftSaldo:bekend.length > 0, bekend:bekend, ontbreekt:sc.R.filter(i=>bekend.indexOf(i) < 0), peil:peil,
+    begin:begin, eind:eind, rijen:rijen, inkomsten:inkomsten, uitgaven:uitgaven, losse:losse,
+    vanaf:eerste < nu ? (eerste < schPlus(nu, -36) ? schPlus(nu, -36) : eerste) : nu, tot:schPlus(nu, 12)};
+}
+// verwacht saldo na de losse uitgaven (gemiddeld), naar rato voor de rest van deze maand
+function vkMetLosse(m){
+  const nu = schNuMaand();
+  if(m.ms < nu || !m.losse) return null;
+  const dim = vkDim(nu), over = dim - prvDatum(vandaagIso()).getDate();
+  return Math.round((m.eind - m.losse * (over / dim + vkTussen(nu, m.ms))) / 100) * 100;
+}
+
+// ----- kiezen: vanuit welke -----
+const VK_DOELEN = {
+  rekeningen:{mode:'p_rekeningen', titel:'Rekeningen'},
+  schulden:{mode:'p_schulden', titel:'Schulden'},
+  vast:{mode:'p_vastelasten', titel:'Vaste kosten'},
+  tijdlijn:{mode:'p_tijdlijn', titel:'Tijdlijn'},
+};
+function vkSaldoVan(sc){ const b = sc.R.filter(i=>typeof prvRekeningen[i].saldo === 'number'); return b.length ? b.reduce((a, i)=>a + prvRekeningen[i].saldo, 0) : null; }
+function vkWaarde(doel, van){
+  const sc = vkScope(van);
+  if(doel === 'schulden'){
+    const o = schOverzicht(van.wie, van.wie || van.rek ? sc : null);
+    return o.actief.length ? schEur(o.open)+' open' : '';
+  }
+  if(doel === 'vast'){
+    const l = (van.wie || van.rek ? vkVastVoorSchulden(sc) : vkLijst(sc)).filter(v=>vkSoort(v) === 'uitgave');
+    return l.length ? schEur(schSom(l, v=>v.bedrag))+' p/m' : '';
+  }
+  const s = vkSaldoVan(sc);
+  return s === null ? '' : schEur(s);
+}
+function vkKies(doel){
+  vkVanGeldig(); vkReset();
+  const d = VK_DOELEN[doel];
+  const oud = document.getElementById('vkKies'); if(oud) oud.remove();
+  const bg = document.createElement('div');
+  bg.id = 'vkKies';
+  bg.className = 'prv-blad-bg';
+  const blad = document.createElement('div');
+  blad.className = 'prv-blad vk-kies';
+  blad.setAttribute('role', 'dialog');
+  blad.setAttribute('aria-modal', 'true');
+  blad.setAttribute('aria-label', d.titel+': vanuit welke');
+  const sluit = ()=>bg.remove();
+  const kies = (wie, rek)=>{ vkZetVan(wie, rek); sluit(); if(view.mode !== d.mode) vkMaand = null; prvGa({mode:d.mode}); };
+  const ibans = Object.keys(prvRekeningen);
+  const rij = (cls, ic, titel, sub, waarde, aan)=>'<button type="button" class="vk-kies-rij '+cls+(aan ? ' aan' : '')+'" aria-pressed="'+(aan ? 'true' : 'false')+'">'+ic+
+    '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(titel)+'</span>'+(sub ? '<span class="nj-rij-sub prv-wrap">'+njEsc(sub)+'</span>' : '')+'</span>'+
+    (waarde ? '<span class="vk-kies-w">'+njEsc(waarde)+'</span>' : '')+'<span class="vk-kies-v">'+(aan ? njIco('check', 16, 3) : '')+'</span></button>';
+  let html = '<div class="prv-blad-kop"><div><b>'+d.titel+'</b><span>Vanuit wie of welke rekening wil je het zien?</span></div><button type="button" class="nj-ib prv-blad-x" aria-label="Sluiten">'+njIco('kruis', 18, 2.4)+'</button></div><div class="vk-kies-lijst">';
+  const iedereenSub = doel === 'schulden' ? 'Alle schulden, ook van '+(schData.personen.map(p=>p.naam).join(' en ') || 'anderen') : prvWieKeuzes().map(k=>k.naam).join(', ').replace(/, ([^,]*)$/, ' en $1');
+  html += rij('', '<span class="nj-ico prv-ico">'+njIco('home', 18)+'</span>', 'Iedereen', iedereenSub, vkWaarde(doel, {wie:null, rek:null}), !vkVan.wie && !vkVan.rek);
+  const knoppen = [{wie:null, rek:null}];
+  vkPersonen().forEach(p=>{
+    const mijn = ibans.filter(i=>vkEigenaar(i) === p.id);
+    const sub = (mijn.length ? mijn.length+' rekening'+(mijn.length === 1 ? '' : 'en') : 'geen rekening')+(p.extern ? ' · niet in jullie huishoudboekje' : '');
+    html += '<div class="vk-kies-groep">'+rij('', p.id === 'samen' ? '<span class="nj-ico prv-ico">'+njIco('home', 18)+'</span>' : prsAvatar({naam:p.naam, kleur:p.kleur}, 36), p.naam, sub, vkWaarde(doel, {wie:p.id, rek:null}), vkVan.wie === p.id && !vkVan.rek);
+    knoppen.push({wie:p.id, rek:null});
+    mijn.forEach(i=>{
+      const r = prvRekeningen[i];
+      html += rij('vk-kies-rek', '<span class="vk-kies-lijn" aria-hidden="true"></span><span class="nj-ico prv-ico">'+njIco('geld', 16)+'</span>', r.naam, (r.bank || 'Bank')+' · '+prvIbanKort(i), doel === 'vast' || doel === 'schulden' ? vkWaarde(doel, {wie:p.id, rek:i}) : (typeof r.saldo === 'number' ? schEur(r.saldo) : ''), vkVan.rek === i);
+      knoppen.push({wie:p.id, rek:i});
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  blad.innerHTML = html;
+  blad.querySelectorAll('.vk-kies-rij').forEach((b, i)=>{ const k = knoppen[i]; b.onclick = ()=>kies(k.wie, k.rek); });
+  blad.querySelector('.prv-blad-x').onclick = sluit;
+  bg.appendChild(blad);
+  bg.onclick = e=>{ if(e.target === bg) sluit(); };
+  document.body.appendChild(bg);
+  const aan = blad.querySelector('.vk-kies-rij.aan'); if(aan) try{ aan.focus({preventScroll:true}); }catch(e){}
+}
+// balk bovenin elk scherm: vanuit wie, tik om te wisselen
+function vkVanBalk(wrap, doel){
+  vkVanGeldig();
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'vk-van';
+  const p = vkVan.wie ? vkPersonen().find(x=>x.id === vkVan.wie) : null;
+  const ic = vkVan.rek ? '<span class="nj-ico prv-ico">'+njIco('geld', 18)+'</span>' : (p && p.id !== 'samen' ? prsAvatar({naam:p.naam, kleur:p.kleur}, 34) : '<span class="nj-ico prv-ico">'+njIco('home', 18)+'</span>');
+  const sub = vkVan.rek ? vkRekKort(vkVan.rek)+' · van '+schWieNaam(vkEigenaar(vkVan.rek)) : (vkVan.wie ? 'Alle rekeningen van '+schWieNaam(vkVan.wie) : 'Iedereen');
+  b.innerHTML = ic+'<span class="nj-rij-tekst"><span class="vk-van-lbl">Vanuit</span><span class="nj-rij-titel">'+njEsc(vkVan.rek ? prvRekeningen[vkVan.rek].naam : vkVanNaam())+'</span>'+(vkVan.rek || vkVan.wie ? '<span class="nj-rij-sub">'+njEsc(sub)+'</span>' : '')+'</span>'+
+    '<span class="vk-van-wissel">Wissel'+njIco('neer', 15, 2.6)+'</span>';
+  b.setAttribute('aria-label', 'Vanuit '+vkVanNaam()+'. Tik om te wisselen.');
+  b.onclick = ()=>vkKies(doel);
+  wrap.appendChild(b);
+}
+
+// ----- vier knoppen bovenin het huishoudboekje -----
+function vkTegels(wrap){
+  schHerkenAlles(); vkReset();
+  const g = document.createElement('div');
+  g.className = 'vk-tegels';
+  const eigen = vkScope({wie:null, rek:null}), nu = schNuMaand();
+  const ibans = Object.keys(prvRekeningen);
+  const saldo = vkSaldoVan(eigen);
+  const o = schOverzicht(null), herk = schHerkendOpen(null).length;
+  const m = vkMaandModel(eigen, nu);
+  const vl = vkLijst(eigen).filter(v=>vkSoort(v) === 'uitgave');
+  const nog = m.rijen.filter(x=>x.soort === 'verwacht' && x.v && x.e < 0).length;
+  const voorstel = prvVasteLastenVoorstel().filter(v=>!schIsExtern(v.wie)).length;
+  const tegel = (doel, ic, titel, sub, badge)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vk-tegel';
+    b.innerHTML = '<span class="vk-tegel-kop"><span class="prv-tegel-ic">'+njIco(ic, 20)+'</span>'+(badge ? '<span class="sch-badge">'+njEsc(badge)+'</span>' : '')+'</span>'+
+      '<b>'+titel+'</b><span class="vk-tegel-sub">'+njEsc(sub)+'</span>';
+    b.onclick = ()=>vkKies(doel);
+    g.appendChild(b);
+  };
+  tegel('rekeningen', 'geld', 'Rekeningen', eigen.R.length ? eigen.R.length+' · '+(saldo === null ? 'saldo onbekend' : schEur(saldo)) : (ibans.length ? ibans.length+' rekening'+(ibans.length === 1 ? '' : 'en') : 'Nog geen rekening'), '');
+  tegel('schulden', 'munten', 'Schulden', o.actief.length ? 'Nog '+schEur(o.open)+(o.vrij ? ' · vrij '+schMaandTekst(o.vrij, true) : '') : (o.alle.length ? 'Alles afbetaald' : 'Bijhouden, met tijdlijn'), herk ? herk+' herkend' : '');
+  tegel('vast', 'ververs', 'Vaste kosten', vl.length ? schEur(schSom(vl, v=>v.bedrag))+' p/m · '+(nog ? nog+' nog te gaan' : 'alles betaald') : (voorstel ? 'Gevonden in je afschrift' : 'Uit je afschrift'), voorstel ? voorstel+' nieuw' : '');
+  tegel('tijdlijn', 'grafiek', 'Tijdlijn', m.heeftSaldo ? 'Eind '+VK_MND[+nu.slice(5, 7) - 1]+' ≈ '+schEur(m.eind) : 'Saldo per maand', '');
+  wrap.appendChild(g);
+}
+
+// ----- maand kiezen -----
+function vkMaandNav(wrap, ms, vanaf, tot){
+  const nu = schNuMaand();
+  const d = document.createElement('div');
+  d.className = 'vk-maandnav';
+  const naam = prvHoofd(PRV_MAANDEN[+ms.slice(5, 7) - 1])+' '+ms.slice(0, 4);
+  d.innerHTML = '<button type="button" class="nj-ib" data-d="-1" aria-label="Vorige maand"'+(ms <= vanaf ? ' disabled' : '')+'>'+njIco('terug', 18, 2.4)+'</button>'+
+    '<span class="vk-maand"><b>'+naam+'</b><small>'+(ms === nu ? 'deze maand' : (ms < nu ? 'terugkijken' : 'vooruitkijken'))+'</small></span>'+
+    '<button type="button" class="nj-ib" data-d="1" aria-label="Volgende maand"'+(ms >= tot ? ' disabled' : '')+'>'+njIco('pijl', 18, 2.4)+'</button>';
+  d.querySelectorAll('[data-d]').forEach(b=>{ b.onclick = ()=>{ const n = schPlus(ms, +b.getAttribute('data-d')); vkMaand = n === nu ? null : n; render(); }; });
+  wrap.appendChild(d);
+  if(ms !== nu){
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'nj-chip vk-naar-nu';
+    t.textContent = 'Naar deze maand';
+    t.onclick = ()=>{ vkMaand = null; render(); };
+    wrap.appendChild(t);
+  }
+}
+// saldo met de hand invullen (als de bank het niet meegeeft)
+function vkSaldoInvullen(iban){
+  const r = prvRekeningen[iban]; if(!r) return;
+  const w = prompt('Wat staat er nu op '+r.naam+' ('+prvIbanKort(iban)+')?\nRood staan: met een min ervoor, bijv. -120,50', typeof r.saldo === 'number' ? prvCentenInvoer(r.saldo).replace(/^$/, '0') : '');
+  if(w === null) return;
+  const c = prvCenten(String(w).replace(/[−–]/g, '-').replace(/[€\s]/g, ''));
+  if(isNaN(c)){ toast('Dat bedrag snap ik niet', true); return; }
+  r.saldo = c; r.saldoDatum = vandaagIso(); r.saldoHand = true;
+  prvBewaarRekeningen();
+  toast('Saldo van '+r.naam+': '+prvEuro(c));
+  render();
+}
+function vkSaldoOnbekend(wrap, sc, m){
+  if(!sc.R.length){
+    const k = document.createElement('section');
+    k.className = 'nj-kaart vk-let';
+    k.innerHTML = '<span class="vk-let-ic">'+njIco('info', 18, 2.2)+'</span><span><b>Nog geen rekening'+(sc.wie ? ' van '+njEsc(schWieNaam(sc.wie)) : '')+'</b><small>Lees een bankafschrift in: dan weet de app wat er op de rekening staat en wat er af en bij gaat.</small></span>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'nj-knop-rand prv-knop-rand';
+    b.innerHTML = njIco('inladen', 18)+'<span>Bankafschrift inlezen</span>';
+    b.onclick = prvKiesAfschrift;
+    k.appendChild(b);
+    wrap.appendChild(k);
+    return;
+  }
+  if(!m.ontbreekt.length) return;
+  const k = document.createElement('section');
+  k.className = 'nj-kaart vk-let';
+  k.innerHTML = '<span class="vk-let-ic">'+njIco('info', 18, 2.2)+'</span><span><b>Saldo onbekend</b><small>'+(m.heeftSaldo ? 'Deze rekening telt nog niet mee in het saldo. ' : 'Zonder saldo kan de tijdlijn niet uitrekenen wat er staat. ')+'Vul in wat er nu op staat; daarna rekent de app zelf verder.</small></span>';
+  m.ontbreekt.forEach(i=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'nj-chip vk-saldo-knop';
+    b.innerHTML = njIco('plus', 14, 2.6)+'<span>Saldo '+njEsc(prvRekeningen[i].naam)+'</span>';
+    b.onclick = ()=>vkSaldoInvullen(i);
+    k.appendChild(b);
+  });
+  wrap.appendChild(k);
+}
+
+// ----- grafiekje: saldo door de maand heen -----
+function vkGrafiek(m){
+  if(!m.heeftSaldo) return '';
+  const ms = m.ms, dim = vkDim(ms), nu = schNuMaand(), vdag = prvDatum(vandaagIso()).getDate();
+  const W = 330, H = 96, L = 4, R = 4, T = 10, B = 20;
+  const pts = [[0, m.begin]];
+  m.rijen.forEach(x=>{ if(x.soort === 'nu' || x.saldo === null || x.saldo === undefined || x.soort === 'niet') return; const dag = prvDatum(x.d).getDate() - (x.soort === 'verwacht' ? 0.2 : 0.5); pts.push([dag, pts[pts.length - 1][1]]); pts.push([dag, x.saldo]); });
+  pts.push([dim, pts[pts.length - 1][1]]);
+  const ys = pts.map(p=>p[1]);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  if(hi === lo){ hi += 1000; lo -= 1000; }
+  const pad = (hi - lo) * .1; lo -= pad; hi += pad;
+  const x = d=>L + (W - L - R) * d / dim, y = v=>T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const grens = ms < nu ? dim : (ms > nu ? 0 : vdag);
+  let s = '<svg class="vk-graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Saldo in '+njEsc(schMaandTekst(ms))+': begin '+njEsc(schEur(m.begin))+', eind '+njEsc(schEur(m.eind))+'">';
+  if(lo < 0 && hi > 0) s += '<line class="nul" x1="'+L+'" x2="'+(W - R)+'" y1="'+y(0).toFixed(1)+'" y2="'+y(0).toFixed(1)+'"/>';
+  s += '<line class="as" x1="'+L+'" x2="'+(W - R)+'" y1="'+(H - B)+'" y2="'+(H - B)+'"/>';
+  const vol = pts.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ');
+  if(grens <= 0) s += '<polyline class="lijn verwacht" points="'+vol+'"/>';
+  else if(grens >= dim) s += '<polyline class="lijn" points="'+vol+'"/>';
+  else {
+    const i = pts.findIndex(q=>q[0] > grens - .5);
+    const a = pts.slice(0, i < 0 ? pts.length : i), b = pts.slice(Math.max(0, (i < 0 ? pts.length : i) - 1));
+    s += '<polyline class="lijn" points="'+a.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')+'"/>';
+    s += '<polyline class="lijn verwacht" points="'+b.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')+'"/>';
+    s += '<line class="vandaag" x1="'+x(vdag - .5).toFixed(1)+'" x2="'+x(vdag - .5).toFixed(1)+'" y1="'+T+'" y2="'+(H - B)+'"/>';
+    s += '<circle class="stip" cx="'+x(vdag - .5).toFixed(1)+'" cy="'+y(m.A).toFixed(1)+'" r="4.5"/>';
+    s += '<text class="lbl" x="'+x(vdag - .5).toFixed(1)+'" y="'+(H - 5)+'" text-anchor="'+(vdag < 5 ? 'start' : vdag > dim - 4 ? 'end' : 'middle')+'">vandaag</text>';
+  }
+  const mk = VK_MND[+ms.slice(5, 7) - 1];
+  if(!(ms === nu && vdag < 9)) s += '<text class="lbl" x="'+L+'" y="'+(H - 5)+'">1 '+mk+'</text>';
+  if(!(ms === nu && vdag > dim - 8)) s += '<text class="lbl" x="'+(W - R)+'" y="'+(H - 5)+'" text-anchor="end">'+dim+' '+mk+'</text>';
+  return s+'</svg>';
+}
+
+// ----- één regel op de tijdlijn -----
+function vkRegel(x, sc, ookRek){
+  const li = document.createElement('li');
+  if(x.soort === 'nu'){
+    li.className = 'vk-nu';
+    li.innerHTML = '<span class="vk-nu-lbl">Vandaag</span><span class="vk-nu-lijn" aria-hidden="true"></span>'+(x.saldo !== null && x.saldo !== undefined && sc.heeftSaldo ? '<span class="vk-nu-saldo"><small>saldo nu</small><b class="'+(x.saldo < 0 ? 'min' : '')+'">'+schEur(x.saldo)+'</b></span>' : '');
+    return li;
+  }
+  const t = x.t, v = x.v, s = x.s, ink = x.e > 0;
+  let naam, sub;
+  if(x.soort === 'echt'){
+    naam = v ? vkMooi(v.naam) : (s ? 'Aflossing '+s.naam : (t.tegen ? vkMooi(prvHoofd(t.tegen)) : (t.notitie || t.categorie || (ink ? 'Bijgeschreven' : 'Afgeschreven'))));
+    sub = v ? (ink ? 'Vast inkomen · bijgeschreven' : 'Vaste kosten · afgeschreven') : (s ? 'Schuld · afgeschreven' : (t.categorie || ''));
+    if(ookRek && t.rek && prvRekeningen[t.rek]) sub += (sub ? ' · ' : '')+prvRekeningen[t.rek].naam;
+    if(!t.rek) sub += (sub ? ' · ' : '')+'zelf ingevuld';
+  } else if(x.soort === 'verwacht'){
+    naam = v ? vkMooi(v.naam) : 'Aflossing '+s.naam;
+    sub = x.was ? 'Nog niet gezien · was '+vkDagTekst(x.was) : (v ? (ink ? 'Vast inkomen · verwacht' : 'Vaste kosten · verwacht') : 'Schuld · verwacht');
+  } else {
+    naam = vkMooi(v.naam);
+    sub = 'Niet gevonden in het afschrift';
+  }
+  li.className = 'vk-r '+x.soort+(v || s ? ' vast' : '');
+  const d = prvDatum(x.soort === 'verwacht' && x.was ? x.was : x.d);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.innerHTML = '<span class="vk-stip" aria-hidden="true">'+(x.soort === 'echt' && (v || s) ? njIco('check', 11, 3.4) : '')+'</span>'+
+    '<span class="vk-dag"><b>'+d.getDate()+'</b><small>'+VK_MND[d.getMonth()]+'</small></span>'+
+    '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(naam)+'</span>'+(sub ? '<span class="nj-rij-sub prv-wrap">'+njEsc(sub)+'</span>' : '')+'</span>'+
+    '<span class="vk-bedrag"><b class="'+(x.soort === 'niet' ? 'uit' : (ink ? 'plus' : 'min'))+'">'+(ink ? '+ ' : '− ')+schEur(Math.abs(x.e))+'</b>'+(x.saldo !== null && x.saldo !== undefined && sc.heeftSaldo ? '<small class="'+(x.saldo < 0 ? 'min' : '')+'">'+schEur(x.saldo)+'</small>' : '')+'</span>';
+  if(v) b.onclick = ()=>prvGa({mode:'p_vastkost', id:v.id, terug:view.mode});
+  else if(s) b.onclick = ()=>prvGa({mode:'p_schuld', id:s.id});
+  else if(t && budgetTrans.indexOf(t) >= 0) b.onclick = ()=>prvGa({mode:'p_bedrag', id:t.id});
+  else b.disabled = true;
+  li.appendChild(b);
+  return li;
+}
+function vkLijn(rijen, sc, m){
+  const ol = document.createElement('ol');
+  ol.className = 'nj-kaart vk-lijn';
+  const ctx = {heeftSaldo:m.heeftSaldo};
+  rijen.forEach(x=>ol.appendChild(vkRegel(x, ctx, sc.R.length > 1)));
+  return ol;
+}
+
+// ----- scherm: Tijdlijn -----
+function vkTijdlijnScherm(wrap, kop){
+  vkVanGeldig(); vkReset();
+  const sc = vkScope(), nu = schNuMaand();
+  let ms = vkMaand || nu;
+  kop('Privé · Huishoudboekje', 'Tijdlijn');
+  vkVanBalk(wrap, 'tijdlijn');
+  let m = vkMaandModel(sc, ms);
+  if(ms < m.vanaf || ms > m.tot){ ms = nu; vkMaand = null; m = vkMaandModel(sc, ms); }
+  vkMaandNav(wrap, ms, m.vanaf, m.tot);
+  vkSaldoOnbekend(wrap, sc, m);
+  const k = document.createElement('section');
+  k.className = 'nj-kaart vk-kop';
+  const verw = ms >= nu, metLosse = vkMetLosse(m);
+  if(m.heeftSaldo){
+    k.innerHTML = (ms === nu ? '<div class="vk-kop-nu"><small>Saldo nu</small><b class="'+(m.A < 0 ? 'min' : '')+'">'+schEur(m.A)+'</b></div>' : '')+
+      '<div class="vk-kop-rij"><span><small>Begin '+PRV_MAANDEN[+ms.slice(5, 7) - 1]+'</small><b class="'+(m.begin < 0 ? 'min' : '')+'">'+schEur(m.begin)+'</b></span>'+
+      '<span class="r"><small>'+(verw ? 'Eind (verwacht)' : 'Eind '+PRV_MAANDEN[+ms.slice(5, 7) - 1])+'</small><b class="'+(m.eind < 0 ? 'min' : '')+'">'+schEur(m.eind)+'</b></span></div>'+
+      vkGrafiek(m)+
+      '<div class="prv-duo"><div class="prv-mini"><small>Bij'+(verw ? ' (ook verwacht)' : '')+'</small><b class="plus">+ '+schEur(m.inkomsten)+'</b></div><div class="prv-mini"><small>Af'+(verw ? ' (ook verwacht)' : '')+'</small><b>− '+schEur(m.uitgaven)+'</b></div></div>'+
+      (metLosse !== null ? '<p class="vk-noot">Boodschappen en andere losse uitgaven staan er vooruit niet in. Gemiddeld is dat '+schEur(m.losse)+' per maand; dan blijft er eind '+PRV_MAANDEN[+ms.slice(5, 7) - 1]+' ongeveer <b class="'+(metLosse < 0 ? 'min' : '')+'">'+schEur(metLosse)+'</b> over.</p>' : '')+
+      (ms === nu && m.peil && m.peil < vandaagIso() ? '<p class="vk-noot">Saldo bekend tot '+vkDagTekst(m.peil, true)+'. Lees een nieuw afschrift in of haal de bank op voor het laatste.</p>' : '');
+  } else {
+    k.innerHTML = '<div class="prv-duo"><div class="prv-mini"><small>Bij</small><b class="plus">+ '+schEur(m.inkomsten)+'</b></div><div class="prv-mini"><small>Af</small><b>− '+schEur(m.uitgaven)+'</b></div></div>';
+  }
+  wrap.appendChild(k);
+  const sec = prvSectie(wrap, ms < nu ? 'Af- en bijgeschreven' : (ms > nu ? 'Wat er komt' : 'Af en bij · en wat er nog komt'));
+  const rijen = m.rijen;
+  if(!rijen.filter(x=>x.soort !== 'nu').length) sec.appendChild(prvLeeg(ms > nu ? 'Nog niets verwacht. Vul vaste kosten en vast inkomen in, dan staan ze hier.' : 'Niets gevonden in deze maand. Lees een bankafschrift in om het te zien.'));
+  sec.appendChild(vkLijn(rijen, sc, m));
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'nj-knop-rand prv-knop-rand';
+  b.innerHTML = njIco('ververs', 18)+'<span>Vaste kosten van '+njEsc(vkVan.wie || vkVan.rek ? vkVanNaam() : 'iedereen')+'</span>';
+  b.onclick = ()=>prvGa({mode:'p_vastelasten'});
+  wrap.appendChild(b);
+}
+
+// ----- scherm: Vaste kosten (met de tijdlijn vanuit het saldo) -----
+function prvVasteLasten(wrap, kop){
+  vkVanGeldig(); vkReset();
+  const sc = vkScope(), nu = schNuMaand();
+  let ms = vkMaand || nu;
+  kop('Privé · Huishoudboekje', 'Vaste kosten');
+  vkVanBalk(wrap, 'vast');
+  let m = vkMaandModel(sc, ms);
+  if(ms < m.vanaf || ms > m.tot){ ms = nu; vkMaand = null; m = vkMaandModel(sc, ms); }
+  const alle = (vkVan.wie || vkVan.rek ? vkVastVoorSchulden(sc) : vkLijst(sc)).slice().sort((a, b)=>(a.dag || 0) - (b.dag || 0));
+  const uit = alle.filter(v=>vkSoort(v) === 'uitgave'), inn = alle.filter(v=>vkSoort(v) === 'inkomst');
+  const voorstel = prvVasteLastenVoorstel().filter(v=>{
+    if(!vkVan.wie && !vkVan.rek) return !schIsExtern(v.wie);
+    return vkVan.rek ? v.rek === vkVan.rek : v.wie === vkVan.wie;
+  });
+  vkMaandNav(wrap, ms, m.vanaf, m.tot);
+  const vast = m.rijen.filter(x=>x.soort === 'nu' || x.v || x.s);
+  // samenvatting
+  const k = document.createElement('section');
+  k.className = 'nj-kaart vk-kop';
+  const telUit = (f)=>vast.filter(x=>x.soort !== 'nu' && x.e < 0 && f(x)).reduce((a, x)=>a - x.e, 0);
+  const nog = telUit(x=>x.soort === 'verwacht'), weg = telUit(x=>x.soort === 'echt');
+  const schPm = schSom(schData.schulden.filter(s=>schOpen(s) > 0 && vkSchuldIn(s, sc)), s=>s.perMaand);
+  const naVast = ms === nu && m.heeftSaldo ? m.A + vast.filter(x=>x.soort === 'verwacht').reduce((a, x)=>a + x.e, 0) : null;
+  k.innerHTML = (ms < nu ? '<span class="prv-saldo-lbl">Afgeschreven in '+PRV_MAANDEN[+ms.slice(5, 7) - 1]+'</span><b class="sch-groot">'+schEur(weg)+'</b>' :
+      '<span class="prv-saldo-lbl">'+(ms === nu ? 'Nog af te schrijven deze maand' : 'Verwacht in '+PRV_MAANDEN[+ms.slice(5, 7) - 1])+'</span><b class="sch-groot">'+schEur(nog)+'</b>')+
+    (naVast !== null ? '<div class="vk-na"><span><small>Saldo nu</small><b class="'+(m.A < 0 ? 'min' : '')+'">'+schEur(m.A)+'</b></span>'+njIco('pijl', 18, 2.4)+'<span class="r"><small>Verwacht eind maand</small><b class="'+(naVast < 0 ? 'min' : '')+'">'+schEur(naVast)+'</b></span></div>' : '')+
+    '<div class="prv-duo"><div class="prv-mini"><small>Vaste kosten p/m</small><b>'+schEur(schSom(uit, v=>v.bedrag))+'</b></div>'+
+      (schPm ? '<div class="prv-mini"><small>Aflossingen p/m</small><b>'+schEur(schPm)+'</b></div>' : '<div class="prv-mini"><small>Al afgeschreven</small><b>'+schEur(weg)+'</b></div>')+'</div>'+
+    (inn.length ? '<div class="prv-duo"><div class="prv-mini"><small>Vast inkomen p/m</small><b class="plus">+ '+schEur(schSom(inn, v=>v.bedrag))+'</b></div>'+(schPm ? '<div class="prv-mini"><small>Al afgeschreven</small><b>'+schEur(weg)+'</b></div>' : '')+'</div>' : '');
+  wrap.appendChild(k);
+  // tijdlijn van deze maand: alleen de vaste dingen, met het saldo erna
+  if(vast.some(x=>x.soort !== 'nu')){
+    const sec = prvSectie(wrap, 'Tijdlijn '+PRV_MAANDEN[+ms.slice(5, 7) - 1]);
+    sec.appendChild(vkLijn(vast, sc, m));
+    if(m.heeftSaldo) sec.insertAdjacentHTML('beforeend', '<p class="prv-uitleg">Achter elk bedrag staat het saldo daarna. Boodschappen en andere losse betalingen tellen daarin mee, maar staan alleen in de Tijdlijn.</p>');
+  } else vkSaldoOnbekend(wrap, sc, m);
+  // voorstellen uit het afschrift
+  if(voorstel.length){
+    const sec = prvSectie(wrap, 'Gevonden in je afschrift');
+    const l = document.createElement('div'); l.className = 'nj-lijst';
+    const neem = v=>prvVast.lijst.push({id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2, 5), sleutel:v.sleutel, naam:v.naam, bedrag:v.bedrag, dag:v.dag, categorie:v.categorie, soort:v.soort, rek:v.rek || '', wie:v.wie || ''});
+    voorstel.forEach(v=>{
+      const r = document.createElement('div');
+      r.className = 'prv-vast-rij';
+      r.innerHTML = '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(v.naam)+'</span><span class="nj-rij-sub prv-wrap">'+njEsc(v.waarom)+' · rond de '+v.dag+'e'+(v.rek && prvRekeningen[v.rek] ? ' · '+prvRekeningen[v.rek].naam : '')+'</span></span><b class="'+(v.soort === 'inkomst' ? 'plus' : '')+'">'+(v.soort === 'inkomst' ? '+ ' : '')+prvEuro(v.bedrag)+'</b>'+
+        '<span class="prv-vast-knoppen"><button type="button" class="nj-chip prv-chip" data-a="ja">'+(v.soort === 'inkomst' ? 'Vast inkomen' : 'Vaste kosten')+'</button><button type="button" class="nj-chip" data-a="nee">Nee</button></span>';
+      r.querySelector('[data-a="ja"]').onclick = ()=>{ neem(v); prvBewaarVast(); render(); };
+      r.querySelector('[data-a="nee"]').onclick = ()=>{ prvVast.genegeerd = (prvVast.genegeerd || []).concat([v.soort === 'inkomst' ? 'in:'+v.sleutel : v.sleutel]); prvBewaarVast(); render(); };
+      l.appendChild(r);
+    });
+    sec.appendChild(l);
+    if(voorstel.length > 1){
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'nj-knop-rand prv-knop-rand';
+      a.textContent = 'Alle '+voorstel.length+' overnemen';
+      a.onclick = ()=>{ voorstel.forEach(neem); prvBewaarVast(); render(); };
+      sec.appendChild(a);
+    }
+  }
+  // de lijst
+  const lijst = (titel, items, soort)=>{
+    const sec = prvSectie(wrap, titel+(items.length ? ' · '+schEur(schSom(items, v=>v.bedrag))+' per maand' : ''));
+    const l = document.createElement('div'); l.className = 'nj-kaart sch-lijst';
+    items.forEach(v=>{
+      const r = document.createElement('button');
+      r.type = 'button';
+      r.className = 'prv-vast-rij sch-vast-rij';
+      const rk = vkRekVan(v);
+      r.innerHTML = '<span class="prv-vast-dag">'+(v.dag || '?')+'<small>e</small></span><span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(vkMooi(v.naam))+'</span><span class="nj-rij-sub prv-wrap">'+
+        njEsc([!vkVan.wie && !vkVan.rek ? schWieNaam(vkWie(v)) : '', rk ? prvRekeningen[rk].naam : 'rekening onbekend', v.categorie || ''].filter(Boolean).join(' · '))+'</span></span><b class="'+(soort === 'inkomst' ? 'plus' : '')+'">'+(soort === 'inkomst' ? '+ ' : '')+schEur(v.bedrag)+'</b>';
+      r.onclick = ()=>prvGa({mode:'p_vastkost', id:v.id, terug:'p_vastelasten'});
+      l.appendChild(r);
+    });
+    const n = document.createElement('button');
+    n.type = 'button';
+    n.className = 'sch-nieuw';
+    n.innerHTML = njIco('plus', 18, 2.4)+'<span>'+(soort === 'inkomst' ? 'Vast inkomen toevoegen' : 'Vaste kosten toevoegen')+'</span>';
+    n.onclick = ()=>prvGa({mode:'p_vastkost', id:'nieuw', soort:soort, terug:'p_vastelasten'});
+    l.appendChild(n);
+    sec.appendChild(l);
+  };
+  lijst('Vaste kosten', uit, 'uitgave');
+  lijst('Vast inkomen', inn, 'inkomst');
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'nj-knop-rand prv-knop-rand';
+  b.innerHTML = njIco('inladen', 18)+'<span>Bankafschrift inlezen</span>';
+  b.onclick = prvKiesAfschrift;
+  wrap.appendChild(b);
+  const t = document.createElement('button');
+  t.type = 'button';
+  t.className = 'nj-knop-rand prv-knop-rand';
+  t.innerHTML = njIco('grafiek', 18)+'<span>Hele tijdlijn van '+njEsc(vkVan.wie || vkVan.rek ? vkVanNaam() : 'iedereen')+'</span>';
+  t.onclick = ()=>prvGa({mode:'p_tijdlijn'});
+  wrap.appendChild(t);
+  prvFab('Vaste kosten', ()=>prvGa({mode:'p_vastkost', id:'nieuw', terug:'p_vastelasten'}));
+}
+
+// ----- één vaste last of vast inkomen: maken of wijzigen -----
+function vkBewerk(wrap, kop){
+  const v = view.id === 'nieuw' ? null : prvVast.lijst.find(x=>x.id === view.id);
+  const terug = view.terug || 'p_vastelasten';
+  if(view.id !== 'nieuw' && !v){ prvGa({mode:terug}); return; }
+  if(view.f === undefined){
+    const w0 = vkVan.rek ? vkEigenaar(vkVan.rek) : (vkVan.wie || (prsAan() && prsIk() ? prsIk().id : 'samen'));
+    view.f = v ? {soort:vkSoort(v), wie:v.wie || vkWie(v), rek:v.rek || ''} : {soort:view.soort === 'inkomst' ? 'inkomst' : 'uitgave', wie:w0, rek:vkVan.rek || ''};
+  }
   const f = view.f;
+  kop('Privé · Vaste kosten', v ? vkMooi(v.naam) : (f.soort === 'inkomst' ? 'Vast inkomen' : 'Vaste kosten'));
+  const ibans = Object.keys(prvRekeningen);
   const dagen = []; for(let d = 1; d <= 31; d++) dagen.push(d);
   const k = document.createElement('section');
   k.className = 'nj-kaart prv-form';
-  k.innerHTML = '<div class="prv-veld"><span>Van wie</span><div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+schWieKeuzes().map(x=>'<button type="button" class="nj-chip'+(f.wie === x.id ? ' aan' : '')+'" data-w="'+njEsc(x.id)+'">'+njEsc(x.naam)+'</button>').join('')+'</div></div>'+
-    prvVeld('Wat', '<input id="schVN" type="text" placeholder="Bijv. huur, energie, zorgverzekering" value="'+njEsc(v ? v.naam : '')+'">')+
-    '<div class="sch-twee">'+prvVeld('Per maand', '<span class="prv-euro"><span>€</span><input id="schVB" type="text" inputmode="decimal" placeholder="0,00" value="'+(v ? prvCentenInvoer(v.bedrag) : '')+'"></span>')+
-      prvVeld('Betaaldag', '<select id="schVD">'+dagen.map(d=>'<option value="'+d+'"'+((v ? v.dag : 1) === d ? ' selected' : '')+'>de '+d+'e</option>').join('')+'</select>')+'</div>';
+  const keuzes = vkPersonen();
+  k.innerHTML = '<div class="nj-chips prv-soort" role="group" aria-label="Soort"><button type="button" class="nj-chip'+(f.soort === 'uitgave' ? ' aan' : '')+'" data-s="uitgave">Vaste kosten</button><button type="button" class="nj-chip'+(f.soort === 'inkomst' ? ' aan' : '')+'" data-s="inkomst">Vast inkomen</button></div>'+
+    '<div class="prv-veld"><span>Van wie</span><div class="nj-chips prv-soort" role="group" aria-label="Van wie">'+keuzes.map(x=>'<button type="button" class="nj-chip'+(f.wie === x.id ? ' aan' : '')+'" data-w="'+njEsc(x.id)+'">'+njEsc(x.naam)+'</button>').join('')+'</div></div>'+
+    prvVeld('Wat', '<input id="vkNaam" type="text" placeholder="'+(f.soort === 'inkomst' ? 'Bijv. salaris, uitkering, kinderbijslag' : 'Bijv. huur, energie, zorgverzekering')+'" value="'+njEsc(v ? vkMooi(v.naam) : '')+'">')+
+    '<div class="sch-twee">'+prvVeld('Per maand', '<span class="prv-euro"><span>€</span><input id="vkBedrag" type="text" inputmode="decimal" placeholder="0,00" value="'+(v ? prvCentenInvoer(v.bedrag) : '')+'"></span>')+
+      prvVeld('Op de', '<select id="vkDag">'+dagen.map(d=>'<option value="'+d+'"'+((v ? v.dag : 1) === d ? ' selected' : '')+'>'+d+'e</option>').join('')+'</select>')+'</div>'+
+    prvVeld('Rekening', '<select id="vkRek"><option value="">Weet ik niet'+(v && !v.rek && vkRekVan(v) ? ' · laatst '+njEsc(prvRekeningen[vkRekVan(v)].naam) : '')+'</option>'+ibans.map(i=>'<option value="'+njEsc(i)+'"'+(f.rek === i ? ' selected' : '')+'>'+njEsc(prvRekeningen[i].naam+' · '+schWieNaam(vkEigenaar(i))+' · '+prvIbanKort(i))+'</option>').join('')+'</select>')+
+    prvVeld('Herkennen in het afschrift aan', '<input id="vkZoek" type="text" placeholder="'+(v && v.sleutel ? 'Gaat vanzelf' : 'Zelfde als de naam')+'" value="'+njEsc(v && v.zoek ? v.zoek : '')+'">');
+  k.querySelectorAll('[data-s]').forEach(b=>{ b.onclick = ()=>{ f.soort = b.getAttribute('data-s'); render(); }; });
   k.querySelectorAll('[data-w]').forEach(b=>{ b.onclick = ()=>{ f.wie = b.getAttribute('data-w'); k.querySelectorAll('[data-w]').forEach(c=>c.classList.toggle('aan', c === b)); }; });
+  k.querySelector('#vkRek').onchange = e=>{ f.rek = e.target.value; if(f.rek){ f.wie = vkEigenaar(f.rek); k.querySelectorAll('[data-w]').forEach(c=>c.classList.toggle('aan', c.getAttribute('data-w') === f.wie)); } };
   wrap.appendChild(k);
   const ok = document.createElement('button');
   ok.type = 'button';
   ok.className = 'nj-knop-primair prv-knop';
   ok.textContent = v ? 'Opslaan' : 'Toevoegen';
   ok.onclick = ()=>{
-    const naam = document.getElementById('schVN').value.trim(), c = prvCenten(document.getElementById('schVB').value);
+    const naam = document.getElementById('vkNaam').value.trim(), c = prvCenten(document.getElementById('vkBedrag').value);
     if(!naam){ toast('Vul in wat het is', true); return; }
     if(!(c > 0)){ toast('Vul het bedrag per maand in', true); return; }
-    const doel = v || {id:'v'+Date.now().toString(36)};
-    Object.assign(doel, {wie:f.wie, naam:naam, bedrag:c, dag:parseInt(document.getElementById('schVD').value, 10) || 1});
-    if(!v) schData.vast.push(doel);
-    schBewaar(); toast(v ? 'Opgeslagen' : 'Vaste kosten toegevoegd');
-    prvGa({mode:'p_schulden'});
+    const doel = v || {id:'v'+Date.now().toString(36), sleutel:''};
+    Object.assign(doel, {naam:naam, bedrag:c, dag:parseInt(document.getElementById('vkDag').value, 10) || 1, soort:f.soort, wie:f.wie, rek:f.rek,
+      zoek:document.getElementById('vkZoek').value.trim(), categorie:doel.categorie || prvRaadPotje(naam, f.soort)});
+    if(!v) prvVast.lijst.push(doel);
+    prvBewaarVast(); vkReset();
+    toast(v ? 'Opgeslagen' : (f.soort === 'inkomst' ? 'Vast inkomen toegevoegd' : 'Vaste kosten toegevoegd'));
+    prvGa({mode:terug});
   };
   wrap.appendChild(ok);
-  if(v){
-    const weg = document.createElement('button');
-    weg.type = 'button';
-    weg.className = 'nj-knop-rand prv-knop-weg';
-    weg.textContent = 'Verwijderen';
-    weg.onclick = ()=>{ if(!confirm('"'+v.naam+'" verwijderen?')) return; schData.vast = schData.vast.filter(x=>x !== v); schBewaar(); prvGa({mode:'p_schulden'}); };
-    wrap.appendChild(weg);
+  if(!v) return;
+  // de laatste keren in het afschrift
+  const gevonden = vkAlleTrans().filter(t=>vkPast(v, t)).sort((a, b)=>b.datum.localeCompare(a.datum)).slice(0, 4);
+  const sec = prvSectie(wrap, 'Laatste keren in het afschrift');
+  if(!gevonden.length) sec.appendChild(prvLeeg('Nog niet gevonden. Klopt de naam? Vul anders bij "Herkennen" een woord in dat in het afschrift staat.'));
+  else {
+    const l = document.createElement('div'); l.className = 'nj-kaart sch-lijst';
+    gevonden.forEach(t=>{
+      const r = document.createElement('div');
+      r.className = 'prv-vast-rij';
+      r.innerHTML = '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+njEsc(vkDagTekst(t.datum, true)+' '+t.datum.slice(0, 4))+'</span><span class="nj-rij-sub prv-wrap">'+njEsc((t.tegen || t.notitie || '').slice(0, 60)+(t.rek && prvRekeningen[t.rek] ? ' · '+prvRekeningen[t.rek].naam : ''))+'</span></span><b class="'+(t.type === 'inkomst' ? 'plus' : '')+'">'+schEur(t.bedrag)+'</b>';
+      l.appendChild(r);
+    });
+    sec.appendChild(l);
   }
+  const weg = document.createElement('button');
+  weg.type = 'button';
+  weg.className = 'nj-knop-rand prv-knop-weg';
+  weg.textContent = 'Verwijderen';
+  weg.onclick = ()=>{
+    if(!confirm('"'+v.naam+'" verwijderen?')) return;
+    prvVast.lijst = prvVast.lijst.filter(x=>x !== v);
+    if(v.sleutel) prvVast.genegeerd = (prvVast.genegeerd || []).concat([vkSoort(v) === 'inkomst' ? 'in:'+v.sleutel : v.sleutel]);
+    prvBewaarVast(); prvGa({mode:terug});
+  };
+  wrap.appendChild(weg);
 }
 
 // ===================== SEGMENTEN: lijst, kaart met vlakken, bijwerken vanuit de looplijst =====================
