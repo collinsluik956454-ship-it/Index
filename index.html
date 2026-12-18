@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-18.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-18.2');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -1178,6 +1178,28 @@ body.nj-kerst .fooi-pill.zero{background:#EEF1F5;color:#5A6A7E}
 .nj-fooi-top span{font-size:13px;font-weight:600;color:#5A6A7E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nj-fooi-top b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#166534;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nj-fooi-sub{font-size:12.5px;color:#5A6A7E}
+/* telling per munt en biljet onder het fooi-totaal */
+.nj-fooi-tel{margin-top:10px;border-top:1px solid #EDF1F5;padding-top:8px;color:#0E1A2B}
+.nj-fooi-tel summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.nj-fooi-tel summary::-webkit-details-marker{display:none}
+.nj-fooi-tel summary svg{flex:0 0 auto;color:#5A6A7E;transition:transform .15s}
+.nj-fooi-tel[open] summary svg{transform:rotate(180deg)}
+.nj-fooi-tel-titel{font-size:13px;font-weight:800}
+.nj-fooi-tel-kort{flex:1;min-width:0;text-align:right;font-size:12px;color:#5A6A7E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nj-fooi-tel-kopje{display:flex;justify-content:space-between;margin:8px 2px 5px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5A6A7E;font-variant-numeric:tabular-nums}
+.nj-fooi-tel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.nj-fooi-tel-cel{display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px;padding:6px 4px;font-variant-numeric:tabular-nums}
+.nj-fooi-tel-cel.munt{background:#FFF8E1;border:1px solid #EFE2B5}
+.nj-fooi-tel-cel.biljet{background:#E8F3EC;border:1px solid #C9EBDC}
+.nj-fooi-tel-cel b{font-size:12px;font-weight:800;color:#5A6A7E}
+.nj-fooi-tel-cel.munt b{color:#8A5A00}
+.nj-fooi-tel-cel.biljet b{color:#166534}
+.nj-fooi-tel-cel span{font-size:19px;font-weight:800;line-height:1.15;color:#0E1A2B}
+.nj-fooi-tel-cel small{font-size:11px;font-weight:600;color:#5A6A7E}
+.nj-fooi-tel-rij{display:flex;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#F4F6F9;font-size:13px;font-weight:700;color:#0E1A2B}
+.nj-fooi-tel-rij span{flex:1;min-width:0}
+.nj-fooi-tel-rij b{font-variant-numeric:tabular-nums}
+.nj-fooi-tel-rij.tikkie{background:#F5F1FF;color:#4C2A9A}
 .nj-kerst-voortgang{display:flex;flex-direction:column;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #EDF1F5}
 .nj-kerst-voortgang .nj-groot{font-size:36px}
 .nj-kerst-voortgang .nj-hero-kop b{color:#166534}
@@ -2443,7 +2465,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-18.1';
+const APP_VERSION = '2026-12-18.2';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -10711,15 +10733,87 @@ function fooiTotaal(){
   return {munt:m, biljet:b, tikkie:t, totaal:m+b+t};
 }
 
+// === Telling per munt en biljet (en Tikkies): hoeveel van elke soort er moet zijn ===
+// {perDenom:{cent:aantal}, tikN, tik (centen), zonder (centen zonder soort, bijv. oude invoer)}
+function fooiTellingLeeg(){ return {perDenom:{}, tikN:0, tik:0, zonder:0}; }
+function fooiTelPerDenom(acc, pd){
+  let som = 0;
+  Object.keys(pd||{}).forEach(c=>{ const n = parseInt(pd[c], 10) || 0, cent = parseInt(c, 10) || 0; if(n > 0 && cent > 0){ acc.perDenom[cent] = (acc.perDenom[cent]||0) + n; som += cent*n; } });
+  return som;
+}
+function fooiTelAdres(acc, key){
+  const e = fooiEntry(key);
+  const som = fooiTelPerDenom(acc, e.perDenom);
+  acc.zonder += Math.max(0, e.munt + e.biljet - som);
+  acc.tikN += e.tikkies.length; acc.tik += e.tik;
+}
+function fooiTellingStraat(wi, ri, si, acc){
+  acc = acc || fooiTellingLeeg();
+  if(!DATA[wi] || !DATA[wi].rondes[ri] || !DATA[wi].rondes[ri].straten[si]) return acc;
+  const naam = DATA[wi].rondes[ri].straten[si].naam;
+  brievenbussenVoorStraat(wi, ri, si).forEach(bx=>fooiTelAdres(acc, kerstKey(naam, bx.hoofd)));
+  return acc;
+}
+function fooiTellingRonde(wi, ri, acc){
+  acc = acc || fooiTellingLeeg();
+  if(DATA[wi] && DATA[wi].rondes[ri]) DATA[wi].rondes[ri].straten.forEach((_,si)=>fooiTellingStraat(wi, ri, si, acc));
+  return acc;
+}
+function fooiTellingWijk(wi, acc){
+  acc = acc || fooiTellingLeeg();
+  if(DATA[wi]) DATA[wi].rondes.forEach((_,ri)=>fooiTellingRonde(wi, ri, acc));
+  return acc;
+}
+// Alles: per adres + per dag ingevuld
+function fooiTellingAlles(){
+  const acc = fooiTellingLeeg();
+  DATA.forEach((_,wi)=>fooiTellingWijk(wi, acc));
+  Object.keys(fooiDagen).forEach(i=>{
+    fooiTelPerDenom(acc, (fooiDagen[i]||{}).perDenom);
+    const t = fooiTikLijst(fooiDagen[i]);
+    acc.tikN += t.length; acc.tik += t.reduce((a,c)=>a+c, 0);
+  });
+  return acc;
+}
+const FOOI_TEL_MUNTEN = [5,10,20,50,100,200], FOOI_TEL_BILJETTEN = [500,1000,2000,5000];
+function fooiSoortNaam(c){ return c < 100 ? c+'ct' : '€'+(c/100); }
+function fooiTelMeervoud(n, een, veel){ return n+' '+(n === 1 ? een : veel); }
+function fooiTellingDicht(){ try{ return localStorage.getItem('looplijst_fooitel_dicht') === '1'; }catch(e){ return false; } }
+document.addEventListener('toggle', e=>{
+  const d = e.target;
+  if(d && d.classList && d.classList.contains('nj-fooi-tel')){ try{ localStorage.setItem('looplijst_fooitel_dicht', d.open ? '0' : '1'); }catch(err){} }
+}, true);
+function fooiTellingHTML(tel){
+  if(!tel) return '';
+  const pd = tel.perDenom;
+  const munten = FOOI_TEL_MUNTEN.filter(c=>pd[c] > 0), biljetten = FOOI_TEL_BILJETTEN.filter(c=>pd[c] > 0);
+  const nM = munten.reduce((t,c)=>t+pd[c], 0), nB = biljetten.reduce((t,c)=>t+pd[c], 0);
+  if(!nM && !nB && !tel.tikN && !tel.zonder) return '';
+  const som = lijst=>lijst.reduce((t,c)=>t+c*pd[c], 0);
+  const cellen = (lijst, soort)=>'<div class="nj-fooi-tel-grid">'+lijst.map(c=>
+    '<div class="nj-fooi-tel-cel '+soort+'"><b>'+fooiSoortNaam(c)+'</b><span>'+pd[c]+'×</span><small>'+formatEuro(c*pd[c])+'</small></div>').join('')+'</div>';
+  const kort = [];
+  if(nM) kort.push(fooiTelMeervoud(nM, 'munt', 'munten'));
+  if(nB) kort.push(fooiTelMeervoud(nB, 'biljet', 'biljetten'));
+  if(tel.tikN) kort.push(fooiTelMeervoud(tel.tikN, 'Tikkie', 'Tikkies'));
+  return '<details class="nj-fooi-tel"'+(fooiTellingDicht() ? '' : ' open')+'>'+
+    '<summary><span class="nj-fooi-tel-titel">Per munt en biljet</span><span class="nj-fooi-tel-kort">'+kort.join(' · ')+'</span>'+njIco('neer', 16, 2.4)+'</summary>'+
+    (nM ? '<div class="nj-fooi-tel-kopje"><span>Munten</span><span>'+formatEuro(som(munten))+'</span></div>'+cellen(munten, 'munt') : '')+
+    (nB ? '<div class="nj-fooi-tel-kopje"><span>Biljetten</span><span>'+formatEuro(som(biljetten))+'</span></div>'+cellen(biljetten, 'biljet') : '')+
+    (tel.tikN ? '<div class="nj-fooi-tel-rij tikkie">'+njIco('tikkie', 15, 2.2)+'<span>'+fooiTelMeervoud(tel.tikN, 'Tikkie', 'Tikkies')+'</span><b>'+formatEuro(tel.tik)+'</b></div>' : '')+
+    (tel.zonder ? '<div class="nj-fooi-tel-rij"><span>Bedrag zonder soort (oude invoer)</span><b>'+formatEuro(tel.zonder)+'</b></div>' : '')+
+  '</details>';
+}
+
 // Bouwt de HTML voor een fooi-totaalbox met munten/biljetten/totaal als 3 blokken
-function fooiTotaalBoxHTML(label, totalen){
+function fooiTotaalBoxHTML(label, totalen, telling){
   return '<div class="nj-fooi">'+
     '<span class="nj-fooi-ic">'+njIco('munten', 22)+'</span>'+
     '<div class="nj-fooi-tekst">'+
       '<div class="nj-fooi-top"><span>'+label+'</span><b>'+formatEuro(totalen.totaal)+'</b></div>'+
       '<div class="nj-fooi-sub">Munten '+formatEuro(totalen.munt)+' · Biljetten '+formatEuro(totalen.biljet)+(totalen.tikkie ? ' · Tikkie '+formatEuro(totalen.tikkie) : '')+'</div>'+
     '</div>'+
-  '</div>';
+  '</div>'+fooiTellingHTML(telling);
 }
 // Ook munt/biljet split voor straat/ronde-rij (compacter)
 function fooiPillHTML(totalen){
@@ -12771,7 +12865,7 @@ function renderKerst(){
         '<div class="nj-hero-getal"><span class="nj-groot">'+kAllTop.done+'</span><span class="nj-van">van '+kAllTop.total+' brievenbussen</span></div>'+
         '<div class="nj-balk"><i style="width:'+kPctTop+'%"></i></div>'+
       '</div>'+
-      fooiTotaalBoxHTML('Fooi totaal', {munt:tAdr.munt+dM, biljet:tAdr.biljet+dSplit.biljet, tikkie:tAdr.tikkie+dSplit.tikkie, totaal:tAdr.totaal+dM+dB})+
+      fooiTotaalBoxHTML('Fooi totaal', {munt:tAdr.munt+dM, biljet:tAdr.biljet+dSplit.biljet, tikkie:tAdr.tikkie+dSplit.tikkie, totaal:tAdr.totaal+dM+dB}, fooiTellingAlles())+
       kerstDoelHTML(tAdr.totaal+dM+dB, kAllTop.total-kAllTop.done)+
       ((dM+dB)>0 ? '<div style="text-align:center;font-size:11.5px;color:#6b7280;margin-top:8px">waarvan per dag ingevuld: <b>'+formatEuro(dM+dB)+'</b> · per adres: <b>'+formatEuro(tAdr.totaal)+'</b></div>' : '');
     // Gemiddelden: per afgevinkt kaartje en per dag met ingevuld dagbedrag
@@ -13135,7 +13229,7 @@ function renderKerst(){
     // Totaalbox wijk
     const totBox = document.createElement('div');
     totBox.className='fooi-total-box';
-    totBox.innerHTML=fooiTotaalBoxHTML('Fooi in '+w.wijk, fooiInWijk(view.wijk));
+    totBox.innerHTML=fooiTotaalBoxHTML('Fooi in '+w.wijk, fooiInWijk(view.wijk), fooiTellingWijk(view.wijk));
     kerstFooiBlok(main, totBox, fooiInWijk(view.wijk).totaal);
     let shown=0;
     rondeIdxsInWijk(view.wijk).forEach(ri=>{
@@ -13170,7 +13264,7 @@ function renderKerst(){
     // Totaalbox ronde
     const totBox = document.createElement('div');
     totBox.className='fooi-total-box';
-    totBox.innerHTML=fooiTotaalBoxHTML('Fooi in '+r.ronde, fooiInRonde(view.wijk,view.ronde));
+    totBox.innerHTML=fooiTotaalBoxHTML('Fooi in '+r.ronde, fooiInRonde(view.wijk,view.ronde), fooiTellingRonde(view.wijk,view.ronde));
     kerstFooiBlok(main, totBox, fooiInRonde(view.wijk,view.ronde).totaal);
     const planKaart = maakRondePlanKaart(r.ronde, ()=>render());
     if(planKaart) main.appendChild(planKaart);
@@ -13313,7 +13407,7 @@ function renderKerst(){
     const straatTotaal = fooiInStraat(view.wijk,view.ronde,view.straat);
     const totBox = document.createElement('div');
     totBox.className='fooi-total-box';
-    totBox.innerHTML=fooiTotaalBoxHTML('Fooi deze straat', straatTotaal);
+    totBox.innerHTML=fooiTotaalBoxHTML('Fooi deze straat', straatTotaal, fooiTellingStraat(view.wijk,view.ronde,view.straat));
     kerstFooiBlok(main, totBox, straatTotaal.totaal);
 
     const bb = brievenbussenVoorStraat(view.wijk,view.ronde,view.straat);
