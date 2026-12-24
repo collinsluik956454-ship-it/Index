@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-18.2');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-24.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -1466,6 +1466,59 @@ html[data-thema="donker"] .nj-seg-schakel{background:#1B2638}
 .nj-dagfooi-teller input{height:42px;min-width:0;width:100%;box-sizing:border-box;border:1.5px solid #D5DDE8;border-radius:10px;text-align:center;font-family:inherit;font-size:18px;font-weight:800;color:#0E1A2B;background:#fff;-moz-appearance:textfield;appearance:textfield;padding:0}
 .nj-dagfooi-teller input::-webkit-outer-spin-button,.nj-dagfooi-teller input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .nj-dagfooi-teller input:focus{outline:none;border-color:var(--nj-accent)}
+/* Eigen ronde (bijv. Flats) */
+.nj-er-knop{margin-top:14px}
+.nj-er-knop .nj-ico{background:#EEF2FF;color:#3730A3}
+.nj-er-knop .chev{color:var(--nj-muted);font-size:20px;flex:0 0 auto}
+.nj-er-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:99px;background:#EEF2FF;color:#3730A3;vertical-align:middle;margin-left:6px}
+.nj-er{background:#F4F6F9;color:#0E1A2B;width:100%;max-width:480px;max-height:92vh;border-radius:22px 22px 0 0;box-sizing:border-box;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
+.nj-er-body{flex:1;min-height:0;overflow-y:auto;padding:8px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.nj-er-voet{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E2E7EE;background:#F4F6F9;border-radius:0}
+.nj-er-voet button{width:100%}
+.nj-er-kop{display:flex;align-items:center;gap:10px}
+.nj-er-kop>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nj-er-kop span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A6A7E}
+.nj-er-kop b{font-size:17px;font-weight:800}
+.nj-er-kop .nj-ib{display:flex;align-items:center;justify-content:center;padding:0}
+.nj-er-uitleg{margin:0;font-size:13px;line-height:1.45;color:#5A6A7E}
+.nj-er-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.nj-er-tab{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 14px;border-radius:99px;border:1px solid #D5DDE8;background:#fff;color:#0E1A2B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nj-er-tab.aan{background:var(--nj-accent);border-color:var(--nj-accent);color:#fff}
+.nj-er-tab.nieuw:not(.aan){border-style:dashed;color:#5A6A7E}
+.nj-er-kaart{background:#fff;border:1px solid #E2E7EE;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.nj-er-label{font-size:12px;font-weight:700;color:#5A6A7E}
+.nj-er-invoer{height:46px;border:1.5px solid #D5DDE8;border-radius:12px;padding:0 12px;font-family:inherit;font-size:16px;font-weight:700;color:#0E1A2B;background:#fff;-webkit-text-fill-color:#0E1A2B;color-scheme:light;min-width:0;width:100%;box-sizing:border-box}
+.nj-er-invoer:focus{outline:none;border-color:var(--nj-accent)}
+.nj-er-zoek{font-weight:600;flex:0 0 auto}
+.nj-er-rij{display:flex;gap:8px;align-items:center}
+.nj-er-rij .nj-er-invoer{flex:1}
+.nj-er-maak{width:auto;height:46px;padding:0 18px;font-size:15px;flex:0 0 auto}
+.nj-er-weg{height:46px;padding:0 12px;border-radius:12px;border:1px solid #F3C5C0;background:#FEF3F2;color:#B42318;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.nj-er-tel{font-size:14px;font-weight:800;color:#166534}
+.nj-er-hulp{font-size:12.5px;line-height:1.45;color:#5A6A7E}
+.nj-er-fout{font-size:12.5px;font-weight:700;color:#B42318}
+.nj-er-leeg{text-align:center;font-size:13px;color:#5A6A7E;padding:12px}
+.nj-er-lijst{display:flex;flex-direction:column;gap:6px}
+.nj-er-kopje{margin:6px 0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A6A7E}
+.nj-er-straat{background:#fff;border:1px solid #E2E7EE;border-radius:14px;overflow:hidden;flex:0 0 auto}
+.nj-er-straat.heeft{border-color:#86C59B}
+.nj-er-straat-kop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:none;background:transparent;font-family:inherit;text-align:left;cursor:pointer;color:#0E1A2B}
+.nj-er-straat-kop>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nj-er-straat-kop b{font-size:15px;font-weight:700}
+.nj-er-straat-kop small{font-size:12px;color:#5A6A7E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nj-er-straat.heeft .nj-er-straat-kop small{color:#166534;font-weight:700}
+.nj-er-straat-kop svg{flex:0 0 auto;color:#5A6A7E;transition:transform .15s}
+.nj-er-straat.open .nj-er-straat-kop svg{transform:rotate(180deg)}
+.nj-er-nummers{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.nj-er-heel{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid #D5DDE8;background:#F4F6F9;color:#0E1A2B;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nj-er-heel.aan{background:#E8F3EC;border-color:#86C59B;color:#166534}
+.nj-er-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.nj-er-nr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border-radius:12px;border:1px solid #D5DDE8;background:#fff;color:#0E1A2B;font-family:inherit;cursor:pointer;padding:4px;min-width:0}
+.nj-er-nr b{font-size:16px;font-weight:800}
+.nj-er-nr small{font-size:10.5px;color:#5A6A7E;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nj-er-nr.aan{background:#E8F3EC;border-color:#16A34A;color:#14532D}
+.nj-er-nr.aan small{color:#166534}
+.nj-er-nr.bezet{background:#F4F6F9;color:#94A3B8}
 /* Tikkie: knop + zelf bedrag intikken, elk bedrag als chip met kruisje */
 .nj-tikkie{display:flex;flex-direction:column;gap:8px}
 .nj-tikkie-knop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:1.5px dashed #B9A7E8;background:#F5F1FF;color:#4C2A9A;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:8px 12px}
@@ -2465,7 +2518,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-18.2';
+const APP_VERSION = '2026-12-24.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -9907,6 +9960,125 @@ function saveKerstSnapshot(){
 }
 function saveKerstSnapshotBeantwoord(){ localStorage.setItem(STORAGE_KERST_SNAPSHOT_BEANTWOORD, kerstSnapshotBeantwoordVoor); }
 
+// ===== Eigen rondes (bijv. "Flats"): zelf gekozen adressen in een aparte ronde =====
+// Regels: [{naam, wijk, straten:[{straat, basis:['34', ...], heel:false}]}]
+// Een adres hoort bij een eigen ronde als de straat klopt en het huisnummer (het getal vooraan,
+// dus 34, 34 01, 34 AP11 en 34 (app 2) samen) gekozen is, of de hele straat. De adressen
+// verhuizen in de looplijst en bij Kerstkaartjes, en ook na het inladen van een nieuwe looplijst.
+const STORAGE_EIGEN_RONDES = 'looplijst_v23_eigen_rondes';
+let eigenRondes = [];
+try { eigenRondes = JSON.parse(localStorage.getItem(STORAGE_EIGEN_RONDES)) || []; } catch(e){ eigenRondes = []; }
+if(!Array.isArray(eigenRondes)) eigenRondes = [];
+function saveEigenRondes(){ localStorage.setItem(STORAGE_EIGEN_RONDES, JSON.stringify(eigenRondes)); }
+function erNorm(t){ return String(t||'').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function erBasis(nr){ const m = String(nr||'').match(/^\s*0*(\d+)/); return m ? m[1] : erNorm(nr); }
+function erZoek(wijk, straat, nr){
+  const sn = erNorm(straat), b = erBasis(nr);
+  for(const r of eigenRondes){
+    if(!r || r.wijk !== wijk) continue;
+    for(const st of (r.straten||[])){
+      if(erNorm(st.straat) === sn && (st.heel || (st.basis||[]).indexOf(b) >= 0)) return r.naam;
+    }
+  }
+  return null;
+}
+function erStandaardRonde(w, straat){
+  const norm = erNorm(straat);
+  const rn = (MAPPING.RONDE_MAPPING||{})[norm] || EXTRA_MAP[norm] || EXTRA_MAP[String(straat||'').toLowerCase().trim()];
+  if(rn && (MAPPING.WIJK_VAN_RONDE||{})[rn] === w.wijk) return rn;
+  const gewoon = w.rondes.find(r=>!r.eigen);
+  return gewoon ? gewoon.ronde : null;
+}
+function erRondeVolgIdx(naam){ const i = (MAPPING.RONDE_VOLGORDE||[]).indexOf(naam); return i < 0 ? 999 : i; }
+// Verplaatst adressen volgens de regels; geeft true als er iets veranderde.
+// log (optioneel) krijgt {wijk, van, naar} met de volledige adres-sleutels per verhuisd adres.
+function pasEigenRondesToe(data, log){
+  if(!Array.isArray(data)) return false;
+  let gewijzigd = false;
+  data.forEach(w=>{
+    if(!w || !Array.isArray(w.rondes)) return;
+    const eigenNamen = new Set(eigenRondes.filter(r=>r && r.wijk === w.wijk).map(r=>r.naam));
+    const verhuis = [];
+    w.rondes.forEach(r=>{
+      (r.straten||[]).forEach((st, si)=>{
+        (st.adressen||[]).forEach((a, ai)=>{
+          let naar = erZoek(w.wijk, st.naam, a.nr);
+          if(!naar && (r.eigen || eigenNamen.has(r.ronde))) naar = a.vanRonde || erStandaardRonde(w, st.naam);
+          if(naar && naar !== r.ronde) verhuis.push({a, r, st, naar, ai, si});
+        });
+      });
+    });
+    if(!verhuis.length) return;
+    verhuis.forEach(v=>{
+      const i = v.st.adressen.indexOf(v.a); if(i < 0) return;
+      v.st.adressen.splice(i, 1);
+      const naarEigen = eigenNamen.has(v.naar);
+      let T = w.rondes.find(r=>r.ronde === v.naar);
+      if(!T){
+        T = {ronde: v.naar, straten: []};
+        if(naarEigen) w.rondes.push(T);
+        else {
+          const vi = erRondeVolgIdx(v.naar);
+          let pos = w.rondes.findIndex(r=>!r.eigen && erRondeVolgIdx(r.ronde) > vi);
+          if(pos < 0){ pos = w.rondes.findIndex(r=>r.eigen); if(pos < 0) pos = w.rondes.length; }
+          w.rondes.splice(pos, 0, T);
+        }
+      }
+      if(naarEigen) T.eigen = true;
+      let S = T.straten.find(x=>x.naam === v.st.naam);
+      if(!S){
+        S = {naam: v.st.naam, adressen: []};
+        // terug naar de gewone ronde: op de oude plek
+        const pos = (!naarEigen && typeof v.a.vanStraatIdx === 'number') ? Math.min(v.a.vanStraatIdx, T.straten.length) : T.straten.length;
+        T.straten.splice(pos, 0, S);
+      }
+      if(log) log.push({wijk: w.wijk, van: fullAdresKey(v.r.ronde, v.st.naam, v.a), naar: fullAdresKey(v.naar, v.st.naam, v.a)});
+      if(naarEigen){
+        // onthouden waar het adres vandaan kwam (ronde en plek), voor als het later terug moet
+        if(!v.r.eigen){ v.a.vanRonde = v.r.ronde; v.a.vanIdx = v.ai; v.a.vanStraatIdx = v.si; }
+        S.adressen.push(v.a);
+      } else {
+        const pos = typeof v.a.vanIdx === 'number' ? Math.min(v.a.vanIdx, S.adressen.length) : S.adressen.length;
+        S.adressen.splice(pos, 0, v.a);
+        delete v.a.vanRonde; delete v.a.vanIdx; delete v.a.vanStraatIdx;
+      }
+      gewijzigd = true;
+    });
+    // lege straten en rondes opruimen
+    w.rondes.forEach(r=>{ r.straten = (r.straten||[]).filter(x=>x.adressen && x.adressen.length); });
+    w.rondes = w.rondes.filter(r=>r.straten.length);
+  });
+  return gewijzigd;
+}
+// Regels toepassen op de looplijst en de Kerstkaartjes-lijst. De vinkjes van de looplijst
+// zitten aan de plek vast (wijk|ronde|straat|adres), dus die verhuizen mee.
+function erToepassenOpAlles(){
+  let iets = false;
+  const oud = new Map();
+  (DATA_ECHT||[]).forEach((w,wi)=>(w.rondes||[]).forEach((r,ri)=>(r.straten||[]).forEach((st,si)=>(st.adressen||[]).forEach((a,ai)=>oud.set(a, keyFor(wi,ri,si,ai))))));
+  const log = [];
+  if(pasEigenRondesToe(DATA_ECHT, log)){
+    const nd = {}, nz = {};
+    DATA_ECHT.forEach((w,wi)=>w.rondes.forEach((r,ri)=>r.straten.forEach((st,si)=>st.adressen.forEach((a,ai)=>{
+      const ok = oud.get(a), nk = keyFor(wi,ri,si,ai);
+      if(ok === undefined) return;
+      if(done[ok]) nd[nk] = done[ok];
+      if(doneZaterdag[ok]) nz[nk] = doneZaterdag[ok];
+    }))));
+    done = nd; doneZaterdag = nz;
+    // geleerde volgorde (Volgorde & Bezorgen) meenemen naar de nieuwe ronde
+    const map = {};
+    log.forEach(x=>{ map[x.wijk+'\u0000'+x.van] = x.naar; });
+    [volgordeVink, vrijVink].forEach(obj=>{
+      Object.keys(obj||{}).forEach(wijk=>{ if(Array.isArray(obj[wijk])) obj[wijk] = obj[wijk].map(k=>map[wijk+'\u0000'+k] || k); });
+    });
+    save(); saveZaterdag(); saveData(); saveVolgordeVink(); saveVrijVink();
+    iets = true;
+  }
+  if(kerstSnapshotData && pasEigenRondesToe(kerstSnapshotData)){ saveKerstSnapshot(); iets = true; }
+  return iets;
+}
+
 // Bepaalt welke data-bron Kerstkaartjes nu moet gebruiken. Retourneert de
 // data (om als `DATA` te gebruiken), of de string 'wacht' als er eerst een
 // keuze-popup getoond wordt (render() moet dan stoppen).
@@ -10073,6 +10245,8 @@ function isModeActief(mode){ return actieveModi.includes(mode); }
 // User-keuze: 'straat' of 'vrij' tab per wijk (in memory, niet persisted)
 let volgordeTabKeuze = 'straat';
 function fullAdresKey(ronde, straat, a){ return ronde+'|'+straat+'|'+a.nr+'|'+a.prod+'|'+(a.naam||''); }
+// Eigen rondes (bijv. Flats) bij het opstarten toepassen; doet niets als alles al klopt
+try{ if(eigenRondes.length) erToepassenOpAlles(); }catch(e){ console.warn('[eigen rondes]', e); }
 // Speciale samenvoeg-regels: notatie-varianten die feitelijk één brievenbus zijn
 const SAMENVOEG_GROEPEN = {
   'Carmelstraat': [
@@ -11575,8 +11749,8 @@ function renderRoute(){
         : '';
       row.innerHTML='<div class="navrow '+(complete?'complete':'')+'">'+
         ringSVG(c.done,c.total)+
-        '<div class="txt"><div class="nm">'+vr.label+'</div>'+
-        '<div class="sub">'+aantalStr+' straten · '+(c.total-c.done)+' van '+c.total+' te gaan</div>'+
+        '<div class="txt"><div class="nm">'+vr.label+(vr.rondeIdxs.length === 1 ? erTagHTML(w.rondes[vr.rondeIdxs[0]]) : '')+'</div>'+
+        '<div class="sub">'+aantalStr+(aantalStr === 1 ? ' straat' : ' straten')+' · '+(c.total-c.done)+' van '+c.total+' te gaan</div>'+
         prodPillsHTML(tel)+
         '</div>'+
         vinkBtnHTML+
@@ -11624,6 +11798,7 @@ function renderRoute(){
     if(shown===0){
       main.innerHTML='<div class="empty"><div class="big">🎉</div><h2>Wijk klaar!</h2><p>Alle rondes in '+w.wijk+' zijn bezorgd.</p></div>';
     }
+    if(view.mode === 'looplijst' || view.mode === 'route') main.appendChild(erKnop(view.wijk));
   }
   else if(view.level==='straat'){
     back.classList.remove('hidden');
@@ -12362,6 +12537,220 @@ function toonDagFooiPopup(iso){
   };
   bg.onclick = e=>{ if(e.target === bg) sluit(); };
   laad(); teken();
+}
+// Knop onder de rondes van een wijk (looplijst en Kerstkaartjes)
+function erKnop(wi){
+  const w = DATA[wi]; if(!w) return document.createTextNode('');
+  const eigen = eigenRondes.filter(r=>r && r.wijk === w.wijk);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'nj-kaart nj-plan-knop nj-er-knop';
+  b.innerHTML = '<span class="nj-ico">'+njIco(eigen.length ? 'lijst' : 'plus', 20)+'</span>'+
+    '<span class="nj-rij-tekst"><span class="nj-rij-titel">'+(eigen.length ? 'Eigen ronde aanpassen' : 'Eigen ronde maken')+'</span>'+
+    '<span class="nj-rij-sub">'+(eigen.length ? njEsc(eigen.map(r=>r.naam).join(', '))+' · adressen kiezen' : 'Bijv. Flats: zelf adressen in een aparte ronde zetten')+'</span></span>'+
+    '<span class="chev">›</span>';
+  b.onclick = ()=>erOpen(w.wijk);
+  return b;
+}
+function erTagHTML(r){ return (r && r.eigen) ? '<span class="nj-er-tag">eigen</span>' : ''; }
+function erOpen(wijk){
+  const oudBg = document.getElementById('njEigenRonde'); if(oudBg) oudBg.remove();
+  let regels = JSON.parse(JSON.stringify(eigenRondes)).filter(r=>r && r.naam);
+  let actief = (regels.find(r=>r.wijk === wijk) || {}).naam || null;
+  let zoek = '', openStraat = null, fout = '';
+  // alle straten en huisnummers van deze wijk (looplijst en Kerstkaartjes-lijst samen)
+  const straten = new Map(), echteRondes = new Set();
+  [DATA_ECHT, kerstSnapshotData].forEach(data=>{
+    (data||[]).forEach(w=>{
+      if(!w || w.wijk !== wijk) return;
+      (w.rondes||[]).forEach(r=>(r.straten||[]).forEach(st=>{
+        const k = erNorm(st.naam);
+        if(!straten.has(k)) straten.set(k, {k, naam: st.naam, basis: new Map(), rondes: new Set()});
+        const x = straten.get(k);
+        (st.adressen||[]).forEach(a=>{
+          const b = erBasis(a.nr);
+          if(!x.basis.has(b)) x.basis.set(b, new Set());
+          x.basis.get(b).add(String(a.nr||'').trim());
+          const rn = r.eigen ? a.vanRonde : r.ronde;
+          if(rn){ x.rondes.add(rn); echteRondes.add(rn); }
+        });
+      }));
+    });
+  });
+  const stratenLijst = [...straten.values()].sort((a,b)=>a.naam.localeCompare(b.naam, 'nl'));
+  const basisSort = (a,b)=>((parseInt(a,10)||0) - (parseInt(b,10)||0)) || String(a).localeCompare(String(b));
+  const huidige = ()=>regels.find(r=>r.wijk === wijk && r.naam === actief) || null;
+  const regelVoor = (rg, k)=>(rg.straten||[]).find(x=>erNorm(x.straat) === k) || null;
+  const gekozen = (rg, x, b)=>{ const sr = regelVoor(rg, x.k); return !!(sr && (sr.heel || (sr.basis||[]).indexOf(b) >= 0)); };
+  const telStraat = (rg, x)=>{ let n = 0; x.basis.forEach((set, b)=>{ if(gekozen(rg, x, b)) n += set.size; }); return n; };
+  const telRegel = rg=>{ let adr = 0, str = 0; stratenLijst.forEach(x=>{ const n = telStraat(rg, x); if(n){ adr += n; str++; } }); return {adr, str}; };
+  const andereMet = (x, b)=>regels.find(rg=>rg.wijk === wijk && rg.naam !== actief && gekozen(rg, x, b)) || null;
+  const naamFout = (naam, behalve)=>{
+    if(!naam) return 'Geef de ronde een naam';
+    if(echteRondes.has(naam)) return 'Er is al een gewone ronde met deze naam';
+    if(regels.some(r=>r.wijk === wijk && r.naam === naam && r.naam !== behalve)) return 'Je hebt al een eigen ronde met deze naam';
+    return '';
+  };
+  // bij een andere eigen ronde weghalen (een adres hoort maar in één ronde)
+  const haalWegBijAndere = (x, b)=>{
+    regels.forEach(rg=>{
+      if(rg.wijk !== wijk || rg.naam === actief) return;
+      const sr = regelVoor(rg, x.k); if(!sr) return;
+      if(b === null){ rg.straten = rg.straten.filter(y=>y !== sr); return; }
+      if(sr.heel){ sr.heel = false; sr.basis = [...x.basis.keys()].filter(y=>y !== b); }
+      else sr.basis = (sr.basis||[]).filter(y=>y !== b);
+      if(!sr.heel && !sr.basis.length) rg.straten = rg.straten.filter(y=>y !== sr);
+    });
+  };
+
+  const bg = document.createElement('div');
+  bg.id = 'njEigenRonde';
+  bg.className = 'nj-dagfooi-bg';
+  const sheet = document.createElement('div');
+  sheet.className = 'nj-er';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-label', 'Eigen ronde');
+  bg.appendChild(sheet); document.body.appendChild(bg);
+  requestAnimationFrame(()=>bg.classList.add('open'));
+
+  const straatHTML = (rg, x)=>{
+    const sr = regelVoor(rg, x.k), n = telStraat(rg, x), totaal = [...x.basis.values()].reduce((t,set)=>t+set.size, 0);
+    const open = openStraat === x.k;
+    const sub = [...x.rondes].filter(rn=>rn !== actief).join(', ');
+    let html = '<div class="nj-er-straat'+(n ? ' heeft' : '')+(open ? ' open' : '')+'">'+
+      '<button type="button" class="nj-er-straat-kop" data-straat="'+njEsc(x.k)+'"><span><b>'+njEsc(x.naam)+'</b>'+
+      '<small>'+(n ? (sr && sr.heel ? 'Hele straat' : n+' van '+totaal+' adressen')+' in '+njEsc(actief) : njEsc(sub)+(sub ? ' · ' : '')+totaal+' adres'+(totaal === 1 ? '' : 'sen'))+'</small></span>'+
+      njIco('neer', 18, 2.4)+'</button>';
+    if(open){
+      const bases = [...x.basis.keys()].sort(basisSort);
+      html += '<div class="nj-er-nummers">'+
+        '<button type="button" class="nj-er-heel'+(sr && sr.heel ? ' aan' : '')+'" data-heel="'+njEsc(x.k)+'">'+(sr && sr.heel ? njIco('check', 15, 3)+' ' : '')+'Hele straat</button>'+
+        '<div class="nj-er-grid">'+bases.map(b=>{
+          const set = x.basis.get(b), aan = gekozen(rg, x, b), ander = aan ? null : andereMet(x, b);
+          const lijst = [...set].sort((p,q)=>p.localeCompare(q, 'nl', {numeric:true}));
+          return '<button type="button" class="nj-er-nr'+(aan ? ' aan' : '')+(ander ? ' bezet' : '')+'" data-straat-nr="'+njEsc(x.k)+'" data-b="'+njEsc(b)+'" title="'+njEsc(lijst.join(', '))+'" aria-pressed="'+(aan ? 'true' : 'false')+'">'+
+            '<b>'+njEsc(b)+'</b><small>'+(ander ? 'in '+njEsc(ander.naam) : (set.size === 1 ? (lijst[0] === b ? '1 adres' : njEsc(lijst[0])) : set.size+' adressen'))+'</small></button>';
+        }).join('')+'</div></div>';
+    }
+    return html+'</div>';
+  };
+  const tekenLijst = ()=>{
+    const box = sheet.querySelector('.nj-er-lijst'); if(!box) return;
+    const rg = huidige(); if(!rg){ box.innerHTML = ''; return; }
+    const q = erNorm(zoek);
+    const pas = x=>!q || erNorm(x.naam).indexOf(q) >= 0;
+    const erin = stratenLijst.filter(x=>telStraat(rg, x) > 0 && pas(x));
+    const rest = stratenLijst.filter(x=>telStraat(rg, x) === 0 && pas(x));
+    box.innerHTML =
+      (erin.length ? '<div class="nj-er-kopje">In '+njEsc(rg.naam)+'</div>'+erin.map(x=>straatHTML(rg, x)).join('') : '')+
+      (rest.length ? '<div class="nj-er-kopje">'+(erin.length ? 'Andere straten' : 'Kies een straat')+'</div>'+rest.map(x=>straatHTML(rg, x)).join('') : '')+
+      (!erin.length && !rest.length ? '<div class="nj-er-leeg">Geen straat gevonden</div>' : '');
+    const t = telRegel(rg);
+    const tel = sheet.querySelector('.nj-er-tel');
+    if(tel) tel.textContent = t.adr ? t.adr+' adres'+(t.adr === 1 ? '' : 'sen')+' in '+t.str+' straat'+(t.str === 1 ? '' : 'en') : 'Nog geen adressen gekozen';
+  };
+  const teken = ()=>{
+    const hier = regels.filter(r=>r.wijk === wijk);
+    const rg = huidige();
+    sheet.innerHTML =
+      '<div class="nj-er-body">'+
+        '<div class="nj-dagfooi-grip"></div>'+
+        '<div class="nj-er-kop"><div><span>Eigen ronde</span><b>'+njEsc(wijk)+'</b></div>'+
+          '<button type="button" class="nj-ib" data-actie="annuleer" aria-label="Sluiten zonder opslaan">'+njIco('kruis', 18, 2.4)+'</button></div>'+
+        '<p class="nj-er-uitleg">Zet flats of andere adressen in een eigen ronde. Ze verhuizen dan uit hun gewone ronde, in de looplijst én bij Kerstkaartjes, en blijven daar ook bij een nieuwe looplijst.</p>'+
+        (hier.length ? '<div class="nj-er-tabs">'+hier.map(r=>'<button type="button" class="nj-er-tab'+(r.naam === actief ? ' aan' : '')+'" data-tab="'+njEsc(r.naam)+'">'+njEsc(r.naam)+'</button>').join('')+
+          '<button type="button" class="nj-er-tab nieuw'+(!rg ? ' aan' : '')+'" data-actie="nieuw">'+njIco('plus', 15, 2.6)+' Nieuwe</button></div>' : '')+
+        (!rg
+          ? '<div class="nj-er-kaart"><label class="nj-er-label" for="njErNaam">Naam van de nieuwe ronde</label>'+
+              '<div class="nj-er-rij"><input id="njErNaam" class="nj-er-invoer" type="text" maxlength="30" autocomplete="off" value="'+(hier.some(r=>r.naam === 'Flats') || echteRondes.has('Flats') ? '' : 'Flats')+'" placeholder="Bijv. Flats">'+
+              '<button type="button" class="nj-knop-primair nj-er-maak" data-actie="maak">Maken</button></div>'+
+              (fout ? '<div class="nj-er-fout">'+njEsc(fout)+'</div>' : '')+'</div>'
+          : '<div class="nj-er-kaart">'+
+              '<label class="nj-er-label" for="njErNaam">Naam</label>'+
+              '<div class="nj-er-rij"><input id="njErNaam" class="nj-er-invoer" type="text" maxlength="30" autocomplete="off" value="'+njEsc(rg.naam)+'">'+
+              '<button type="button" class="nj-er-weg" data-actie="weg">Verwijderen</button></div>'+
+              (fout ? '<div class="nj-er-fout">'+njEsc(fout)+'</div>' : '')+
+              '<div class="nj-er-tel"></div>'+
+              '<div class="nj-er-hulp">Tik een straat aan en kies de huisnummers. Bij 34 horen ook 34 01, 34 AP11 en 34 (app 2), ook als er later zo\'n adres bijkomt.</div>'+
+            '</div>'+
+            '<input class="nj-er-invoer nj-er-zoek" type="search" placeholder="Straat zoeken" aria-label="Straat zoeken" value="'+njEsc(zoek)+'">'+
+            '<div class="nj-er-lijst"></div>')+
+      '</div>'+
+      '<div class="nj-er-voet"><button type="button" class="nj-knop-rand" data-actie="annuleer">Annuleren</button>'+
+        '<button type="button" class="nj-knop-primair" data-actie="opslaan">Opslaan</button></div>';
+    const naamInp = sheet.querySelector('#njErNaam');
+    if(naamInp && rg){
+      naamInp.onchange = ()=>{
+        const nieuw = naamInp.value.replace(/\s+/g, ' ').trim();
+        if(nieuw === rg.naam){ fout = ''; return; }
+        const f = naamFout(nieuw, rg.naam);
+        if(f){ fout = f; teken(); return; }
+        // geen hele hertekening: dan zou een tik op Opslaan verloren gaan
+        fout = ''; rg.naam = nieuw; actief = nieuw;
+        const tab = sheet.querySelector('.nj-er-tab.aan[data-tab]');
+        if(tab){ tab.dataset.tab = nieuw; tab.textContent = nieuw; }
+        const ef = sheet.querySelector('.nj-er-fout'); if(ef) ef.remove();
+        tekenLijst();
+      };
+    }
+    if(naamInp && !rg) naamInp.onkeydown = e=>{ if(e.key === 'Enter'){ e.preventDefault(); sheet.querySelector('[data-actie="maak"]').click(); } };
+    const zoekInp = sheet.querySelector('.nj-er-zoek');
+    if(zoekInp) zoekInp.oninput = ()=>{ zoek = zoekInp.value; tekenLijst(); };
+    tekenLijst();
+  };
+  const sluit = ()=>{ bg.remove(); };
+  sheet.onclick = e=>{
+    const t = e.target.closest('button'); if(!t || !sheet.contains(t)) return;
+    const rg = huidige();
+    if(t.dataset.tab){ actief = t.dataset.tab; openStraat = null; zoek = ''; fout = ''; teken(); return; }
+    const actie = t.dataset.actie;
+    if(actie === 'nieuw'){ actief = null; fout = ''; teken(); return; }
+    if(actie === 'maak'){
+      const naam = (sheet.querySelector('#njErNaam').value||'').replace(/\s+/g, ' ').trim();
+      const f = naamFout(naam, null);
+      if(f){ fout = f; teken(); return; }
+      regels.push({naam, wijk, straten: []}); actief = naam; fout = ''; zoek = ''; openStraat = null; teken();
+      return;
+    }
+    if(actie === 'weg' && rg){
+      if(!confirm('Ronde '+rg.naam+' verwijderen? De adressen gaan terug naar hun gewone ronde.')) return;
+      regels = regels.filter(r=>r !== rg);
+      actief = (regels.find(r=>r.wijk === wijk) || {}).naam || null; fout = ''; teken();
+      return;
+    }
+    if(actie === 'annuleer'){ sluit(); return; }
+    if(actie === 'opslaan'){
+      const naamInp = sheet.querySelector('#njErNaam');
+      if(naamInp && rg && naamInp.value.replace(/\s+/g, ' ').trim() !== rg.naam){ naamInp.onchange(); if(fout) return; }
+      eigenRondes = regels.filter(r=>r && r.naam);
+      saveEigenRondes();
+      erToepassenOpAlles();
+      sluit();
+      const rgNu = eigenRondes.find(r=>r.wijk === wijk && r.naam === actief);
+      if(rgNu){ const tl = telRegel(rgNu); toast(rgNu.naam+' opgeslagen · '+tl.adr+' adres'+(tl.adr === 1 ? '' : 'sen')); }
+      else toast('Opgeslagen');
+      render();
+      return;
+    }
+    if(!rg) return;
+    if(t.dataset.straat !== undefined){ openStraat = openStraat === t.dataset.straat ? null : t.dataset.straat; tekenLijst(); return; }
+    const x = straten.get(t.dataset.heel || t.dataset.straatNr || '');
+    if(!x) return;
+    let sr = regelVoor(rg, x.k);
+    if(t.dataset.heel !== undefined){
+      if(sr && sr.heel) rg.straten = rg.straten.filter(y=>y !== sr);
+      else { if(!sr){ sr = {straat: x.naam, basis: [], heel: false}; rg.straten.push(sr); } sr.heel = true; sr.basis = []; haalWegBijAndere(x, null); }
+      tekenLijst(); return;
+    }
+    const b = t.dataset.b;
+    if(!sr){ sr = {straat: x.naam, basis: [], heel: false}; rg.straten.push(sr); }
+    if(sr.heel){ sr.heel = false; sr.basis = [...x.basis.keys()].filter(y=>y !== b); }
+    else if(sr.basis.indexOf(b) >= 0) sr.basis = sr.basis.filter(y=>y !== b);
+    else { sr.basis.push(b); haalWegBijAndere(x, b); }
+    if(!sr.heel && !sr.basis.length) rg.straten = rg.straten.filter(y=>y !== sr);
+    tekenLijst();
+  };
+  teken();
 }
 // Knop "Fooi van vandaag" (op het startscherm van Kerstkaartjes, en bij alleen afvinken ook in wijk, ronde en straat)
 function kerstDagFooiKnop(){
@@ -13243,7 +13632,7 @@ function renderKerst(){
       row.className='row';
       row.innerHTML='<div class="navrow '+(complete?'complete':'')+'">'+
         ringSVG(c.done,c.total)+
-        '<div class="txt"><div class="nm">'+r.ronde+'</div>'+
+        '<div class="txt"><div class="nm">'+r.ronde+erTagHTML(r)+'</div>'+
         '<div class="sub">'+(c.total-c.done)+' van '+c.total+' brievenbussen'+(function(){ const d=kerstRondeVerdeling(r.ronde); if(!d.length) return ''; const g=d.reduce((x,y)=>x+y.gw,0); return ' · 🎯 ± '+Math.ceil(kerstRondeRest(r.ronde)/g)+' per dag'; })()+'</div>'+
         '</div>'+
         fooiPillHTML(rfooi)+
@@ -13254,6 +13643,7 @@ function renderKerst(){
     if(shown===0){
       main.innerHTML='<div class="empty"><div class="big">🎄</div><h2>Wijk klaar!</h2><p>Alle kaarten in '+w.wijk+' bezorgd.</p></div>';
     }
+    main.appendChild(erKnop(view.wijk));
   }
   else if(view.level==='straat'){
     back.classList.remove('hidden');
@@ -21434,6 +21824,7 @@ function finalizeLooplijst(parsed){
   const built = buildDataStructure(parsed.adressen);
   if(built.totaal === 0) { toast('Geen bekende straten gevonden', true); return; }
   DATA_ECHT = built.data;
+  try{ pasEigenRondesToe(DATA_ECHT); }catch(e){ console.warn('[eigen rondes]', e); }
   DATA = DATA_ECHT;
   const actieveWijken = new Set(DATA.map(w => w.wijk));
 
