@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-25.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-26.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -1519,6 +1519,37 @@ html[data-thema="donker"] .nj-seg-schakel{background:#1B2638}
 .nj-er-nr.aan{background:#E8F3EC;border-color:#16A34A;color:#14532D}
 .nj-er-nr.aan small{color:#166534}
 .nj-er-nr.bezet{background:#F4F6F9;color:#94A3B8}
+/* Dagen zonder krant (Klachten) */
+.gk-kaart{background:#fff;color:#0E1A2B;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.gk-titel{font-size:11px;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.05em}
+.gk-uitleg{font-size:12.5px;line-height:1.45;color:#6b7280}
+.gk-sub{font-size:11.5px;font-weight:800;color:#7a5c00;margin-bottom:2px}
+.gk-voorstel{background:#fff8e1;border:1.5px solid #ffe08a;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.gk-lijst{display:flex;flex-direction:column;border:1px solid #E2E7EE;border-radius:12px;overflow:hidden}
+.gk-rij{display:flex;align-items:center;gap:8px;min-height:48px;font-family:inherit;color:#0E1A2B;text-align:left}
+.gk-rij-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gk-rij-tekst b{font-size:14px;font-weight:800}
+.gk-rij-tekst small{font-size:12px;font-weight:600;color:#5A6A7E;overflow-wrap:anywhere}
+.gk-dag{width:100%;padding:8px 12px;border:none;border-bottom:1px solid #EEF1F5;background:#fff;cursor:pointer}
+.gk-dag:last-child{border-bottom:none}
+.gk-dag:active{background:#F4F6F9}
+.gk-wijzig{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#3730a3}
+.gk-ja,.gk-nee{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.gk-ja{border:none;background:#1a2d5a;color:#fff}
+.gk-nee{border:1px solid #D5DDE8;background:#fff;color:#374151}
+.gk-meer{width:100%;min-height:42px;border:none;background:#F4F6F9;color:#3730a3;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.gk-knop{width:100%;min-height:46px;border:1.5px dashed #a5b4fc;border-radius:12px;background:#eef2ff;color:#3730a3;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.gk-knop:active{background:#e0e7ff}
+.gk-badge{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;background:#E8F3EC;color:#166534;font-size:10.5px;font-weight:800;white-space:normal}
+.gk-klik{cursor:pointer;border-radius:8px}
+.gk-klik:active{background:#F4F6F9}
+.gk-klik:focus-visible{outline:2px solid #3730a3;outline-offset:1px}
+.gk-link{display:block;width:100%;margin-top:8px;padding:0;border:none;background:none;color:#3730a3;font-family:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer;text-decoration:underline}
+.gk-klacht{gap:3px}
+.gk-klacht b{font-size:15px;font-weight:800}
+.gk-klacht b small{font-weight:600;color:#5A6A7E;font-size:13px}
+.gk-klacht span{font-size:12.5px;font-weight:600;color:#5A6A7E}
+.gk-blad .gk-tekst{font-weight:600}
 /* Tikkie: knop + zelf bedrag intikken, elk bedrag als chip met kruisje */
 .nj-tikkie{display:flex;flex-direction:column;gap:8px}
 .nj-tikkie-knop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:1.5px dashed #B9A7E8;background:#F5F1FF;color:#4C2A9A;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:8px 12px}
@@ -2558,7 +2589,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-25.1';
+const APP_VERSION = '2026-12-26.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -6508,7 +6539,7 @@ const SYNC_LIVE = {
 // gegevens die de app elke keer zelf opnieuw leest: niets te doen
 const SYNC_VANZELF = new Set(['tijd', 'km', 'mutaties_log', 'klachten_log', 'kerst_doel', 'kerst_rondeperiodes', 'bonus_archief', 'jaararchief',
   'kranten_per_dag', 'kranten_per_dag_extra', 'bekende_straten', 'bekende_segmenten', 'segment_classificatie', 'extra_straten', 'seg_autolog', 'seg_auto',
-  'apparaten', 'prive_pin', 'nieuwePeriodeSinds', 'bonus_instelling', 'kaart_bijwerken', 'seg_laatst_update', 'vorigeWeek', 'kerst_modus', 'kerst_weergave']);
+  'apparaten', 'prive_pin', 'nieuwePeriodeSinds', 'bonus_instelling', 'kaart_bijwerken', 'seg_laatst_update', 'vorigeWeek', 'kerst_modus', 'kerst_weergave', 'geen_krant']);
 var syncLater = false;
 function syncMagNuTekenen(){
   const m = view.mode;
@@ -10672,7 +10703,7 @@ function renderKlachtenGegroepeerdPerSegment(kaart, klachtenLijst, groepPrefix, 
           ? '<span style="background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:800">'+seg+'</span>'+
             '<span data-seginfo="'+seg+'" style="color:#9ca3af;font-size:13px;cursor:pointer;padding:2px 4px">ℹ️</span>'
           : '<span style="background:#f3f4f6;color:#9ca3af;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:800">onbekend</span>')+
-        '<span style="font-size:12px;color:#9ca3af;font-weight:700">'+items.length+' klacht'+(items.length===1?'':'en')+'</span>'+
+        '<span style="font-size:12px;color:#9ca3af;font-weight:700">'+items.length+' klacht'+(items.length===1?'':'en')+(items.some(x=>!klachtTeltMee(x)) ? ' · '+items.filter(x=>!klachtTeltMee(x)).length+' telt niet mee' : '')+'</span>'+
       '</div>'+
       '<span style="font-size:12px;color:#cfd5e0;font-weight:800">'+(segUitgeklapt?'▲':'▼')+'</span>';
     segHeader.onclick = ()=>{ klachtenSegmentUitgeklapt[segKey] = !klachtenSegmentUitgeklapt[segKey]; herrenderFn(); };
@@ -10684,10 +10715,21 @@ function renderKlachtenGegroepeerdPerSegment(kaart, klachtenLijst, groepPrefix, 
         const regel = document.createElement('div');
         regel.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:7px 0 7px 12px;border-top:1px dotted #f3f4f6;font-size:12.5px';
         regel.innerHTML = klachtWeergaveHTML(k)+'<span style="color:#9ca3af;flex:0 0 auto;margin-left:8px">'+formatDatumNL(k.datum)+'</span>';
+        gkMaakKlikbaar(regel, k, herrenderFn);
         kaart.appendChild(regel);
       });
     }
   });
+}
+// tik op een klacht: aanvinken dat er geen krant was
+function gkMaakKlikbaar(regel, k, herteken){
+  regel.classList.add('gk-klik');
+  regel.setAttribute('role', 'button');
+  regel.setAttribute('tabindex', '0');
+  regel.setAttribute('aria-label', (k.straat ? k.straat+(k.huisnr ? ' '+k.huisnr : '') : (k.type || 'Klacht'))+', '+formatDatumNL(k.datum)+'. Tik om aan te vinken dat er geen krant was.');
+  const open = ()=>gkOpen({klacht:k, terug:herteken});
+  regel.onclick = e=>{ if(e.target.closest('[data-seg]')) return; open(); };
+  regel.onkeydown = e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
 }
 
 let jaarArchiefUitgeklapt = {};
@@ -15853,7 +15895,7 @@ function promillagePerVierWekelijksePeriode(){
   return perioden.map(p=>{
     const vanafStr = p.vanaf.toISOString().slice(0,10);
     const totStr = p.tot.toISOString().slice(0,10);
-    const klachten = klachtenLog.filter(k=> k.datum>=vanafStr && k.datum<=totStr);
+    const klachten = klachtenLog.filter(k=> k.datum>=vanafStr && k.datum<=totStr && klachtTeltMee(k));
     let totaalKranten = 0, dagenGeteld = 0;
     Object.keys(perDag).forEach(dt=>{
       if(dt>=vanafStr && dt<=totStr){ totaalKranten += perDag[dt]; dagenGeteld++; }
@@ -16122,6 +16164,9 @@ function renderKlachten(){
   };
   wrap.appendChild(wisBtn);
 
+  // ===== Dagen zonder krant (bijv. feestdag) =====
+  wrap.appendChild(gkKaart(renderKlachten));
+
   // ===== Jaar afronden: verplaatst afgelopen jaren naar het jaararchief =====
   const jaarKandidaten = jaarAfrondenKandidaten();
   const jaarKaart = document.createElement('div');
@@ -16183,7 +16228,8 @@ function renderKlachten(){
       const minD = data[data.length-1].datum, maxD = data[0].datum;
       alleDatums.forEach(dt=>{ if(dt>=minD && dt<=maxD) totaalKranten += perDag[dt]; });
     }
-    const promillage = totaalKranten>0 ? (data.length/totaalKranten)*1000 : null;
+    const tellend = data.filter(klachtTeltMee).length, vrij = data.length - tellend;
+    const promillage = totaalKranten>0 ? (tellend/totaalKranten)*1000 : null;
 
     const kaart = document.createElement('div');
     kaart.style.cssText = 'background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)';
@@ -16192,6 +16238,7 @@ function renderKlachten(){
         '<div style="font-size:13px;font-weight:800;color:#374151">'+g.titel+'</div>'+
         '<div style="text-align:right">'+
           '<span style="font-size:13px;font-weight:800;color:#374151">'+data.length+' klacht'+(data.length===1?'':'en')+'</span>'+
+          (vrij ? '<div style="font-size:11px;font-weight:700;color:#166534;margin-top:1px">'+vrij+' zonder krant, telt niet mee</div>' : '')+
           (promillage!==null ? '<div style="font-size:11px;font-weight:800;margin-top:1px;color:'+(promillage<4?'#2e7d32':'#c62828')+'">'+promillage.toFixed(2).replace('.',',')+'‰ '+(promillage<4?'✓':'⚠️')+'</div>' : '')+
         '</div>'+
       '</div>';
@@ -16241,7 +16288,7 @@ function renderJaarArchief(){
     const mutatiesNormaal = a.mutaties.filter(m=>!m.extraWijk);
     const mutatiesExtra = a.mutaties.filter(m=>m.extraWijk);
     const totaalKranten = Object.values(a.krantenPerDag||{}).reduce((s,n)=>s+n,0);
-    const promillage = totaalKranten>0 ? (klachtenNormaal.length/totaalKranten)*1000 : null;
+    const promillage = totaalKranten>0 ? (klachtenNormaal.filter(klachtTeltMee).length/totaalKranten)*1000 : null;
     const fooiTotaal = a.fooi ? Object.values(a.fooi).reduce((s,e)=>{
       const v = (typeof e==='number') ? e : ((e.munt||0)+(e.biljet||0)+fooiTikLijst(e).reduce((t,c)=>t+c, 0));
       return s+v;
@@ -16425,13 +16472,21 @@ function renderBonus(){
         '<div style="flex:1">'+
           '<div style="font-size:13px;color:#374151;font-weight:700">'+v.klachten+' klacht'+(v.klachten===1?'':'en')+'</div>'+
           '<div style="font-size:13px;color:#374151;font-weight:700;margin-top:2px">'+v.totaalKranten.toLocaleString('nl-NL')+' kranten bezorgd</div>'+
-          '<div style="font-size:11px;color:#9ca3af;margin-top:4px">'+v.dagenGeteld+' dagen geregistreerd</div>'+
+          (v.klachtenVrij ? '<div style="font-size:11.5px;color:#166534;font-weight:700;margin-top:2px">+ '+v.klachtenVrij+' klacht'+(v.klachtenVrij===1?'':'en')+' zonder krant (telt niet mee)</div>' : '')+
+          '<div style="font-size:11px;color:#9ca3af;margin-top:4px">'+v.dagenGeteld+' dagen geregistreerd'+(v.geenKrantDagen.length ? ' · '+v.geenKrantDagen.length+' dag'+(v.geenKrantDagen.length===1?'':'en')+' zonder krant' : '')+'</div>'+
         '</div>'+
       '</div>';
     if(v.dagenOntbrekend.length>0){
       const warn = document.createElement('div');
       warn.style.cssText = 'margin-top:12px;padding:10px 12px;background:#fff3cd;border:1.5px solid #ffe08a;border-radius:10px;font-size:12px;color:#7a5c00';
       warn.textContent = '⚠️ '+v.dagenOntbrekend.length+' dag(en) in deze periode zijn nog niet ingeladen als looplijst — het totaal aantal kranten (en dus de promillage) is nog niet compleet.';
+      const feest = v.dagenOntbrekend.map(gkFeestdag).filter(Boolean);
+      const gkLink = document.createElement('button');
+      gkLink.type = 'button';
+      gkLink.className = 'gk-link';
+      gkLink.textContent = (feest.length ? 'Waaronder '+feest.join(', ')+'. ' : '')+'Was er op zo’n dag geen krant? Vink hem aan ›';
+      gkLink.onclick = ()=>{ view={mode:'klachten'}; render(); };
+      warn.appendChild(gkLink);
       resKaart.appendChild(warn);
     }
     if(v.totaalKranten > 0){
@@ -16490,6 +16545,7 @@ function renderBonus(){
         const regel = document.createElement('div');
         regel.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px';
         regel.innerHTML = klachtWeergaveHTML(k)+'<span style="color:#9ca3af;flex:0 0 auto;margin-left:8px">'+formatDatumNL(k.datum)+'</span>';
+        gkMaakKlikbaar(regel, k, renderBonus);
         lijstKaart.appendChild(regel);
       });
       wrap.appendChild(lijstKaart);
@@ -16519,7 +16575,7 @@ function renderBonus(){
     const archiefKlachtenLog = laadKlachtenLog().filter(k=>!k.extraWijk);
     const archiefPerDag = laadKrantenPerDag();
     function herberekenArchiefEntry(a){
-      const klachten = archiefKlachtenLog.filter(k=> k.datum>=a.start && k.datum<=a.eind).length;
+      const klachten = archiefKlachtenLog.filter(k=> k.datum>=a.start && k.datum<=a.eind && klachtTeltMee(k)).length;
       let kranten = 0;
       Object.keys(archiefPerDag).forEach(dt=>{ if(dt>=a.start && dt<=a.eind) kranten += archiefPerDag[dt]; });
       const promillage = kranten>0 ? (klachten/kranten)*1000 : a.promillage;
@@ -16612,7 +16668,7 @@ function renderPromillagePeriode(){
     }
     const toekomst = new Date(); toekomst.setHours(23,59,59,999);
     const geteld = dagLijst.filter(x=>perDagAll[x.iso]!==undefined).length;
-    const ontbreekt = dagLijst.filter(x=>perDagAll[x.iso]===undefined && x.d<=toekomst).length;
+    const ontbreekt = dagLijst.filter(x=>perDagAll[x.iso]===undefined && !gkDag(x.iso) && x.d<=toekomst).length;
     const det = document.createElement('details');
     det.style.cssText = 'padding:2px 0 10px;border-bottom:1px solid #f3f4f6;font-size:12px';
     const sm = document.createElement('summary');
@@ -16625,6 +16681,13 @@ function renderPromillagePeriode(){
       const n = perDagAll[x.iso];
       const cel = document.createElement('div');
       const voorbij = x.d<=toekomst;
+      if(n===undefined && gkDag(x.iso)){
+        cel.style.cssText = 'padding:6px 8px;border-radius:8px;font-weight:700;background:#eef2ff;color:#3730a3';
+        cel.textContent = x.d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' · geen krant';
+        cel.title = gkRedenTekst(gkDag(x.iso));
+        grid.appendChild(cel);
+        return;
+      }
       cel.style.cssText = 'padding:6px 8px;border-radius:8px;font-weight:700;background:'+(n!==undefined?'#e8f5e9':(voorbij?'#fdecea':'#f3f4f6'))+';color:'+(n!==undefined?'#2e7d32':(voorbij?'#c62828':'#9ca3af'));
       cel.textContent = x.d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' · '+(n!==undefined?n.toLocaleString('nl-NL'):(voorbij?'mist':'—'));
       grid.appendChild(cel);
@@ -21509,6 +21572,246 @@ function laadKrantenPerDagExtra(){
   try{ return JSON.parse(localStorage.getItem(STORAGE_KRANTEN_PER_DAG_EXTRA)) || {}; }catch(e){ return {}; }
 }
 
+// ===== Dagen zonder krant (bijv. een feestdag) =====
+// Was er een dag helemaal geen krant, dan vink je bij Klachten die dag (of één klacht) aan met de reden.
+// Klachten met zo'n reden tellen niet mee voor het promillage, en de dag telt niet als 'nog niet ingeladen'.
+// {dagen:{'2026-12-26':{reden:'Feestdag', tekst:'2e Kerstdag'}}, klachten:{<sleutel>:{reden, tekst}}, nee:{iso:true}}
+const STORAGE_GEEN_KRANT = 'looplijst_v23_geen_krant';
+const GK_REDENEN = ['Feestdag', 'Krant niet verschenen', 'Krant niet geleverd', 'Anders'];
+let gkCacheRaw, gkCache = null;
+function gkLaad(){
+  let raw = null; try{ raw = localStorage.getItem(STORAGE_GEEN_KRANT); }catch(e){}
+  if(gkCache && raw === gkCacheRaw) return gkCache;
+  let d = null; try{ d = JSON.parse(raw); }catch(e){}
+  if(!d || typeof d !== 'object') d = {};
+  ['dagen', 'klachten', 'nee'].forEach(x=>{ if(!d[x] || typeof d[x] !== 'object' || Array.isArray(d[x])) d[x] = {}; });
+  gkCacheRaw = raw; gkCache = d;
+  return d;
+}
+function gkKopie(){ return JSON.parse(JSON.stringify(gkLaad())); }
+function gkBewaar(d){ const raw = JSON.stringify(d); try{ localStorage.setItem(STORAGE_GEEN_KRANT, raw); }catch(e){} gkCacheRaw = raw; gkCache = d; }
+function gkKlachtSleutel(k){ return k.straat ? klachtSemantischeSleutel(k) : 'raw:'+(k.raw || ''); }
+// waarom telt deze klacht niet mee? (null = telt gewoon mee)
+function gkReden(k){
+  if(!k) return null;
+  const d = gkLaad();
+  const eigen = d.klachten[gkKlachtSleutel(k)];
+  if(eigen) return {soort:'klacht', reden:eigen.reden, tekst:eigen.tekst || ''};
+  const dag = k.datum ? d.dagen[k.datum] : null;
+  return dag ? {soort:'dag', reden:dag.reden, tekst:dag.tekst || ''} : null;
+}
+function klachtTeltMee(k){ return !gkReden(k); }
+function gkDag(iso){ return iso ? gkLaad().dagen[iso] || null : null; }
+function gkRedenTekst(r){ if(!r) return ''; return r.reden === 'Anders' ? (r.tekst || 'Anders') : r.reden+(r.tekst && r.tekst !== r.reden ? ' · '+r.tekst : ''); }
+// Nederlandse feestdagen (alleen om voor te stellen; jij kiest of er krant was)
+function gkIso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2, '0')+'-'+String(d.getDate()).padStart(2, '0'); }
+function gkPasen(j){
+  const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return new Date(j, Math.floor(n / 31) - 1, (n % 31) + 1, 12);
+}
+const gkFeestCache = {};
+function gkFeestdagen(j){
+  if(gkFeestCache[j]) return gkFeestCache[j];
+  const p = gkPasen(j), plus = n=>{ const d = new Date(p); d.setDate(d.getDate() + n); return gkIso(d); };
+  const f = {};
+  f[j+'-01-01'] = 'Nieuwjaarsdag';
+  f[j+'-05-05'] = 'Bevrijdingsdag';
+  f[new Date(j, 3, 27).getDay() === 0 ? j+'-04-26' : j+'-04-27'] = 'Koningsdag';
+  f[plus(-2)] = 'Goede Vrijdag'; f[plus(0)] = '1e Paasdag'; f[plus(1)] = '2e Paasdag'; f[plus(39)] = 'Hemelvaartsdag'; f[plus(49)] = '1e Pinksterdag'; f[plus(50)] = '2e Pinksterdag';
+  f[j+'-12-25'] = '1e Kerstdag'; f[j+'-12-26'] = '2e Kerstdag';
+  return gkFeestCache[j] = f;
+}
+function gkFeestdag(iso){ return /^\d{4}-\d\d-\d\d$/.test(iso || '') ? (gkFeestdagen(+iso.slice(0, 4))[iso] || '') : ''; }
+function gkDagTekst(iso){ const d = new Date(iso+'T12:00:00'); return ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'][d.getDay()]+' '+formatDatumNL(iso); }
+// feestdagen (niet op zondag) zonder ingeladen looplijst, sinds je de app gebruikt (max. 4 maanden terug)
+function gkVoorstellen(){
+  const d = gkLaad(), perDag = laadKrantenPerDag();
+  const bekend = Object.keys(perDag).concat(laadKlachtenLog().map(k=>k.datum)).filter(Boolean).sort();
+  if(!bekend.length) return [];
+  const uit = [], vandaag = new Date(); vandaag.setHours(12, 0, 0, 0);
+  for(let i = 0; i <= 120; i++){
+    const dt = new Date(vandaag); dt.setDate(dt.getDate() - i);
+    const iso = gkIso(dt);
+    if(iso < bekend[0]) break;
+    if(dt.getDay() === 0) continue;
+    const naam = gkFeestdag(iso);
+    if(!naam || perDag[iso] !== undefined || d.dagen[iso] || d.nee[iso]) continue;
+    uit.push({iso:iso, naam:naam});
+  }
+  return uit;
+}
+function gkKlachtenOpDag(iso){ return laadKlachtenLog().filter(k=>k.datum === iso); }
+
+// venster: een dag of één klacht aanvinken (en de reden kiezen)
+function gkOpen(opt){
+  opt = opt || {};
+  const oud = document.getElementById('gkBlad'); if(oud) oud.remove();
+  const d0 = gkLaad(), k = opt.klacht || null, sleutel = k ? gkKlachtSleutel(k) : null;
+  const vanDag = k ? null : (opt.iso && d0.dagen[opt.iso] ? opt.iso : null);   // bestaande dag wijzigen
+  let iso = k ? k.datum : (opt.iso || '');
+  let bereik = k && d0.klachten[sleutel] ? 'klacht' : 'dag';
+  const start = (bereik === 'klacht' ? d0.klachten[sleutel] : d0.dagen[iso]) || null;
+  let reden = start ? start.reden : (gkFeestdag(iso) ? 'Feestdag' : '');
+  let tekst = start ? (start.tekst || '') : gkFeestdag(iso);
+  let fout = '';
+  const bg = document.createElement('div');
+  bg.id = 'gkBlad';
+  bg.className = 'nj-dagfooi-bg';
+  const sheet = document.createElement('div');
+  sheet.className = 'nj-er gk-blad';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', 'Geen krant');
+  bg.appendChild(sheet); document.body.appendChild(bg);
+  requestAnimationFrame(()=>bg.classList.add('open'));
+  const sluit = ()=>bg.remove();
+  bg.onclick = e=>{ if(e.target === bg) sluit(); };
+  const klaar = (melding)=>{ sluit(); if(melding) toast(melding); if(typeof opt.terug === 'function') opt.terug(); };
+  const adres = k ? (k.straat ? k.straat+(k.huisnr ? ' '+k.huisnr : '') : (k.type || 'Klacht')) : '';
+  const teken = ()=>{
+    const d = gkLaad();
+    const opDag = /^\d{4}-\d\d-\d\d$/.test(iso) ? gkKlachtenOpDag(iso) : [];
+    const feest = gkFeestdag(iso);
+    const bestaat = k ? !!(d.klachten[sleutel] || d.dagen[iso]) : !!vanDag;
+    let html = '<div class="nj-er-body"><div class="nj-dagfooi-grip"></div><div class="nj-er-kop"><div><span>Geen krant</span><b>'+njEsc(k ? adres : (vanDag ? 'Dag zonder krant wijzigen' : 'Dag zonder krant'))+'</b></div>'+
+      '<button type="button" class="nj-ib" data-actie="x" aria-label="Sluiten">'+njIco('kruis', 18, 2.4)+'</button></div>';
+    if(k){
+      const product = k.product || klachtProductUitRaw(k.raw);
+      html += '<div class="nj-er-kaart gk-klacht"><b>'+njEsc(adres)+(k.plaats ? '<small>, '+njEsc(k.plaats)+'</small>' : '')+'</b><span>'+njEsc((k.type || '')+(product ? ' · '+product : ''))+'</span><span>'+njEsc(gkDagTekst(iso))+(feest ? ' · '+njEsc(feest) : '')+'</span></div>';
+      html += '<div class="nj-er-kaart"><span class="nj-er-label">Wat wil je aanvinken?</span><div class="nj-er-tabs">'+
+        '<button type="button" class="nj-er-tab'+(bereik === 'dag' ? ' aan' : '')+'" data-bereik="dag" aria-pressed="'+(bereik === 'dag')+'">Hele dag geen krant</button>'+
+        '<button type="button" class="nj-er-tab'+(bereik === 'klacht' ? ' aan' : '')+'" data-bereik="klacht" aria-pressed="'+(bereik === 'klacht')+'">Alleen deze klacht</button></div>'+
+        '<span class="nj-er-hulp">'+(bereik === 'dag' ? 'Geldt voor '+(opDag.length === 1 ? 'de klacht' : 'alle '+opDag.length+' klachten')+' van '+njEsc(gkDagTekst(iso))+'. De dag telt ook niet meer als "nog niet ingeladen".' : 'Alleen deze klacht telt dan niet mee.')+'</span></div>';
+    } else {
+      html += '<div class="nj-er-kaart"><label class="nj-er-label" for="gkDatum">Datum</label><input id="gkDatum" type="date" class="nj-er-invoer" value="'+njEsc(iso)+'">'+
+        (feest ? '<span class="nj-er-tel">'+njEsc(feest)+'</span>' : '')+
+        (iso ? '<span class="nj-er-hulp">'+(opDag.length ? opDag.length+' klacht'+(opDag.length === 1 ? '' : 'en')+' op deze dag; die tellen dan niet mee.' : 'Geen klachten op deze dag.')+(laadKrantenPerDag()[iso] !== undefined ? ' Let op: voor deze dag is wel een looplijst ingeladen.' : '')+'</span>' : '')+'</div>';
+    }
+    html += '<div class="nj-er-kaart"><span class="nj-er-label">Waarom geen krant?</span><div class="nj-er-tabs">'+
+      GK_REDENEN.map(r=>'<button type="button" class="nj-er-tab'+(reden === r ? ' aan' : '')+'" data-reden="'+njEsc(r)+'" aria-pressed="'+(reden === r)+'">'+njEsc(r)+'</button>').join('')+'</div>'+
+      '<label class="nj-er-label" for="gkTekst">'+(reden === 'Anders' ? 'Wat was er aan de hand?' : 'Toelichting (mag leeg)')+'</label>'+
+      '<input id="gkTekst" type="text" class="nj-er-invoer gk-tekst" maxlength="80" placeholder="'+(reden === 'Feestdag' ? 'Bijv. 2e Kerstdag' : (reden === 'Anders' ? 'Bijv. storing bij de drukkerij' : ''))+'" value="'+njEsc(tekst)+'">'+
+      (fout ? '<span class="nj-er-fout">'+njEsc(fout)+'</span>' : '')+'</div>';
+    html += '</div><div class="nj-er-voet">'+
+      (bestaat ? '<button type="button" class="nj-er-weg" data-actie="weg">'+(k && !d.klachten[sleutel] ? 'Telt weer mee' : 'Weghalen')+'</button>' : '<button type="button" class="nj-knop-rand" data-actie="x">Annuleren</button>')+
+      '<button type="button" class="nj-knop-primair" data-actie="ok">Opslaan</button></div>';
+    sheet.innerHTML = html;
+    sheet.querySelectorAll('[data-actie="x"]').forEach(b=>{ b.onclick = sluit; });
+    sheet.querySelectorAll('[data-bereik]').forEach(b=>{ b.onclick = ()=>{ bereik = b.getAttribute('data-bereik'); teken(); }; });
+    sheet.querySelectorAll('[data-reden]').forEach(b=>{ b.onclick = ()=>{
+      const nieuw = b.getAttribute('data-reden'), f = gkFeestdag(iso);
+      if(nieuw === 'Feestdag' && !tekst && f) tekst = f;
+      else if(nieuw !== 'Feestdag' && tekst && tekst === f) tekst = '';
+      reden = nieuw; fout = ''; teken();
+    }; });
+    const ti = sheet.querySelector('#gkTekst'); ti.oninput = ()=>{ tekst = ti.value; };
+    const di = sheet.querySelector('#gkDatum');
+    if(di) di.onchange = ()=>{
+      const oudF = gkFeestdag(iso);
+      iso = di.value;
+      const f = gkFeestdag(iso);
+      if(f && !reden) reden = 'Feestdag';
+      if(reden === 'Feestdag' && (!tekst || tekst === oudF)) tekst = f;
+      fout = ''; teken();
+    };
+    sheet.querySelector('[data-actie="ok"]').onclick = ()=>{
+      tekst = (ti.value || '').trim();
+      if(!/^\d{4}-\d\d-\d\d$/.test(iso)){ fout = 'Kies eerst de datum'; return teken(); }
+      if(!reden){ fout = 'Kies waarom er geen krant was'; return teken(); }
+      if(reden === 'Anders' && !tekst){ fout = 'Schrijf even op wat er aan de hand was'; return teken(); }
+      const nd = gkKopie(), r = {reden:reden}; if(tekst) r.tekst = tekst;
+      if(bereik === 'dag'){
+        if(vanDag && vanDag !== iso) delete nd.dagen[vanDag];
+        nd.dagen[iso] = r; delete nd.nee[iso];
+        if(k) delete nd.klachten[sleutel];
+      } else nd.klachten[sleutel] = r;
+      gkBewaar(nd);
+      const n = bereik === 'dag' ? gkKlachtenOpDag(iso).length : 1;
+      klaar(bereik === 'dag' ? '✓ '+gkDagTekst(iso)+': geen krant'+(n ? ' · '+n+' klacht'+(n === 1 ? ' telt' : 'en tellen')+' niet mee' : '') : '✓ Klacht telt niet mee');
+    };
+    const weg = sheet.querySelector('[data-actie="weg"]');
+    if(weg) weg.onclick = ()=>{
+      const nd = gkKopie();
+      if(k && nd.klachten[sleutel]){ delete nd.klachten[sleutel]; if(!nd.dagen[iso]){ gkBewaar(nd); return klaar('Klacht telt weer mee'); } gkBewaar(nd); return klaar('Klacht valt nog onder de hele dag ('+gkRedenTekst(nd.dagen[iso])+')'); }
+      const dag = k ? iso : vanDag, n = gkKlachtenOpDag(dag).length;
+      if(n && !confirm(gkDagTekst(dag)+' niet meer als "geen krant" aanvinken? Dan tellen '+(n === 1 ? 'de klacht' : 'de '+n+' klachten')+' van die dag weer mee.')) return;
+      delete nd.dagen[dag];
+      gkBewaar(nd);
+      klaar(gkDagTekst(dag)+' telt weer gewoon mee');
+    };
+  };
+  teken();
+  if(!k && !iso) setTimeout(()=>{ const i = sheet.querySelector('#gkDatum'); if(i) try{ i.focus(); }catch(e){} }, 80);
+}
+let gkAllesTonen = false;
+// kaart bovenaan Klachten
+function gkKaart(herteken){
+  const d = gkLaad(), log = laadKlachtenLog();
+  const kaart = document.createElement('div');
+  kaart.className = 'gk-kaart';
+  const voorstel = gkVoorstellen();
+  const dagen = Object.keys(d.dagen).sort().reverse();
+  const perDagKlacht = {}; log.forEach(k=>{ if(k.datum) perDagKlacht[k.datum] = (perDagKlacht[k.datum] || 0) + 1; });
+  const losse = log.filter(k=>d.klachten[gkKlachtSleutel(k)]).length;
+  kaart.innerHTML = '<div class="gk-titel">📅 Dagen zonder krant</div>'+
+    '<div class="gk-uitleg">Was er een dag helemaal geen krant, bijvoorbeeld op een feestdag? Vink de dag aan. Klachten van die dag tellen dan niet mee voor je promillage, en de dag telt niet als "nog niet ingeladen". Je kunt ook op een losse klacht hieronder tikken.</div>';
+  if(voorstel.length){
+    const v = document.createElement('div');
+    v.className = 'gk-voorstel';
+    v.innerHTML = '<div class="gk-sub">Feestdag zonder looplijst · was er krant?</div>';
+    voorstel.forEach(x=>{
+      const r = document.createElement('div');
+      r.className = 'gk-rij';
+      const n = perDagKlacht[x.iso] || 0;
+      r.innerHTML = '<span class="gk-rij-tekst"><b>'+njEsc(x.naam)+'</b><small>'+njEsc(gkDagTekst(x.iso))+(n ? ' · '+n+' klacht'+(n === 1 ? '' : 'en') : '')+'</small></span>'+
+        '<button type="button" class="gk-ja">Geen krant</button><button type="button" class="gk-nee">Wel krant</button>';
+      r.querySelector('.gk-ja').onclick = ()=>{ const nd = gkKopie(); nd.dagen[x.iso] = {reden:'Feestdag', tekst:x.naam}; gkBewaar(nd); toast('✓ '+x.naam+': geen krant'+(n ? ' · '+n+' klacht'+(n === 1 ? ' telt' : 'en tellen')+' niet mee' : '')); herteken(); };
+      r.querySelector('.gk-nee').onclick = ()=>{ const nd = gkKopie(); nd.nee[x.iso] = true; gkBewaar(nd); herteken(); };
+      v.appendChild(r);
+    });
+    kaart.appendChild(v);
+  }
+  if(dagen.length){
+    const l = document.createElement('div');
+    l.className = 'gk-lijst';
+    const toon = gkAllesTonen ? dagen : dagen.slice(0, 5);
+    toon.forEach(iso=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gk-rij gk-dag';
+      const n = perDagKlacht[iso] || 0;
+      b.innerHTML = '<span class="gk-rij-tekst"><b>'+njEsc(gkDagTekst(iso))+'</b><small>'+njEsc(gkRedenTekst(d.dagen[iso]))+(n ? ' · '+n+' klacht'+(n === 1 ? ' telt' : 'en tellen')+' niet mee' : '')+'</small></span><span class="gk-wijzig">Wijzig ›</span>';
+      b.onclick = ()=>gkOpen({iso:iso, terug:herteken});
+      l.appendChild(b);
+    });
+    if(dagen.length > 5){
+      const m = document.createElement('button');
+      m.type = 'button';
+      m.className = 'gk-meer';
+      m.textContent = gkAllesTonen ? 'Minder tonen' : 'Alle '+dagen.length+' dagen tonen';
+      m.onclick = ()=>{ gkAllesTonen = !gkAllesTonen; herteken(); };
+      l.appendChild(m);
+    }
+    kaart.appendChild(l);
+  }
+  if(losse){
+    const p = document.createElement('div');
+    p.className = 'gk-uitleg';
+    p.style.marginTop = '8px';
+    p.textContent = losse+' losse klacht'+(losse === 1 ? '' : 'en')+' aangevinkt als "geen krant" (te zien bij de klacht zelf).';
+    kaart.appendChild(p);
+  }
+  const knop = document.createElement('button');
+  knop.type = 'button';
+  knop.className = 'gk-knop';
+  knop.textContent = '+ Dag zonder krant aanvinken';
+  knop.onclick = ()=>gkOpen({terug:herteken});
+  kaart.appendChild(knop);
+  return kaart;
+}
+
 // Verwerk klachten + mutaties uit een net ingeladen looplijst-PDF + registreer het dagtotaal kranten
 function verwerkKlachtenEnDagtotaal(klachtRegels, parsed, mutaties){
   try{
@@ -21604,20 +21907,24 @@ function berekenBonusVenster(startIso, dagenLengte){
   };
   // Klachten van een "extra" wijk tellen niet mee in de hoofdberekening,
   // maar worden wel apart opgeteld zodat ze niet zomaar verdwijnen.
-  const klachtenInVenster = log.filter(k=>inVenster(k.datum) && !k.extraWijk);
+  // Klachten van een dag zonder krant (bijv. een feestdag) tellen ook niet mee.
+  const klachtenInVenster = log.filter(k=>inVenster(k.datum) && !k.extraWijk && klachtTeltMee(k));
+  const klachtenVrij = log.filter(k=>inVenster(k.datum) && !k.extraWijk && !klachtTeltMee(k)).length;
   const klachtenExtraInVenster = log.filter(k=>inVenster(k.datum) && k.extraWijk);
+  const geenKrantDagen = [];
   let totaalKranten = 0, totaalKrantenExtra = 0, dagenGeteld = 0, dagenOntbrekend = [];
   for(let i=0;i<dagenLengte;i++){
     const d = new Date(start.getTime()+i*86400000);
     const iso = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
     if(perDag[iso] !== undefined){ totaalKranten += perDag[iso]; dagenGeteld++; }
+    else if(gkDag(iso)){ geenKrantDagen.push(iso); } // zelf aangevinkt: die dag was er geen krant (bijv. feestdag)
     else if(d <= new Date() && d.getDay() !== 0){ dagenOntbrekend.push(iso); } // zondag bestaat niet als bezorgdag, en alleen dagen die al voorbij zijn tellen als 'ontbrekend'
     if(perDagExtra[iso] !== undefined) totaalKrantenExtra += perDagExtra[iso];
   }
   const promillage = totaalKranten>0 ? (klachtenInVenster.length/totaalKranten)*1000 : 0;
   return {
     start, eind, klachten: klachtenInVenster.length, totaalKranten, dagenGeteld,
-    dagenOntbrekend, promillage, onderGrens: promillage < 4,
+    dagenOntbrekend, promillage, onderGrens: promillage < 4, klachtenVrij, geenKrantDagen,
     extra: { klachten: klachtenExtraInVenster.length, kranten: totaalKrantenExtra }
   };
 }
@@ -21641,8 +21948,10 @@ function klachtWeergaveHTML(k){
     : '';
   const product = k.product || klachtProductUitRaw(k.raw);
   const subtitel = k.type + (product ? ' · ' + product : '');
-  return '<span style="font-weight:700;color:#374151">'+wijkBadge+adresTekst+'</span>'+
-    '<span style="color:#9ca3af;font-size:11px;display:block;margin-top:1px">'+subtitel+'</span>'+rawDebug;
+  const gr = gkReden(k);
+  const gkBadge = gr ? ' <span class="gk-badge">telt niet mee · '+njEsc(gkRedenTekst(gr))+'</span>' : '';
+  return '<span style="display:block;flex:1;min-width:0"><span style="font-weight:700;color:#374151">'+wijkBadge+adresTekst+'</span>'+
+    '<span style="color:#9ca3af;font-size:11px;display:block;margin-top:1px">'+subtitel+gkBadge+'</span>'+rawDebug+'</span>';
 }
 
 function parseKlachten(regels){
