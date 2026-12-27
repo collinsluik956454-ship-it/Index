@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-26.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2026-12-27.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -2589,7 +2589,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-26.1';
+const APP_VERSION = '2026-12-27.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -6138,7 +6138,7 @@ function prvBankScherm(wrap, kop){
   kop2.type = 'button';
   kop2.className = 'nj-knop-rand prv-knop-rand';
   kop2.textContent = 'Redirect URL kopiëren';
-  kop2.onclick = ()=>{ try{ navigator.clipboard.writeText(EB_TERUG).then(()=>toast('Gekopieerd')); }catch(e){ toast(EB_TERUG); } };
+  kop2.onclick = ()=>{ try{ navigator.clipboard.writeText(EB_TERUG).then(()=>toast('Gekopieerd'), ()=>toast(EB_TERUG)); }catch(e){ toast(EB_TERUG); } };
   s4.appendChild(kop2);
 }
 
@@ -8645,6 +8645,7 @@ function njSegKaartBouwen(wrap){
   if(typeof L === 'undefined'){
     kaartDiv.innerHTML = '<div class="nj-seg-leeg">De kaart kon niet laden. Is er internet?</div>';
     toonDetail(null);
+    njLaadLeaflet().then(ok=>{ if(ok && kaartDiv.isConnected) render(); });
     return;
   }
   setTimeout(()=>{
@@ -17168,6 +17169,23 @@ function kaartMapsUrl(straat, nr){
 
 function prodKleur(prod){ return '#1565c0'; } // Alle pins groen, type krant niet meer relevant
 
+// De kaart (Leaflet) komt van internet. Was er bij het opstarten geen bereik, dan hier alsnog proberen te laden.
+let njLeafletBezig = null;
+function njLaadLeaflet(){
+  if(typeof L !== 'undefined') return Promise.resolve(true);
+  if(njLeafletBezig) return njLeafletBezig;
+  njLeafletBezig = new Promise(res=>{
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+    const sc = document.createElement('script');
+    sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    sc.onload = ()=>{ njLeafletBezig = null; res(typeof L !== 'undefined'); };
+    sc.onerror = ()=>{ njLeafletBezig = null; sc.remove(); css.remove(); res(false); };
+    document.head.appendChild(sc);
+  });
+  return njLeafletBezig;
+}
 async function renderKaart(){
   const main = document.getElementById('main');
   const back = document.getElementById('back');
@@ -17256,7 +17274,20 @@ async function renderKaart(){
 
   // Init Leaflet
   if(kaartMap){ kaartMap.remove(); kaartMap = null; }
+  if(typeof L === 'undefined'){
+    const melding = (tekst, knop)=>{
+      mapDiv.innerHTML = '<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--nj-muted);font-size:14px;font-weight:600">'+tekst+
+        (knop ? '<button type="button" class="nj-knop-rand" style="width:auto;padding:0 18px">Opnieuw proberen</button>' : '')+'</div>';
+      const b = mapDiv.querySelector('button'); if(b) b.onclick = ()=>render();
+    };
+    melding('Kaart laden…', false);
+    const ok = await njLaadLeaflet();
+    if(!mapDiv.isConnected || view.mode !== 'kaart') return;
+    if(!ok){ melding('De kaart kon niet laden. Is er internet?', true); return; }
+    mapDiv.innerHTML = '';
+  }
   setTimeout(async ()=>{
+    if(!mapDiv.isConnected) return;
     kaartMap = L.map('kaartMap',{zoomControl:true,attributionControl:false}).setView([52.3180,6.9180],14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(kaartMap);
 
