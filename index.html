@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2026-12-27.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2027-01-01.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -629,6 +629,17 @@ body{display:flex;flex-direction:column}
   .flag.stop{background:#fdecec;color:#c0392b;border:1.5px solid #f1b8b8}
   .flag.start{background:#e3ecf8;color:#1565c0;border:1.5px solid #90aad4}
   .flag.schema{background:#e9f0fb;color:#3b6fd6;border:1.5px solid #b5cdf0;font-size:11px}
+  .flag.klacht{background:#FDECEC;color:#B42318;border:1.5px solid #F5C2C0}
+  .order-row.order-klacht{box-shadow:inset 3px 0 0 #B42318}
+  .bezorg-klacht{display:flex;align-items:flex-start;gap:10px;background:#FDECEC;color:#B42318;border:1.5px solid #F5C2C0;border-radius:12px;padding:10px 14px;margin-bottom:12px;text-align:left}
+  .bezorg-klacht svg{flex:0 0 auto;margin-top:1px}
+  .bezorg-klacht b{display:block;font-size:14px;font-weight:800}
+  .bezorg-klacht span span{display:block;font-size:13px;font-weight:600;margin-top:2px}
+  .nj-klacht-strip{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid #F5C2C0;border-radius:14px;background:#FDECEC;color:#B42318;font-family:inherit;text-align:left;cursor:pointer}
+  .nj-klacht-strip.klaar{background:#F3F6F9;border-color:#E2E7EE;color:#5A6A7E}
+  .nj-klacht-strip .nj-klacht-strip-tekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .nj-klacht-strip b{font-size:14.5px;font-weight:800}
+  .nj-klacht-strip .nj-klacht-strip-tekst span{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mutbox{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
   .mutbox .mh{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;background:#fff7ea}
   .mutbox .mh .ic{font-size:18px}
@@ -2589,7 +2600,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2026-12-27.1';
+const APP_VERSION = '2027-01-01.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -9645,6 +9656,21 @@ function njKlachtPlek(k){
 function njKlachtOpAdres(straatNaam, nr){
   return njKlachtenHuidig().some(k=>k.straat && njKlachtZelfdeStraat(k.straat, straatNaam) && njKlachtNrPast(k.huisnr, nr));
 }
+// Alle klachten (uit deze looplijst) op een adres
+function njKlachtenOpAdres(straatNaam, nr){
+  return njKlachtenHuidig().filter(k=>k.straat && njKlachtZelfdeStraat(k.straat, straatNaam) && njKlachtNrPast(k.huisnr, nr));
+}
+function njKlachtOmschrijving(k){
+  return [k.type ? njTitel(k.type) : 'Klacht', k.product || '', k.datum ? njKlachtDatumKort(k.datum) : ''].filter(Boolean).join(' · ');
+}
+var NJ_KLACHT_FLAG = ' <span class="flag klacht" style="font-size:10px">KLACHT</span>';
+// Aantal klachtadressen in een wijk (of in een ronde/straat daarvan)
+function njKlachtenInDeel(wi, ri, si){
+  return njKlachtenHuidig().filter(k=>{
+    const p = njKlachtPlek(k);
+    return p && p.wi === wi && (ri == null || p.ri === ri) && (si == null || p.si === si);
+  }).length;
+}
 function njKlachtDatumKort(iso){
   try{ return formatDatumNL(iso).replace(/ \d{4}$/, ''); }catch(e){ return iso || ''; }
 }
@@ -9702,9 +9728,10 @@ function njKlachtKaart(){
       (it.klaar ? '<span class="nj-klacht-ok">'+njIco('check', 16, 3)+'</span>' : (p ? '<span class="nj-chev">'+njIco('pijl', 18, 2.2)+'</span>' : ''));
     if(p){
       rij.onclick = ()=>{
-        view = {mode:(view.mode === 'route' ? 'route' : 'looplijst'), level:'adres', wijk:p.wi, ronde:p.ri, rondeIdxs:[p.ri], rondeLabel:DATA[p.wi].rondes[p.ri].ronde, straat:p.si, krant:null, vanKlacht:true};
+        if(view.mode === 'order') view = {mode:'order', level:'adresInStraat', wijk:p.wi, ronde:p.ri, straat:p.si, krant:null, vanKlacht:true};
+        else view = {mode:(view.mode === 'route' ? 'route' : 'looplijst'), level:'adres', wijk:p.wi, ronde:p.ri, rondeIdxs:[p.ri], rondeLabel:DATA[p.wi].rondes[p.ri].ronde, straat:p.si, krant:null, vanKlacht:true};
         render();
-        setTimeout(()=>{ try{ const t = document.querySelector('.nj-heeft-klacht'); if(t) t.scrollIntoView({block:'center'}); }catch(e){} }, 60);
+        setTimeout(()=>{ try{ const t = document.querySelector('.nj-heeft-klacht, .order-row.order-klacht'); if(t) t.scrollIntoView({block:'center'}); }catch(e){} }, 60);
       };
     }
     kaart.appendChild(rij);
@@ -11980,8 +12007,9 @@ function renderRoute(){
       const namen = [...new Set(g.items.map(it => it.a.naam || '').filter(n => n))];
       const hasStart = g.items.some(it => it.a.start);
       const hasSchema = g.items.some(it => it.a.schema);
+      const hasKlacht = g.items.some(it => njKlachtOpAdres(s.naam, it.a.nr));
       const row = document.createElement('div');
-      row.className='order-row';
+      row.className='order-row'+(hasKlacht ? ' order-klacht' : '');
       const checkHTML = isVinked
         ? '<div class="vink-box done"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
         : '<div class="vink-box"></div>';
@@ -11993,6 +12021,7 @@ function renderRoute(){
         '<div class="osub">'+krantenHTML+
         (hasStart ? ' <span class="flag start" style="font-size:10px">NIEUW</span>' : '')+
         (hasSchema ? ' <span class="flag schema" style="font-size:10px">📅</span>' : '')+
+        (hasKlacht ? NJ_KLACHT_FLAG : '')+
         '</div></div>'+
         checkHTML;
       row.querySelector('.vink-box').onclick = ()=>{
@@ -12457,8 +12486,9 @@ function renderKrant(){
       const namen = [...new Set(g.items.map(it => it.a.naam || '').filter(n => n))];
       const hasStart = g.items.some(it => it.a.start);
       const hasSchema = g.items.some(it => it.a.schema);
+      const hasKlacht = g.items.some(it => njKlachtOpAdres(s.naam, it.a.nr));
       const row = document.createElement('div');
-      row.className='order-row';
+      row.className='order-row'+(hasKlacht ? ' order-klacht' : '');
       const checkHTML = isVinked
         ? '<div class="vink-box done"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
         : '<div class="vink-box"></div>';
@@ -12470,6 +12500,7 @@ function renderKrant(){
         '<div class="osub">'+krantenHTML+
         (hasStart ? ' <span class="flag start" style="font-size:10px">NIEUW</span>' : '')+
         (hasSchema ? ' <span class="flag schema" style="font-size:10px">📅</span>' : '')+
+        (hasKlacht ? NJ_KLACHT_FLAG : '')+
         '</div></div>'+
         checkHTML;
       row.querySelector('.vink-box').onclick = ()=>{
@@ -13864,8 +13895,9 @@ function renderKerst(){
       const namen = [...new Set(g.items.map(it => it.a.naam || '').filter(n => n))];
       const hasStart = g.items.some(it => it.a.start);
       const hasSchema = g.items.some(it => it.a.schema);
+      const hasKlacht = g.items.some(it => njKlachtOpAdres(s.naam, it.a.nr));
       const row = document.createElement('div');
-      row.className='order-row';
+      row.className='order-row'+(hasKlacht ? ' order-klacht' : '');
       const checkHTML = isVinked
         ? '<div class="vink-box done"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
         : '<div class="vink-box"></div>';
@@ -13877,6 +13909,7 @@ function renderKerst(){
         '<div class="osub">'+krantenHTML+
         (hasStart ? ' <span class="flag start" style="font-size:10px">NIEUW</span>' : '')+
         (hasSchema ? ' <span class="flag schema" style="font-size:10px">📅</span>' : '')+
+        (hasKlacht ? NJ_KLACHT_FLAG : '')+
         '</div></div>'+
         checkHTML;
       row.querySelector('.vink-box').onclick = ()=>{
@@ -14551,6 +14584,29 @@ function renderHome(){
   kProm.onclick = M.promillage.go;
   duo.appendChild(kProm);
   hero.appendChild(duo);
+  // Klachten in de ingeladen looplijst: meteen zichtbaar op het beginscherm
+  if(totaal > 0 && njKlachtenHuidig().length){
+    const kl = njKlachtenHuidig();
+    const items = kl.map(k=>({k:k, plek:njKlachtPlek(k)}));
+    const open = items.filter(it=>!(it.plek && it.plek.ais.every(ai=>done[keyFor(it.plek.wi, it.plek.ri, it.plek.si, ai)])));
+    const toon = (open.length ? open : items).slice(0, 2).map(it=>{
+      const k = it.k;
+      return (k.straat ? njTitel(k.straat)+(k.huisnr ? ' '+k.huisnr : '') : 'Adres onbekend')+(k.type ? ' ('+njTitel(k.type)+')' : '');
+    });
+    const strip = document.createElement('button');
+    strip.type = 'button';
+    strip.className = 'nj-klacht-strip'+(open.length ? '' : ' klaar');
+    strip.innerHTML = njIco(open.length ? 'klacht' : 'check', 20, 2.2)+
+      '<span class="nj-klacht-strip-tekst"><b>'+(open.length ? open.length+' klacht'+(open.length===1?'':'en')+' in deze looplijst' : 'Klachtadressen bezorgd')+'</b>'+
+      '<span>'+njEsc(toon.join(', ')+(((open.length||items.length) > 2) ? ' …' : ''))+'</span></span>'+
+      njIco('pijl', 18, 2.2);
+    strip.onclick = ()=>{
+      if(isModeActief('order')) view = {mode:'order', level:'wijk', wijk:null, ronde:null, straat:null, krant:null};
+      else view = {mode:'looplijst', level:'wijk', wijk:null, ronde:null, straat:null, krant:null};
+      render();
+    };
+    hero.appendChild(strip);
+  }
   wrap.appendChild(hero);
 
   // ===== Snel naar =====
@@ -18124,6 +18180,16 @@ function renderBezorg(){
     wrap.appendChild(banner);
   }
 
+  // Klacht op dit adres? Dan duidelijk melden.
+  const klachtenHier = njKlachtenOpAdres(item.straat, item.adres.nr);
+  if(klachtenHier.length){
+    const kb = document.createElement('div');
+    kb.className = 'bezorg-klacht';
+    kb.innerHTML = njIco('klacht', 20, 2.2)+'<span><b>Klacht op dit adres · let extra op</b>'+
+      klachtenHier.map(kl=>'<span>'+njEsc(njKlachtOmschrijving(kl))+'</span>').join('')+'</span>';
+    wrap.appendChild(kb);
+  }
+
   // Het adres-kaart
   const card = document.createElement('div');
   card.className = 'bezorg-card';
@@ -18134,6 +18200,7 @@ function renderBezorg(){
     '<div class="bezorg-prod" style="background:'+ps.bg+';color:'+ps.fg+'">'+item.adres.prod+'</div>'+
     (item.adres.naam ? '<div class="bezorg-naam">'+item.adres.naam+'</div>' : '')+
     '<div class="bezorg-flags">'+
+      (klachtenHier.length ? '<span class="flag klacht">KLACHT</span>' : '')+
       (item.adres.start ? '<span class="flag start">NIEUW</span>' : '')+
       (item.adres.schema ? '<span class="flag schema">📅 schema</span>' : '')+
     '</div>';
@@ -18251,8 +18318,9 @@ function renderVrijeAdresOrde(w){
     const namen = [...new Set(g.items.map(it => it.a.naam || '').filter(n => n))];
     const hasStart = g.items.some(it => it.a.start);
     const hasSchema = g.items.some(it => it.a.schema);
+    const hasKlacht = g.items.some(it => njKlachtOpAdres(g.straat, it.a.nr));
     const row = document.createElement('div');
-    row.className = 'order-row';
+    row.className = 'order-row'+(hasKlacht ? ' order-klacht' : '');
     const checkHTML = isVinked
       ? '<div class="vink-box done"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
       : '<div class="vink-box"></div>';
@@ -18264,6 +18332,7 @@ function renderVrijeAdresOrde(w){
       (namen.length ? ' <span style="color:var(--muted);font-size:12px">· '+namen.join(', ')+'</span>' : '')+
       (hasStart ? ' <span class="flag start" style="font-size:10px">NIEUW</span>' : '')+
       (hasSchema ? ' <span class="flag schema" style="font-size:10px">📅</span>' : '')+
+        (hasKlacht ? NJ_KLACHT_FLAG : '')+
       '</div></div>'+
       checkHTML;
     row.querySelector('.vink-box').onclick = ()=>{
@@ -18509,6 +18578,8 @@ function renderOrder(){
     startBtn.innerHTML = '▶ Start bezorgen (1 voor 1)<div style="font-size:12px;font-weight:500;opacity:.9;margin-top:4px">'+lijstAantal+' adressen · volgorde wordt onthouden tijdens lopen</div>';
     startBtn.onclick = ()=>{ startBezorgModus(); };
     main.appendChild(startBtn);
+    // Klachten uit de ingeladen looplijst (alleen als er klachten zijn)
+    if(njKlachtenHuidig().length){ const kk = njKlachtKaart(); if(kk) main.appendChild(kk); }
 
     if(volgordeModus === 'gemengd'){
       const gemengdAantal = alleAdresItemsGemengd().length;
@@ -18527,11 +18598,12 @@ function renderOrder(){
         const wi = idxs[pos];
         const w = DATA[wi];
         const aantal = w.rondes.reduce((s,r)=>s+r.straten.reduce((q,st)=>q+st.adressen.length,0),0);
+        const nKl = njKlachtenInDeel(wi);
         const row = document.createElement('div');
-        row.className='order-row';
+        row.className='order-row'+(nKl ? ' order-klacht' : '');
         row.innerHTML='<div class="opos">'+(pos+1)+'</div>'+
           '<div class="obody"><div class="onm">'+naam+'</div>'+
-          '<div class="osub">'+w.rondes.length+' rondes · '+aantal+' adressen</div></div>'+
+          '<div class="osub">'+w.rondes.length+' rondes · '+aantal+' adressen'+(nKl ? NJ_KLACHT_FLAG.replace('KLACHT', nKl+' klacht'+(nKl===1?'':'en')) : '')+'</div></div>'+
           '<div class="oarrows">'+
             '<button class="up" '+(pos===0?'disabled':'')+'>▲</button>'+
             '<button class="down" '+(pos===names.length-1?'disabled':'')+'>▼</button>'+
@@ -18648,8 +18720,10 @@ function renderOrder(){
       const segBadgeHTML = segNrStraat
         ? '<span style="background:#e3f2fd;color:#1565c0;font-size:9px;font-weight:800;padding:1px 6px;border-radius:10px;margin-left:5px;white-space:nowrap">'+segNrStraat+'</span>'
         : '';
+      const nKl = njKlachtenInDeel(view.wijk, s.ri, s.si);
+      if(nKl) row.classList.add('order-klacht');
       row.innerHTML = (isVinked ? '<div class="opos">'+pos+'</div>' : '<div class="opos" style="color:#cfd9d3">·</div>')+
-        '<div class="obody"><div class="onm">'+s.straat+segBadgeHTML+'</div>'+
+        '<div class="obody"><div class="onm">'+s.straat+segBadgeHTML+(nKl ? NJ_KLACHT_FLAG : '')+'</div>'+
         '<div class="osub">'+s.adressen.length+' adressen · '+krantenHTML+'</div></div>'+
         checkHTML+
         '<button class="oopen open-adressen" style="background:transparent;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0 6px">›</button>';
@@ -18769,8 +18843,9 @@ function renderOrder(){
       const namen = [...new Set(g.items.map(it => it.a.naam || '').filter(n => n))];
       const hasStart = g.items.some(it => it.a.start);
       const hasSchema = g.items.some(it => it.a.schema);
+      const hasKlacht = g.items.some(it => njKlachtOpAdres(s.naam, it.a.nr));
       const row = document.createElement('div');
-      row.className='order-row';
+      row.className='order-row'+(hasKlacht ? ' order-klacht' : '');
       const checkHTML = isVinked
         ? '<div class="vink-box done"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
         : '<div class="vink-box"></div>';
@@ -18782,6 +18857,7 @@ function renderOrder(){
         '<div class="osub">'+krantenHTML+
         (hasStart ? ' <span class="flag start" style="font-size:10px">NIEUW</span>' : '')+
         (hasSchema ? ' <span class="flag schema" style="font-size:10px">📅</span>' : '')+
+        (hasKlacht ? NJ_KLACHT_FLAG : '')+
         '</div></div>'+
         checkHTML;
       row.querySelector('.vink-box').onclick = ()=>{
@@ -18874,10 +18950,11 @@ function renderOrder(){
       const si = idxs[pos];
       const s = r.straten[si];
       const aantal = s.adressen.length;
+      const nKl = njKlachtenInDeel(view.wijk, view.ronde, si);
       const row = document.createElement('div');
-      row.className='order-row';
+      row.className='order-row'+(nKl ? ' order-klacht' : '');
       row.innerHTML='<div class="opos">'+(pos+1)+'</div>'+
-        '<div class="obody"><div class="onm">'+naam+'</div>'+
+        '<div class="obody"><div class="onm">'+naam+(nKl ? NJ_KLACHT_FLAG : '')+'</div>'+
         '<div class="osub">'+aantal+' adressen</div></div>'+
         '<div class="oarrows">'+
           '<button class="up" '+(pos===0?'disabled':'')+'>▲</button>'+
@@ -18917,8 +18994,10 @@ function renderOrder(){
       const row = document.createElement('div');
       row.className='order-row';
       const ps = prodStyle(a.prod);
+      const aKlacht = njKlachtOpAdres(s.naam, a.nr);
+      if(aKlacht) row.classList.add('order-klacht');
       row.innerHTML='<div class="opos">'+(pos+1)+'</div>'+
-        '<div class="obody"><div class="onm">'+a.nr+(a.naam?' <span style="font-weight:500;color:var(--muted)">'+a.naam+'</span>':'')+'</div>'+
+        '<div class="obody"><div class="onm">'+a.nr+(a.naam?' <span style="font-weight:500;color:var(--muted)">'+a.naam+'</span>':'')+(aKlacht ? NJ_KLACHT_FLAG : '')+'</div>'+
         '<div class="osub"><span class="prod" style="background:'+ps.bg+';color:'+ps.fg+';font-size:11px;padding:2px 7px">'+a.prod+'</span></div></div>'+
         '<div class="oarrows">'+
           '<button class="up" '+(pos===0?'disabled':'')+'>▲</button>'+
