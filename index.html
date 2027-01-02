@@ -19,7 +19,7 @@
   var C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return;   // alleen in de app, niet in de browser
   var HKEY='looplijst_update_html', VKEY='looplijst_update_versie';
   function num(v){ var m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/); return m? (+m[1])*1e8+(+m[2])*1e6+(+m[3])*1e4+(+m[4]) : 0; }
-  var BUNDEL=num('2027-01-01.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
+  var BUNDEL=num('2027-01-02.1');   // MOET gelijk zijn aan APP_VERSION hieronder (wordt samen aangepast)
   // 1) (Het gebruiken van een opgeslagen nieuwere versie gebeurt in loader.html, vóór deze pagina start.)
   // 2) Op de achtergrond kijken of GitHub een nieuwere versie heeft
   var ADRESSEN=['https://collinsluik956454-ship-it.github.io/Index/index.html','https://collinsluik956454-ship-it.github.io/index/index.html'];
@@ -2600,7 +2600,7 @@ window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });
 // Handmatig ophogen bij elke release zodat "Nieuwste versie ophalen" in het
 // menu een zichtbaar versienummer toont — zo kun je checken of een update
 // echt is aangekomen, los van de PWA-cache.
-const APP_VERSION = '2027-01-01.1';
+const APP_VERSION = '2027-01-02.1';
 /* ===================== NIEUW JASJE (2026-11): tabbalk onderin + nieuwe startschermen ===================== */
 var NJ_IC = {
   mandje:'<path d="M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
@@ -6550,7 +6550,7 @@ const SYNC_LIVE = {
 // gegevens die de app elke keer zelf opnieuw leest: niets te doen
 const SYNC_VANZELF = new Set(['tijd', 'km', 'mutaties_log', 'klachten_log', 'kerst_doel', 'kerst_rondeperiodes', 'bonus_archief', 'jaararchief',
   'kranten_per_dag', 'kranten_per_dag_extra', 'bekende_straten', 'bekende_segmenten', 'segment_classificatie', 'extra_straten', 'seg_autolog', 'seg_auto',
-  'apparaten', 'prive_pin', 'nieuwePeriodeSinds', 'bonus_instelling', 'kaart_bijwerken', 'seg_laatst_update', 'vorigeWeek', 'kerst_modus', 'kerst_weergave', 'geen_krant']);
+  'apparaten', 'prive_pin', 'nieuwePeriodeSinds', 'bonus_instelling', 'kaart_bijwerken', 'seg_laatst_update', 'vorigeWeek', 'kerst_modus', 'kerst_weergave', 'geen_krant', 'periode1_start']);
 var syncLater = false;
 function syncMagNuTekenen(){
   const m = view.mode;
@@ -9934,6 +9934,154 @@ if(!vergoedingPeriode || Object.keys(vergoedingsdata).length === 0){
 try { const w = parseInt(localStorage.getItem(STORAGE_VERGOEDING_WEEK)); if(w >= 1 && w <= 5) vergoedingWeek = w; } catch(e){}
 function saveVergoedingsdata(){ localStorage.setItem(STORAGE_VERGOEDINGSDATA, JSON.stringify({data: vergoedingsdata, periode: vergoedingPeriode})); }
 function saveVergoedingWeek(){ localStorage.setItem(STORAGE_VERGOEDING_WEEK, String(vergoedingWeek)); }
+
+// ===== Periode 1: zelf instellen op welke maandag de eerste periode van het jaar begint =====
+// Een DPG-periode duurt 4 weken. Had het vorige jaar 53 weken (zoals 2026), dan klopt de
+// gewone telling W1-W4 niet meer. Stel je de startdatum van periode 1 in, dan rekent de app
+// vanaf die maandag zelf uit welke week en periode het is. De week vlak voor periode 1 is,
+// als dat week 53 was, een extra week (W5) van periode 13.
+const STORAGE_PERIODE1 = 'looplijst_v23_periode1_start';
+function p1Laad(){ try{ const v = localStorage.getItem(STORAGE_PERIODE1) || ''; return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }catch(e){ return null; } }
+function p1Maandag(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; }
+function p1Iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function p1Datum(iso){ const p = String(iso).split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function p1IsoWeek(d){
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  t.setDate(t.getDate() + 3 - ((t.getDay()+6)%7));          // donderdag van die week
+  const j4 = new Date(t.getFullYear(), 0, 4);
+  return 1 + Math.round(((t - j4)/86400000 - 3 + ((j4.getDay()+6)%7)) / 7);
+}
+// Voorstel: de maandag van week 1 van het lopende jaar (4 januari valt altijd in week 1)
+function p1Voorstel(){ const nu = new Date(); return p1Maandag(new Date(nu.getFullYear(), 0, 4)); }
+function p1Kort(d){ return d.toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short', year:'numeric'}); }
+function p1KortZonderJaar(d){ return d.toLocaleDateString('nl-NL', {day:'numeric', month:'short'}); }
+// Bij welke periode en week hoort datum d? {periode, week, extra} of null (niet ingesteld of te ver weg)
+function periodeWeekVoor(d, startIso){
+  const st = startIso || p1Laad(); if(!st || !d || isNaN(d)) return null;
+  const a = p1Datum(st), m = p1Maandag(d);
+  const dagen = Math.round((m - a)/86400000);
+  if(dagen >= 0){
+    const blok = Math.floor(dagen/28);
+    if(blok > 12) return null;                                   // volgend jaar: opnieuw instellen
+    return {periode: blok+1, week: Math.floor((dagen % 28)/7)+1, extra:false};
+  }
+  const terug = Math.round(-dagen/7);                            // 1 = de week vlak voor periode 1
+  const weken = p1IsoWeek(new Date(a.getTime() - 7*86400000)) === 53 ? 5 : 4;
+  if(terug > weken) return null;
+  const week = weken + 1 - terug;
+  return {periode: 13, week: week, extra: week === 5};
+}
+function periodeWeekTekst(pw){ return pw ? 'W'+pw.week+' van periode '+pw.periode+(pw.extra ? ' (extra week)' : '') : ''; }
+function p1LooplijstPW(){ try{ return periodeWeekVoor(parseLooplijstDatum(meta.date)); }catch(e){ return null; } }
+// Al geregistreerde weken van de lopende periode opnieuw nummeren volgens periode 1.
+// Was de extra week per ongeluk als "W1 van een nieuwe periode" gekozen, dan wordt de
+// zojuist afgesloten periode teruggehaald en de week als W5 toegevoegd.
+function p1Herstel(zetWeek){
+  const h = vergoedingOpgebouwd.huidige;
+  const gewijzigd = [];
+  if(h && Array.isArray(h.weken)){
+    h.weken.forEach(w=>{
+      if(!w.weekStartISO) return;
+      const pw = periodeWeekVoor(p1Datum(w.weekStartISO));
+      if(!pw || pw.week === w.nr) return;
+      if(h.weken.some(x=>x !== w && x.nr === pw.week)) return;   // nummer al bezet: niet aankomen
+      gewijzigd.push({van:w.nr, naar:pw.week, start:w.weekStartISO});
+      w.nr = pw.week;
+    });
+    h.weken.sort((a,b)=>a.nr - b.nr);
+    const arch = vergoedingOpgebouwd.archief || [];
+    const ai = arch.findIndex(a=>a && a.periode_label === h.periode_label);
+    if(h.weken.length && h.weken.every(w=>w.nr === 5) && ai >= 0){
+      const a = arch[ai];
+      const nrs = new Set(h.weken.map(w=>w.nr));
+      const samen = (a.weken || []).filter(w=>!nrs.has(w.nr)).concat(h.weken).sort((x,y)=>x.nr - y.nr);
+      const nieuw = Object.assign({}, a, h, {weken: samen});
+      delete nieuw.totaal_tijd_ms;
+      vergoedingOpgebouwd.huidige = nieuw;
+      arch.splice(ai, 1);
+      gewijzigd.push({terug:true});
+    }
+  }
+  const pwNu = p1LooplijstPW();
+  if(zetWeek !== false && pwNu && vergoedingWeek !== pwNu.week){ vergoedingWeek = pwNu.week; saveVergoedingWeek(); }
+  if(gewijzigd.length) saveVergoedingOpgebouwd();
+  return gewijzigd;
+}
+function p1Wis(){ try{ localStorage.removeItem(STORAGE_PERIODE1); }catch(e){} }
+// Venster: datum van periode 1 kiezen
+function p1Open(naKlaar){
+  const huidig = p1Laad();
+  const bg = document.createElement('div');
+  bg.className = 'p1-bg';
+  bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px';
+  const sheet = document.createElement('div');
+  sheet.style.cssText = 'background:#fff;color:#0E1A2B;border-radius:18px;max-width:420px;width:100%;padding:18px;box-shadow:0 16px 48px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto';
+  const start = huidig ? p1Datum(huidig) : p1Voorstel();
+  sheet.innerHTML =
+    '<div style="text-align:center;margin-bottom:12px">'+
+      '<div style="font-size:38px">📅</div>'+
+      '<div style="font-size:18px;font-weight:800;margin-top:2px">Wanneer begint periode 1?</div>'+
+      '<div style="font-size:12.5px;color:#5A6A7E;margin-top:6px;line-height:1.45">Een periode duurt 4 weken. Had het vorige jaar 53 weken, dan schuift alles een week op. '+
+        'Kies de maandag waarop periode 1 begint. Daarna rekent de app zelf uit welke week het is.</div>'+
+    '</div>'+
+    '<label style="display:block;font-size:12px;font-weight:800;color:#5A6A7E;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px" for="p1Invoer">Periode 1 begint op</label>'+
+    '<input id="p1Invoer" type="date" value="'+p1Iso(start)+'" style="width:100%;box-sizing:border-box;padding:13px 12px;border:2px solid #E2E7EE;border-radius:12px;font-size:16px;font-family:inherit;color:#0E1A2B;background:#fff">'+
+    '<div id="p1Uitleg" style="margin-top:12px;background:#F3F6F9;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#0E1A2B"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:14px">'+
+      '<button id="p1Annuleer" type="button" style="flex:1;padding:13px;background:#fff;border:2px solid #E2E7EE;color:#5A6A7E;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer">Annuleren</button>'+
+      '<button id="p1Opslaan" type="button" style="flex:1.4;padding:13px;background:var(--green);color:#fff;border:none;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer">Opslaan</button>'+
+    '</div>'+
+    (huidig ? '<button id="p1Wis" type="button" style="width:100%;margin-top:10px;padding:10px;background:none;border:none;color:#B42318;font-weight:700;font-size:13px;cursor:pointer">Niet meer gebruiken (weer zelf de week kiezen)</button>' : '');
+  bg.appendChild(sheet);
+  document.body.appendChild(bg);
+  const inv = sheet.querySelector('#p1Invoer');
+  const uitleg = sheet.querySelector('#p1Uitleg');
+  let gekozen = null;
+  function toon(){
+    gekozen = null;
+    const v = inv.value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ uitleg.innerHTML = 'Kies een datum.'; return; }
+    const ma = p1Maandag(p1Datum(v));
+    gekozen = p1Iso(ma);
+    const eind = new Date(ma.getTime()); eind.setDate(eind.getDate()+27);
+    let t = '';
+    if(gekozen !== v) t += '<div style="color:#B45309;font-weight:700">Een periode begint op maandag, dus: '+njEsc(p1Kort(ma))+'</div>';
+    t += '<div><b>Periode 1:</b> '+njEsc(p1KortZonderJaar(ma))+' t/m '+njEsc(p1Kort(eind))+'</div>';
+    const voor = new Date(ma.getTime()); voor.setDate(voor.getDate()-7);
+    const pwVoor = periodeWeekVoor(voor, gekozen);
+    if(pwVoor){
+      const zo = new Date(voor.getTime()); zo.setDate(zo.getDate()+6);
+      t += '<div><b>Week ervoor</b> ('+njEsc(p1KortZonderJaar(voor))+' – '+njEsc(p1KortZonderJaar(zo))+'): '+njEsc(periodeWeekTekst(pwVoor))+
+        (pwVoor.extra ? ', want '+voor.getFullYear()+' had 53 weken' : '')+'</div>';
+    }
+    try{
+      const ref = parseLooplijstDatum(meta.date);
+      const pwL = periodeWeekVoor(ref, gekozen);
+      if(ref) t += '<div style="margin-top:4px"><b>Je looplijst van '+njEsc(meta.date)+':</b> '+(pwL ? njEsc(periodeWeekTekst(pwL)) : 'valt buiten dit jaar')+'</div>';
+    }catch(e){}
+    uitleg.innerHTML = t;
+  }
+  inv.addEventListener('input', toon);
+  inv.addEventListener('change', toon);
+  toon();
+  const sluit = ()=>{ if(bg.parentNode) bg.parentNode.removeChild(bg); };
+  sheet.querySelector('#p1Annuleer').onclick = sluit;
+  bg.onclick = (e)=>{ if(e.target === bg) sluit(); };
+  sheet.querySelector('#p1Opslaan').onclick = ()=>{
+    if(!gekozen){ toast('Kies eerst een datum', true); return; }
+    try{ localStorage.setItem(STORAGE_PERIODE1, gekozen); }catch(e){}
+    const res = p1Herstel();
+    sluit();
+    const pw = p1LooplijstPW();
+    toast('✓ Periode 1 begint '+p1Kort(p1Datum(gekozen))+(pw ? ' · deze looplijst: '+periodeWeekTekst(pw) : '')+(res.length ? ' · weken aangepast' : ''));
+    if(naKlaar) naKlaar(); else render();
+  };
+  const wis = sheet.querySelector('#p1Wis');
+  if(wis) wis.onclick = ()=>{
+    if(!confirm('Startdatum van periode 1 wissen? Je kiest de week dan weer zelf bij elke nieuwe looplijst.')) return;
+    p1Wis(); sluit(); toast('Periode 1 gewist'); if(naKlaar) naKlaar(); else render();
+  };
+}
 
 // ===== Cumulatief opgebouwd over periodes =====
 const STORAGE_VERGOEDING_OPGEBOUWD = 'looplijst_v23_vergoeding_opgebouwd';
@@ -14245,7 +14393,8 @@ function bouwTijdEnAgendaSectie(container, deel){
     maandagHuidigeWeek.setDate(refDatum.getDate() - refDag + 1);
     maandagHuidigeWeek.setHours(0,0,0,0);
     // Ga terug naar maandag van W1 (vergoedingWeek - 1 weken terug)
-    const hPW = vergoedingWeek || 1;
+    const pwT = periodeWeekVoor(refDatum);
+    const hPW = pwT ? pwT.week : (vergoedingWeek || 1);
     const maandagW1 = new Date(maandagHuidigeWeek);
     maandagW1.setDate(maandagHuidigeWeek.getDate() - (hPW - 1) * 7);
     periodeStartMs = maandagW1.getTime();
@@ -14380,9 +14529,10 @@ function bouwTijdEnAgendaSectie(container, deel){
   const weekBlokken = [];
 
   for(let offset = 0; offset < aantalWeken; offset++){
-    const weekNr = toonVorigeW4 && offset === aantalWeken-1
+    let weekNr = toonVorigeW4 && offset === aantalWeken-1
       ? 4  // vorige W4 onderaan
-      : ((huidigePW - 1 + offset) % 4) + 1;
+      : (huidigePW === 5 ? (offset === 0 ? 5 : ((offset - 1) % 4) + 1)   // na de extra week (W5) komt W1
+                         : ((huidigePW - 1 + offset) % 4) + 1);
     const isHuidig = offset === 0;
     const isVorigeW4 = toonVorigeW4 && offset === aantalWeken-1;
 
@@ -14398,14 +14548,17 @@ function bouwTijdEnAgendaSectie(container, deel){
       maandag.setDate(maandagLooplijstWeek.getDate() + offset * 7);
     }
 
-    weekBlokken.push({ weekNr, isHuidig, isVorigeW4, maandag });
+    // Startdatum periode 1 ingesteld: week en periode daaruit halen
+    const pwB = periodeWeekVoor(maandag);
+    if(pwB) weekNr = pwB.week;
+    weekBlokken.push({ weekNr, isHuidig, isVorigeW4, maandag, pwB });
   }
 
   const dagNamen = ['','Ma','Di','Wo','Do','Vr','Za'];
   const fmt2 = ts => new Date(ts).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
   const fmtDatum = d => d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
 
-  weekBlokken.forEach(({weekNr, isHuidig, isVorigeW4, maandag})=>{
+  weekBlokken.forEach(({weekNr, isHuidig, isVorigeW4, maandag, pwB})=>{
     if(!agendaToonAlleWeken && !isHuidig) return; // standaard: alleen huidige week, voor overzicht
 
     // Week label rij
@@ -14413,7 +14566,8 @@ function bouwTijdEnAgendaSectie(container, deel){
     weekLabelDiv.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 12px 4px';
     const kleur = isVorigeW4 ? '#92400e' : isHuidig ? '#1565c0' : '#374151';
     const bg = isVorigeW4 ? '#fef3c7' : isHuidig ? '#e3f2fd' : '#f3f4f6';
-    const label = isVorigeW4 ? 'W4 · vorige periode' : (isHuidig ? 'W'+weekNr+' · deze week' : 'W'+weekNr);
+    const wLbl = (pwB ? 'P'+pwB.periode+' · ' : '')+'W'+weekNr+(pwB && pwB.extra ? ' extra' : '');
+    const label = isVorigeW4 ? wLbl+' · vorige periode' : (isHuidig ? wLbl+' · deze week' : wLbl);
     weekLabelDiv.innerHTML =
       '<span style="background:'+bg+';color:'+kleur+';padding:2px 10px;border-radius:20px;font-size:11px;font-weight:800">'+label+'</span>'+
       '<span style="font-size:11px;color:var(--muted);font-weight:600">'+fmtDatum(maandag)+' – '+fmtDatum(new Date(maandag.getTime()+5*86400000))+'</span>';
@@ -17721,9 +17875,12 @@ function renderVergoeding(){
   // Week-keuze (✓ voor reeds ingeladen weken)
   const weekDiv = document.createElement('div');
   weekDiv.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:12px';
+  const p1Nu = p1Laad(), pwNu = p1LooplijstPW();
+  const vkWeken = [1,2,3,4];
+  if(vergoedingWeek === 5 || ingeladenWeken.includes(5) || (pwNu && pwNu.week === 5)) vkWeken.push(5);
   weekDiv.innerHTML = '<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Welke week loop je nu?</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+
-      [1,2,3,4].map(w=>{
+    '<div style="display:grid;grid-template-columns:repeat('+vkWeken.length+',1fr);gap:6px">'+
+      vkWeken.map(w=>{
         const aan = w === vergoedingWeek;
         const ingeladen = ingeladenWeken.includes(w);
         const bg = aan ? 'var(--green)' : (ingeladen ? '#e3ecf8' : '#fff');
@@ -17732,11 +17889,17 @@ function renderVergoeding(){
         return '<button data-w="'+w+'" style="padding:12px 4px;border:2px solid '+br+';background:'+bg+';color:'+tx+';border-radius:9px;font-weight:800;font-size:14px;cursor:pointer">'+(ingeladen?'✓ ':'')+'W'+w+'</button>';
       }).join('')+
     '</div>'+
-    '<div style="font-size:11px;color:var(--muted);margin-top:6px">Bij het inladen van een nieuwe looplijst-PDF wordt vanzelf naar de week gevraagd.</div>';
+    '<div style="font-size:11px;color:var(--muted);margin-top:6px">'+(p1Nu ? 'Bij het inladen van een nieuwe looplijst-PDF zet de app de week vanzelf goed.' : 'Bij het inladen van een nieuwe looplijst-PDF wordt vanzelf naar de week gevraagd.')+'</div>'+
+    '<div class="p1-rij" style="display:flex;align-items:center;gap:10px;border-top:1px solid #e8edea;margin-top:10px;padding-top:10px">'+
+      '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800;color:var(--ink)">📅 Periode 1 begint</div>'+
+        '<div style="font-size:12px;color:var(--muted);margin-top:2px">'+(p1Nu ? njEsc(p1Kort(p1Datum(p1Nu)))+(pwNu ? ' · nu: '+njEsc(periodeWeekTekst(pwNu)) : '') : 'Niet ingesteld · handig als het vorige jaar 53 weken had')+'</div></div>'+
+      '<button type="button" id="p1Knop" style="flex:0 0 auto;padding:10px 14px;border:1.5px solid #1a2d5a;background:#fff;color:#1a2d5a;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer">'+(p1Nu ? 'Wijzigen' : 'Instellen')+'</button>'+
+    '</div>';
   main.appendChild(weekDiv);
   weekDiv.querySelectorAll('button[data-w]').forEach(b=>{
     b.onclick = ()=>{ vergoedingWeek = parseInt(b.getAttribute('data-w')); saveVergoedingWeek(); render(); };
   });
+  weekDiv.querySelector('#p1Knop').onclick = ()=>p1Open();
 
   // Ingeladen weken — met dag-niveau opbouw
   if(opg && opg.weken.length > 0){
@@ -17790,7 +17953,7 @@ function renderVergoeding(){
       weekRowsHtml += '</div>';
     });
     ingDiv.innerHTML =
-      '<div style="font-size:12px;font-weight:800;color:#1a2d5a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Opgebouwd deze periode ('+opg.weken.length+'/4 weken)</div>'+
+      '<div style="font-size:12px;font-weight:800;color:#1a2d5a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Opgebouwd deze periode ('+opg.weken.length+'/'+(opg.weken.some(w=>w.nr === 5) ? 5 : 4)+' weken)</div>'+
       weekRowsHtml +
       '<div style="border-top:2px solid #cfe5d7;margin-top:10px;padding-top:8px;display:flex;justify-content:space-between;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums">'+
         '<span>Cumulatief</span><span>€'+cumulatief.toFixed(2).replace('.',',')+'</span>'+
@@ -22644,10 +22807,15 @@ document.getElementById('pdfDoelKlaar').onclick = ()=>{
       if(dagIdx >= 0) wkStart.setDate(refDate.getDate() - dagIdx);
       const lokaleISO = (d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
       const weekStartISO = lokaleISO(wkStart);
+      // Startdatum van periode 1 ingesteld? Dan weten we de week zelf.
+      const pwAuto = periodeWeekVoor(refDate);
+      if(pwAuto) p1Herstel(false);
       // Zoek bestaande week met dezelfde weekStartISO
       const opg = vergoedingOpgebouwd.huidige;
       const passend = opg ? opg.weken.find(w => w.weekStartISO === weekStartISO) : null;
-      if(passend){
+      if(pwAuto && !(passend && passend.nr === pwAuto.week)){
+        kiesVergoedingWeek(pwAuto.week, true);
+      } else if(passend){
         // Auto: vink dag aan zonder popup
         vergoedingWeek = passend.nr;
         saveVergoedingWeek();
@@ -22711,9 +22879,15 @@ function toonSegmentInfoPopup(nr){
 }
 
 function toonWeekKeuzePopup(){
-  // Suggestie: volgende week na de huidige (cyclisch 1→2→3→4→1)
+  // Suggestie: volgende week na de huidige (cyclisch 1→2→3→4→1), of — als de
+  // startdatum van periode 1 is ingesteld — de week die daaruit volgt.
   const huidig = vergoedingWeek || 1;
-  const voorgesteld = (huidig % 4) + 1;  // 1→2, 2→3, 3→4, 4→1
+  let refL = null; try{ refL = parseLooplijstDatum(meta.date); }catch(e){}
+  const pwL = periodeWeekVoor(refL);
+  const p1 = p1Laad();
+  const voorgesteld = pwL ? pwL.week : (huidig >= 4 ? 1 : huidig + 1);  // 1→2, 2→3, 3→4, 4→1
+  const weekOpties = [1,2,3,4];
+  if((pwL && pwL.week === 5) || huidig === 5 || (refL && p1IsoWeek(refL) === 53)) weekOpties.push(5);
   const bg = document.createElement('div');
   bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
   const sheet = document.createElement('div');
@@ -22723,20 +22897,30 @@ function toonWeekKeuzePopup(){
       '<div style="font-size:42px">💵</div>'+
       '<div style="font-size:18px;font-weight:800;margin-top:4px">Welke week van de periode?</div>'+
       (meta.date ? '<div style="font-size:13px;color:var(--green);font-weight:700;margin-top:6px">📅 Looplijst-datum: '+meta.date+'</div>' : '')+
-      '<div style="font-size:12px;color:var(--muted);margin-top:4px">Een DPG-periode duurt altijd 4 weken.<br>Vorige keuze: <b>W'+huidig+'</b> · voorstel: <b>W'+voorgesteld+'</b></div>'+
+      (pwL
+        ? '<div style="font-size:12.5px;color:#0E1A2B;margin-top:6px;background:#e3ecf8;border-radius:10px;padding:8px 10px">Periode 1 begon '+njEsc(p1Kort(p1Datum(p1)))+'.<br>Dit is <b>'+njEsc(periodeWeekTekst(pwL))+'</b>.</div>'
+        : '<div style="font-size:12px;color:var(--muted);margin-top:4px">Een DPG-periode duurt altijd 4 weken.<br>Vorige keuze: <b>W'+huidig+'</b> · voorstel: <b>W'+voorgesteld+'</b></div>')+
     '</div>'+
     '<div id="wkgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">'+
-      [1,2,3,4].map(w=>{
+      weekOpties.map(w=>{
         const aan = w === voorgesteld;
-        return '<button data-w="'+w+'" style="padding:18px 8px;border:2px solid '+(aan?'var(--green)':'var(--line)')+';background:'+(aan?'#e3ecf8':'#fff')+';color:var(--ink);border-radius:12px;font-weight:800;font-size:18px;cursor:pointer">Week '+w+'</button>';
+        return '<button data-w="'+w+'" style="'+(w === 5 ? 'grid-column:1/-1;' : '')+'padding:18px 8px;border:2px solid '+(aan?'var(--green)':'var(--line)')+';background:'+(aan?'#e3ecf8':'#fff')+';color:var(--ink);border-radius:12px;font-weight:800;font-size:18px;cursor:pointer">Week '+w+(w === 5 ? ' <span style="font-size:13px;font-weight:700">· extra week (53e week)</span>' : '')+'</button>';
       }).join('')+
     '</div>'+
+    '<button id="wk-p1" type="button" style="width:100%;padding:11px;margin-bottom:8px;background:#fff;border:1.5px solid #1a2d5a;color:#1a2d5a;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer">📅 '+(p1 ? 'Periode 1 begint '+njEsc(p1Kort(p1Datum(p1)))+' · wijzigen' : 'Periode 1 begint op… (zelf instellen)')+'</button>'+
     '<button id="wk-cancel" style="width:100%;padding:11px;background:#fff;border:1.5px solid var(--line);color:var(--muted);border-radius:9px;font-weight:600;font-size:13px;cursor:pointer">Overslaan</button>';
   bg.appendChild(sheet);
   document.body.appendChild(bg);
   sheet.querySelectorAll('button[data-w]').forEach(btn=>{
-    btn.onclick = ()=>{
-      const nieuw = parseInt(btn.getAttribute('data-w'));
+    btn.onclick = ()=>{ bg.remove(); kiesVergoedingWeek(parseInt(btn.getAttribute('data-w'))); };
+  });
+  sheet.querySelector('#wk-p1').onclick = ()=>{ bg.remove(); p1Open(()=>toonWeekKeuzePopup()); };
+  sheet.querySelector('#wk-cancel').onclick = ()=>bg.remove();
+  bg.onclick = (e)=>{ if(e.target === bg) bg.remove(); };
+}
+// Gekozen (of via periode 1 automatisch bepaalde) week van de periode verwerken
+function kiesVergoedingWeek(nieuw, auto){
+    {
       const oud = vergoedingWeek;
       // Sla vorige week op voor agenda W4-badge
       localStorage.setItem('looplijst_v23_vorigeWeek', String(oud||1));
@@ -22746,7 +22930,6 @@ function toonWeekKeuzePopup(){
       saveVergoedingWeek();
       // Voeg week toe aan cumulatief
       registreerWeek(nieuw);
-      bg.remove();
       const cumNu = vergoedingOpgebouwd.huidige ? vergoedingOpgebouwd.huidige.weken.reduce((s,w)=>{
         const h = vergoedingOpgebouwd.huidige;
         const dB = h.totaal_verwacht ? (h.dagen ? h.totaal_verwacht/h.dagen : (h.totaal_verwacht/4)/6) : 0;
@@ -22762,16 +22945,15 @@ function toonWeekKeuzePopup(){
         if(jsDag >= 1 && jsDag <= 6) dagInfo = '✓ '+dagNamen[jsDag-1]+' aangevinkt · ';
       } catch(e){}
       // Detecteer cyclus naar W1 (nieuwe periode)
-      if(nieuw < oud || (nieuw === 1 && oud === 4)){
-        toast('🎉 Nieuwe periode begonnen! W1 · '+dagInfo+'€'+cumNu.toFixed(2).replace('.',','), false);
+      const pwA = auto ? p1LooplijstPW() : null;
+      const wkTekst = pwA ? periodeWeekTekst(pwA)+' · ' : (nieuw === 5 ? 'W5 (extra week) · ' : '');
+      if(nieuw < oud || (nieuw === 1 && oud >= 4)){
+        toast('🎉 Nieuwe periode begonnen! '+(pwA ? wkTekst : 'W1 · ')+dagInfo+'€'+cumNu.toFixed(2).replace('.',','), false);
       } else {
-        toast(dagInfo+'cumulatief €'+cumNu.toFixed(2).replace('.',','));
+        toast(wkTekst+dagInfo+'cumulatief €'+cumNu.toFixed(2).replace('.',','));
       }
       render();
-    };
-  });
-  sheet.querySelector('#wk-cancel').onclick = ()=>bg.remove();
-  bg.onclick = (e)=>{ if(e.target === bg) bg.remove(); };
+    }
 }
 
 // Popup: nieuwe periode begonnen — vraag om nieuwe vergoedingsspecificatie
